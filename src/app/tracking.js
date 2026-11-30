@@ -4,6 +4,7 @@ import { MIN_LEN } from '../core/constants.js';
 import { clamp } from '../core/util.js';
 import { parseShareHash } from '../core/share.js';
 import * as E from '../core/engine.js';
+import { t, tn } from '../core/i18n.js';
 
 export function createTracking(A) {
   const { S, P, adapter, store, isAd } = A;
@@ -147,8 +148,8 @@ export function createTracking(A) {
     A.rememberLoops();
     A.render();
     A.toast(
-      shared.length === 1 ? 'Shared loop loaded' : `${shared.length} shared loops loaded`,
-      had ? { label: 'Keep mine', run: A.undo } : { label: 'Play', run: A.startLoop },
+      tn('sharedLoaded', shared.length),
+      had ? { label: t('keepMine'), run: A.undo } : { label: t('play'), run: A.startLoop },
     );
     return true;
   }
@@ -223,7 +224,7 @@ export function createTracking(A) {
     const same = JSON.stringify(E.serializeLoops(saved)) === JSON.stringify(E.serializeLoops(S.loops));
     if (same) return; // our own save coming back
     if (A.editing() || S.sliding) {
-      A.toast('These loops were changed in another tab');
+      A.toast(t('changedInOtherTab'));
       return;
     }
     keepRun(saved);
@@ -234,7 +235,7 @@ export function createTracking(A) {
     A.hideTip();
     A.settleRun();
     A.render();
-    if (S.open) A.toast('Loops updated from another tab');
+    if (S.open) A.toast(t('updatedFromOtherTab'));
   }
 
   return { applySharedHash, scheduleSync, syncVideo, otherTab };

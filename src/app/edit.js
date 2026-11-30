@@ -5,6 +5,7 @@ import { clamp, fmt, roundT } from '../core/util.js';
 import { buildShareUrl } from '../core/share.js';
 import * as E from '../core/engine.js';
 import * as V from '../core/view.js';
+import { t } from '../core/i18n.js';
 
 export function createEdit(A) {
   const { S, P, ui, cur, fitView, fmtT, freeColor, isAd, mediaOk, newLoop, ready, rememberLoops, rememberPrefs } = A;
@@ -34,7 +35,7 @@ export function createEdit(A) {
   function canReadTime() {
     A.syncVideo();
     if (mediaOk() && S.trusted && !isAd()) return true;
-    A.toast('Not available right now');
+    A.toast(t('notAvailable'));
     return false;
   }
 
@@ -68,7 +69,7 @@ export function createEdit(A) {
   // Scales the selected loop's length (0.5 = halve, 2 = double).
   function scaleSelected(factor) {
     if (!ready()) return;
-    reshape(E.scaleLoop(cur(), factor, S.duration, A.digits()), () => `Length ${fmt(cur().b - cur().a, false, A.digits())}`);
+    reshape(E.scaleLoop(cur(), factor, S.duration, A.digits()), () => t('lengthOf', { len: fmt(cur().b - cur().a, false, A.digits()) }));
   }
 
   // Creates a loop spanning the chapter at the current playback position.
@@ -76,7 +77,7 @@ export function createEdit(A) {
     if (!canReadTime()) return;
     const ch = A.currentChapter();
     if (!ch) {
-      A.toast('No chapter here');
+      A.toast(t('noChapter'));
       return;
     }
     if (atMax()) return;
@@ -84,7 +85,7 @@ export function createEdit(A) {
     if (ch.title) l.name = ch.title.slice(0, NAME_MAX);
     pushLoop(l);
     showNew();
-    A.toast(l.name ? `Chapter: ${l.name}` : `Chapter ${fmtT(l.a)} → ${fmtT(l.b)}`);
+    A.toast(l.name ? t('chapterNamed', { name: l.name }) : t('chapterRange', { a: fmtT(l.a), b: fmtT(l.b) }));
   }
 
   // Copies a URL carrying a start timestamp and `#loopsmith=...` loop definitions.
@@ -107,7 +108,7 @@ export function createEdit(A) {
         ta.remove();
       } catch (_) { /* ignore */ }
     }
-    A.toast(copied ? 'Link with loops copied' : 'Couldn’t copy link');
+    A.toast(copied ? t('linkCopied') : t('linkCopyFailed'));
   }
 
   // With no loop yet, the first mark creates one: from here to the end (A), or from the start to here (B).
@@ -119,7 +120,7 @@ export function createEdit(A) {
     }
     setPoint(which, S.video.currentTime, true);
     A.replay(ui.field[which].now, 'lsm-flash');
-    if (!S.open) A.toast(`${which === 'a' ? 'Start' : 'End'} set to ${fmtT(cur()[which])}`);
+    if (!S.open) A.toast(t(which === 'a' ? 'startSetTo' : 'endSetTo', { time: fmtT(cur()[which]) }));
   }
 
   function setCount(n) {
@@ -166,7 +167,7 @@ export function createEdit(A) {
   function setFine(on) {
     P.fine = !!on;
     prefChanged();
-    A.toast(P.fine ? 'Times to hundredths of a second' : 'Times to tenths of a second');
+    A.toast(P.fine ? t('fineOn') : t('fineOff'));
   }
 
   // Whether the small strip shows while looping with the editor closed.
@@ -178,7 +179,7 @@ export function createEdit(A) {
   // The ✕ on the strip: it goes away, looping carries on, and the message can bring it back.
   function hideStrip() {
     setStrip(false);
-    A.toast('Strip hidden. Looping goes on.', { label: 'Show', run: () => setStrip(true) });
+    A.toast(t('stripHidden'), { label: t('show'), run: () => setStrip(true) });
   }
 
   // Between loops: play on to the next loop, or jump straight to it.
@@ -235,7 +236,7 @@ export function createEdit(A) {
     if (!ready()) return;
     const sorted = E.sortedByStart(S.loops);
     if (sorted.every((l, i) => l === S.loops[i])) {
-      A.toast('Already in order');
+      A.toast(t('alreadyInOrder'));
       return;
     }
     snapshot();
@@ -244,7 +245,7 @@ export function createEdit(A) {
     S.sel = S.loops.indexOf(keep);
     rememberLoops();
     A.render();
-    A.toast('Loops numbered by start time', UNDO);
+    A.toast(t('loopsSorted'), UNDO);
   }
 
   // The magnifier: zoom on the selected loop, or back to the whole media.
@@ -283,7 +284,7 @@ export function createEdit(A) {
   // True (and says so) when no more loops can be added.
   function atMax() {
     if (S.loops.length < MAX_LOOPS) return false;
-    A.toast(`${MAX_LOOPS} loops is the maximum`);
+    A.toast(t('maxLoops', { n: MAX_LOOPS }));
     return true;
   }
 
@@ -334,7 +335,7 @@ export function createEdit(A) {
     const l = cur();
     const d = S.duration;
     if (l.b >= d - minLen()) {
-      A.toast('No room after this loop');
+      A.toast(t('noRoomAfter'));
       return;
     }
     const len = Math.min(l.b - l.a, d - l.b);
@@ -346,19 +347,19 @@ export function createEdit(A) {
   // starts the next one. The first press only marks a start.
   function tapMark() {
     if (!canReadTime()) return;
-    const t = roundT(S.video.currentTime, A.digits());
+    const at = roundT(S.video.currentTime, A.digits());
     const from = S.tap;
-    if (from == null || t < from + minLen()) {
-      S.tap = t;
-      A.toast(`Start ${fmtT(t)} · tap again to end the section`);
+    if (from == null || at < from + minLen()) {
+      S.tap = at;
+      A.toast(t('tapStart', { time: fmtT(at) }));
       return;
     }
     if (atMax()) return;
-    const l = newLoop(from, t, freeColor());
+    const l = newLoop(from, at, freeColor());
     pushLoop(l);
-    S.tap = t;
+    S.tap = at;
     showNew();
-    A.toast(`${A.loopLabel(l)} · ${fmtT(l.a)} → ${fmtT(l.b)} · tap again for the next section`);
+    A.toast(t('tapMarked', { name: A.loopLabel(l), a: fmtT(l.a), b: fmtT(l.b) }));
   }
 
   // Clicking the loop that is already selected jumps to its start.
@@ -399,7 +400,7 @@ export function createEdit(A) {
     const snap = S.undo.pop();
     const loops = snap && E.loopsFromSaved({ loops: snap.loops }, P);
     if (!loops || !S.ranged) {
-      A.toast('Nothing to undo');
+      A.toast(t('nothingToUndo'));
       return;
     }
     E.clampLoops(loops, S.duration);
@@ -411,10 +412,10 @@ export function createEdit(A) {
     A.settleRun();
     rememberLoops();
     A.render();
-    A.toast('Undone');
+    A.toast(t('undone'));
   }
 
-  const UNDO = { label: 'Undo', run: undo };
+  const UNDO = { label: t('undo'), run: undo };
 
   // Deletes the selected loop. Can be undone.
   function removeLoop() {
@@ -429,7 +430,7 @@ export function createEdit(A) {
     A.settleRun();
     rememberLoops();
     A.render();
-    A.toast(S.loops.length ? `Loop ${n} removed` : 'Loop removed', UNDO);
+    A.toast(S.loops.length ? t('loopNRemoved', { n }) : t('loopRemoved'), UNDO);
   }
 
   // Removes every loop (looping turns off). Can be undone.
@@ -444,7 +445,7 @@ export function createEdit(A) {
     A.settleRun();
     rememberLoops();
     A.render();
-    A.toast(had > 1 ? 'All loops removed' : 'Loop removed', UNDO);
+    A.toast(had > 1 ? t('allLoopsRemoved') : t('loopRemoved'), UNDO);
   }
 
   return { addLoop, addLoopAfter, addWhole, centerView, chainEnd, chainStart, clearAll, copyShareLink, loopChapter, markNow, panView, tapMark, zoomView, moveWhole, shiftSelected, scaleSelected, removeLoop, snapshot, undo, selectLoop, setAuto, setBetween, setEnd, setCount, setFine, setInfinite, setName, setPoint, sortLoops, setStrip, hideStrip, setSets, setSetsForever, setZoom, toggleLoopAt };

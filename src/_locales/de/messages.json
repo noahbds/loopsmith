@@ -1,0 +1,974 @@
+{
+  "locale": {
+    "message": "de"
+  },
+  "extName": {
+    "message": "Loopsmith: A-B-Schleife für jedes Video"
+  },
+  "extDescription": {
+    "message": "Wiederhole einen oder mehrere Abschnitte eines Videos beliebig oft. Griffe ziehen, Zeit eintippen oder aktuelle Zeit übernehmen."
+  },
+  "cmdToggle": {
+    "message": "Schleife ein- oder ausschalten"
+  },
+  "cmdPlay": {
+    "message": "Ausgewählte Schleife von vorn abspielen"
+  },
+  "cmdMarkStart": {
+    "message": "Schleifenanfang (A) auf die aktuelle Zeit setzen"
+  },
+  "cmdMarkEnd": {
+    "message": "Schleifenende (B) auf die aktuelle Zeit setzen"
+  },
+  "cmdNext": {
+    "message": "Zur nächsten Schleife springen"
+  },
+  "cmdPrev": {
+    "message": "Zur vorherigen Schleife gehen"
+  },
+  "actionMarkA": {
+    "message": "Anfang auf aktuelle Zeit"
+  },
+  "actionMarkB": {
+    "message": "Ende auf aktuelle Zeit"
+  },
+  "actionStart": {
+    "message": "Ausgewählte Schleife abspielen"
+  },
+  "actionToggle": {
+    "message": "Schleife ein / aus"
+  },
+  "actionNext": {
+    "message": "Nächste Schleife"
+  },
+  "actionPrev": {
+    "message": "Vorherige Schleife"
+  },
+  "actionSkipRep": {
+    "message": "Diese Wiederholung überspringen"
+  },
+  "actionRestart": {
+    "message": "Diese Wiederholung neu starten"
+  },
+  "actionTap": {
+    "message": "Abschnitte per Tippen markieren"
+  },
+  "actionShiftBack": {
+    "message": "Schleife um ihre Länge zurück"
+  },
+  "actionShiftForward": {
+    "message": "Schleife um ihre Länge vor"
+  },
+  "actionHalve": {
+    "message": "Schleifenlänge halbieren"
+  },
+  "actionDouble": {
+    "message": "Schleifenlänge verdoppeln"
+  },
+  "keyOff": {
+    "message": "Aus"
+  },
+  "withKey": {
+    "message": "{label}  ({key})"
+  },
+  "sectionLoop": {
+    "message": "Abschnittsschleife"
+  },
+  "sectionLoopTitle": {
+    "message": "Abschnittsschleife (Loopsmith)"
+  },
+  "addLoop": {
+    "message": "Schleife hinzufügen"
+  },
+  "addLoopTitle": {
+    "message": "Schleife an der aktuellen Zeit hinzufügen\nUmschalt+Klick: direkt nach dieser Schleife"
+  },
+  "loops": {
+    "message": "Schleifen"
+  },
+  "more": {
+    "message": "Mehr"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "dragToMove": {
+    "message": "Zum Verschieben ziehen (Doppelklick: zurück an den üblichen Platz)"
+  },
+  "gotIt": {
+    "message": "Verstanden"
+  },
+  "tipShortcuts": {
+    "message": "Tipp: Alle Tastenkürzel stehen unter ⋯"
+  },
+  "renameTheLoop": {
+    "message": "Schleife umbenennen"
+  },
+  "renameLoopN": {
+    "message": "Schleife {n} umbenennen"
+  },
+  "fineOn": {
+    "message": "Zeiten auf Hundertstelsekunden"
+  },
+  "fineOffMenu": {
+    "message": "Zeiten auf Zehntelsekunden runden"
+  },
+  "fineOff": {
+    "message": "Zeiten auf Zehntelsekunden"
+  },
+  "stripHideWhileLooping": {
+    "message": "Leiste während der Schleife ausblenden"
+  },
+  "stripShowWhileLooping": {
+    "message": "Leiste während der Schleife zeigen"
+  },
+  "addLoopAfter": {
+    "message": "Schleife direkt danach hinzufügen"
+  },
+  "loopThisChapter": {
+    "message": "Dieses Kapitel als Schleife"
+  },
+  "loopChapterNamed": {
+    "message": "Kapitel als Schleife: {title}"
+  },
+  "stepOrResize": {
+    "message": "Schleife verschieben oder Länge ändern"
+  },
+  "copyShareLink": {
+    "message": "Link mit Schleifen kopieren"
+  },
+  "sortLoops": {
+    "message": "Schleifen nach Startzeit nummerieren"
+  },
+  "removeAllLoops": {
+    "message": "Alle Schleifen entfernen"
+  },
+  "keyboardShortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "helpMark": {
+    "message": "Anfang / Ende auf aktuelle Zeit"
+  },
+  "helpNextPrev": {
+    "message": "Nächste / vorherige Schleife"
+  },
+  "helpTap": {
+    "message": "Tippen zum Markieren: jeder Druck beendet einen Abschnitt und beginnt den nächsten"
+  },
+  "helpShift": {
+    "message": "Schleife um ihre Länge zurück / vor"
+  },
+  "helpScale": {
+    "message": "Schleifenlänge halbieren / verdoppeln"
+  },
+  "helpGoto": {
+    "message": "Zu Schleife 1 … 9 (nicht auf AZERTY-Tastaturen)"
+  },
+  "loopNameAria": {
+    "message": "Name von Schleife {n}"
+  },
+  "looping": {
+    "message": "Schleife läuft"
+  },
+  "turnLoopingOff": {
+    "message": "Schleife ausschalten"
+  },
+  "openEditor": {
+    "message": "Editor öffnen"
+  },
+  "hideStrip": {
+    "message": "Diese Leiste ausblenden (Schleife läuft weiter)"
+  },
+  "loopStart": {
+    "message": "Schleifenanfang"
+  },
+  "loopEnd": {
+    "message": "Schleifenende"
+  },
+  "trackTitle": {
+    "message": "Die Griffe A und B ziehen, oder den Balken dazwischen, um die ganze Schleife zu verschieben"
+  },
+  "zoomAria": {
+    "message": "Regler auf diese Schleife zoomen"
+  },
+  "zoomTitle": {
+    "message": "Auf diese Schleife zoomen oder zurück zum ganzen Video\nMausrad auf dem Regler zoomt frei · Umschalt+Mausrad verschiebt · Doppelklick setzt zurück"
+  },
+  "miniTitle": {
+    "message": "Übersicht: ziehen, um den Zoom-Ausschnitt zu verschieben"
+  },
+  "lengthOf": {
+    "message": "Länge {len}"
+  },
+  "fieldStart": {
+    "message": "Anfang"
+  },
+  "fieldEnd": {
+    "message": "Ende"
+  },
+  "timeInputTitle": {
+    "message": "Zeit eingeben: 9:00 · 1:02:03 · 90s · 9m30s\n↑ / ↓ ändern den Teil unter dem Cursor"
+  },
+  "startEarlier": {
+    "message": "Anfang früher"
+  },
+  "startLater": {
+    "message": "Anfang später"
+  },
+  "endEarlier": {
+    "message": "Ende früher"
+  },
+  "endLater": {
+    "message": "Ende später"
+  },
+  "stepEarlierTitle": {
+    "message": "−1 s  (Umschalt: 10 s · Alt: kleinster Schritt)"
+  },
+  "stepLaterTitle": {
+    "message": "+1 s  (Umschalt: 10 s · Alt: kleinster Schritt)"
+  },
+  "setStartNow": {
+    "message": "Anfang auf die aktuelle Zeit setzen"
+  },
+  "setEndNow": {
+    "message": "Ende auf die aktuelle Zeit setzen"
+  },
+  "useCurrentTime": {
+    "message": "Aktuelle Zeit übernehmen  ({key})"
+  },
+  "chainStart": {
+    "message": "Nach {name} beginnen"
+  },
+  "chainStartTitle": {
+    "message": "Diese Schleife bei {time} beginnen, genau wo {name} endet"
+  },
+  "chainEnd": {
+    "message": "Vor {name} enden"
+  },
+  "chainEndTitle": {
+    "message": "Diese Schleife bei {time} enden, genau wo {name} beginnt"
+  },
+  "countTitle": {
+    "message": "Wie oft diese Schleife spielt"
+  },
+  "fewerPlays": {
+    "message": "Weniger Durchläufe"
+  },
+  "morePlays": {
+    "message": "Mehr Durchläufe"
+  },
+  "fewerTitle": {
+    "message": "Weniger  (Umschalt: 10)"
+  },
+  "moreTitle": {
+    "message": "Mehr  (Umschalt: 10)"
+  },
+  "repeatForever": {
+    "message": "Endlos wiederholen"
+  },
+  "timesToPlay": {
+    "message": "Durchläufe"
+  },
+  "betweenLoops": {
+    "message": "Zwischen Schleifen"
+  },
+  "playOn": {
+    "message": "Weiter"
+  },
+  "betweenPlayTitle": {
+    "message": "Wenn eine Schleife fertig ist, bis zur nächsten weiterspielen (eine Schleife, die darin beginnt, spielt als nächste ab ihrem Anfang)"
+  },
+  "jump": {
+    "message": "Springen"
+  },
+  "betweenJumpTitle": {
+    "message": "Wenn eine Schleife fertig ist, den Teil davor überspringen und zum Anfang der nächsten springen"
+  },
+  "afterLast": {
+    "message": "Nach der letzten"
+  },
+  "endPlayTitle": {
+    "message": "Nach der letzten Schleife das Video weiterspielen"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "endPauseTitle": {
+    "message": "Nach der letzten Schleife pausieren"
+  },
+  "repeat": {
+    "message": "Wiederholen"
+  },
+  "endRepeatTitle": {
+    "message": "Alle Schleifen erneut spielen, eine bestimmte Anzahl von Malen oder endlos"
+  },
+  "next": {
+    "message": "Nächstes"
+  },
+  "endNextTitle": {
+    "message": "Nach der letzten Schleife zum nächsten Titel oder Video (die Weiter-Taste der Seite; ohne sie bis zum Ende springen)"
+  },
+  "fewerRounds": {
+    "message": "Weniger Runden"
+  },
+  "moreRounds": {
+    "message": "Mehr Runden"
+  },
+  "setsForeverAria": {
+    "message": "Die Schleifen endlos wiederholen"
+  },
+  "againAndAgain": {
+    "message": "Endlos"
+  },
+  "rounds": {
+    "message": "Runden"
+  },
+  "setsNoteForever": {
+    "message": "Immer wieder, bis du stoppst"
+  },
+  "setsNote_one": {
+    "message": "Insgesamt {n} Durchgang, dann Pause"
+  },
+  "setsNote_other": {
+    "message": "Insgesamt {n} Durchgänge, dann Pause"
+  },
+  "autoLabel": {
+    "message": "Wenn Video oder Titel gespeicherte Schleifen hat"
+  },
+  "doNothing": {
+    "message": "Nichts tun"
+  },
+  "autoWaitTitle": {
+    "message": "Die Schleife bleibt aus, bis du sie einschaltest"
+  },
+  "turnLoopingOn": {
+    "message": "Schleife einschalten"
+  },
+  "autoOn": {
+    "message": "Einschalten"
+  },
+  "autoOnTitle": {
+    "message": "Die Schleife schaltet sich beim Laden selbst ein; die Wiedergabe bleibt, wo sie ist"
+  },
+  "playLoop1": {
+    "message": "Ab Schleife 1"
+  },
+  "autoStartTitle": {
+    "message": "Die Schleife schaltet sich ein und die Wiedergabe springt zum Anfang der ersten Schleife"
+  },
+  "forAllLoops": {
+    "message": "für alle Schleifen"
+  },
+  "deleteLoopN": {
+    "message": "Schleife {n} löschen"
+  },
+  "deleteTheLoop": {
+    "message": "Schleife löschen"
+  },
+  "canUndo": {
+    "message": "{label} (rückgängig machbar)"
+  },
+  "thenSwitchedOff": {
+    "message": "Ausgeschaltet: bleibt erhalten, wird aber nicht gespielt"
+  },
+  "thenForever": {
+    "message": "Wiederholt sich, bis du sie überspringst oder die Schleife ausschaltest"
+  },
+  "thenFromStart": {
+    "message": "Dann {name}, von vorn"
+  },
+  "thenJumpsTo": {
+    "message": "Dann Sprung zu {name}"
+  },
+  "thenPlaysInto": {
+    "message": "Dann weiter bis {name}"
+  },
+  "thenPauses": {
+    "message": "Dann Pause"
+  },
+  "thenStartOver": {
+    "message": "Dann beginnen alle Schleifen von vorn"
+  },
+  "thenNextVideo": {
+    "message": "Dann das nächste Video"
+  },
+  "thenNextTrack": {
+    "message": "Dann der nächste Titel"
+  },
+  "thenPlaysOn": {
+    "message": "Dann geht die Wiedergabe weiter"
+  },
+  "lastThenPauses": {
+    "message": "Letzte Schleife, dann Pause"
+  },
+  "lastThenStartOver": {
+    "message": "Letzte Schleife, dann alles von vorn"
+  },
+  "lastThenNextVideo": {
+    "message": "Letzte Schleife, dann das nächste Video"
+  },
+  "lastThenNextTrack": {
+    "message": "Letzte Schleife, dann der nächste Titel"
+  },
+  "lastThenPlaysOn": {
+    "message": "Letzte Schleife, dann geht es weiter"
+  },
+  "mainTitle": {
+    "message": "Schleife ein / aus  ({key})\nDas Video bleibt, wo es ist"
+  },
+  "turnOff": {
+    "message": "Ausschalten"
+  },
+  "prevTitle": {
+    "message": "Vorherige Schleife  ({key})\nMitten in einer Wiederholung: sie neu starten"
+  },
+  "nextTitle": {
+    "message": "Zur nächsten Schleife springen  ({key})"
+  },
+  "skipRepTitle": {
+    "message": "Diese Wiederholung überspringen: sie zählt als gespielt  ({key})"
+  },
+  "playLoopNFromStart": {
+    "message": "Schleife {n} von vorn spielen"
+  },
+  "playThisLoopFromStart": {
+    "message": "Diese Schleife von vorn spielen"
+  },
+  "startTitle": {
+    "message": "{label}  ({key})\nSchaltet die Schleife ein, falls sie aus ist"
+  },
+  "repN": {
+    "message": "Wdh. {n}"
+  },
+  "nextName": {
+    "message": "Als Nächstes: {name}"
+  },
+  "loopAhead": {
+    "message": "Schleife folgt"
+  },
+  "pastLoops": {
+    "message": "Nach den Schleifen"
+  },
+  "roundN": {
+    "message": "Runde {n}"
+  },
+  "roundNofM": {
+    "message": "Runde {n}/{m}"
+  },
+  "loopN": {
+    "message": "Schleife {n}"
+  },
+  "loopLowerN": {
+    "message": "Schleife {n}"
+  },
+  "loopSingle": {
+    "message": "Schleife"
+  },
+  "wholeVideo": {
+    "message": "Ganzes Video"
+  },
+  "wholeTrack": {
+    "message": "Ganzer Titel"
+  },
+  "thirtyFromHere": {
+    "message": "30 s ab hier"
+  },
+  "thirtyTitle": {
+    "message": "Eine 30-Sekunden-Schleife ab der aktuellen Zeit"
+  },
+  "createLoop1": {
+    "message": "Schleife 1 anlegen"
+  },
+  "emptyTip": {
+    "message": "Oder drücke beim Abspielen {a} am Anfang und {b} am Ende, oder tippe {m} bei jedem Abschnitt."
+  },
+  "liveNotice": {
+    "message": "Livestreams können nicht geloopt werden."
+  },
+  "adLooping": {
+    "message": "Werbung läuft – die Schleifen machen gleich danach weiter."
+  },
+  "adPlaying": {
+    "message": "Werbung läuft …"
+  },
+  "tooShortVideo": {
+    "message": "Dieses Video ist zu kurz für eine Abschnittsschleife."
+  },
+  "tooShortTrack": {
+    "message": "Dieser Titel ist zu kurz für eine Abschnittsschleife."
+  },
+  "waitingVideo": {
+    "message": "Warte auf das Video …"
+  },
+  "waitingTrack": {
+    "message": "Starte die Wiedergabe, um den Titel zu laden, und lege dann deine Schleifen fest."
+  },
+  "chipOff": {
+    "message": "aus"
+  },
+  "chipDotOnAria": {
+    "message": "Schleife {n} eingeschaltet"
+  },
+  "chipDotOffAria": {
+    "message": "Schleife {n} ausgeschaltet"
+  },
+  "chipDotOnTitle": {
+    "message": "Schleife {n} ausschalten. Sie bleibt erhalten, wird aber nicht gespielt."
+  },
+  "chipDotOffTitle": {
+    "message": "Schleife {n} wieder einschalten"
+  },
+  "chipNamed": {
+    "message": "{name} (Schleife {n})"
+  },
+  "chipSwitchedOff": {
+    "message": "ausgeschaltet"
+  },
+  "chipSkipped": {
+    "message": "übersprungen"
+  },
+  "chipClickAgain": {
+    "message": "Erneut klicken, um zum Anfang zu springen"
+  },
+  "chipClickToEdit": {
+    "message": "Zum Bearbeiten klicken"
+  },
+  "chipDblRename": {
+    "message": "Doppelklick zum Umbenennen"
+  },
+  "roundToast": {
+    "message": "Runde {n}"
+  },
+  "roundToastOf": {
+    "message": "Runde {n} von {m}"
+  },
+  "finishedNextVideo": {
+    "message": "Schleifen fertig · nächstes Video"
+  },
+  "finishedNextTrack": {
+    "message": "Schleifen fertig · nächster Titel"
+  },
+  "finishedRounds_one": {
+    "message": "Schleifen fertig · {n} Runde"
+  },
+  "finishedRounds_other": {
+    "message": "Schleifen fertig · {n} Runden"
+  },
+  "finishedPlayed": {
+    "message": "Schleife fertig · {n}× gespielt"
+  },
+  "loopFinished": {
+    "message": "Schleife fertig"
+  },
+  "loopsFinished": {
+    "message": "Schleifen fertig"
+  },
+  "runAgain": {
+    "message": "Noch mal"
+  },
+  "liveCantLoop": {
+    "message": "Livestreams können nicht geloopt werden"
+  },
+  "createLoopFirst": {
+    "message": "Lege zuerst eine Schleife an"
+  },
+  "videoNotReady": {
+    "message": "Das Video ist noch nicht bereit"
+  },
+  "trackNotReady": {
+    "message": "Der Titel ist noch nicht bereit"
+  },
+  "loopingSections_one": {
+    "message": "{n} Abschnitt in Schleife"
+  },
+  "loopingSections_other": {
+    "message": "{n} Abschnitte in Schleife"
+  },
+  "loopingWhat": {
+    "message": "Schleife: {what}"
+  },
+  "fromSavedLoops": {
+    "message": "{text} (gespeicherte Schleifen)"
+  },
+  "fromLoop": {
+    "message": "Ab {name} · {what}"
+  },
+  "loopingOff": {
+    "message": "Schleife aus"
+  },
+  "notAvailable": {
+    "message": "Gerade nicht verfügbar"
+  },
+  "notInLoop": {
+    "message": "Nicht in einer Schleife"
+  },
+  "repSkipped": {
+    "message": "Wiederholung übersprungen"
+  },
+  "loopSkipped": {
+    "message": "Schleife übersprungen"
+  },
+  "backTo": {
+    "message": "Zurück zu {name}"
+  },
+  "restarted": {
+    "message": "Neu gestartet"
+  },
+  "nothingBefore": {
+    "message": "Nichts davor"
+  },
+  "noLoopN": {
+    "message": "Keine Schleife {n}"
+  },
+  "noChapter": {
+    "message": "Hier ist kein Kapitel"
+  },
+  "chapterNamed": {
+    "message": "Kapitel: {name}"
+  },
+  "chapterRange": {
+    "message": "Kapitel {a} → {b}"
+  },
+  "linkCopied": {
+    "message": "Link mit Schleifen kopiert"
+  },
+  "linkCopyFailed": {
+    "message": "Link konnte nicht kopiert werden"
+  },
+  "startSetTo": {
+    "message": "Anfang auf {time} gesetzt"
+  },
+  "endSetTo": {
+    "message": "Ende auf {time} gesetzt"
+  },
+  "stripHidden": {
+    "message": "Leiste ausgeblendet. Die Schleife läuft weiter."
+  },
+  "show": {
+    "message": "Zeigen"
+  },
+  "alreadyInOrder": {
+    "message": "Schon in Reihenfolge"
+  },
+  "loopsSorted": {
+    "message": "Schleifen nach Startzeit nummeriert"
+  },
+  "maxLoops": {
+    "message": "Höchstens {n} Schleifen"
+  },
+  "noRoomAfter": {
+    "message": "Kein Platz nach dieser Schleife"
+  },
+  "tapStart": {
+    "message": "Anfang {time} · erneut tippen, um den Abschnitt zu beenden"
+  },
+  "tapMarked": {
+    "message": "{name} · {a} → {b} · erneut tippen für den nächsten Abschnitt"
+  },
+  "nothingToUndo": {
+    "message": "Nichts rückgängig zu machen"
+  },
+  "undone": {
+    "message": "Rückgängig gemacht"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "loopNRemoved": {
+    "message": "Schleife {n} entfernt"
+  },
+  "loopRemoved": {
+    "message": "Schleife entfernt"
+  },
+  "allLoopsRemoved": {
+    "message": "Alle Schleifen entfernt"
+  },
+  "sharedLoaded_one": {
+    "message": "Geteilte Schleife geladen"
+  },
+  "sharedLoaded_other": {
+    "message": "{n} geteilte Schleifen geladen"
+  },
+  "keepMine": {
+    "message": "Meine behalten"
+  },
+  "play": {
+    "message": "Abspielen"
+  },
+  "changedInOtherTab": {
+    "message": "Diese Schleifen wurden in einem anderen Tab geändert"
+  },
+  "updatedFromOtherTab": {
+    "message": "Schleifen aus einem anderen Tab aktualisiert"
+  },
+  "storageFailed": {
+    "message": "Schleifen konnten nicht gespeichert werden: Der Browserspeicher ist voll oder nicht verfügbar"
+  },
+  "pruned_one": {
+    "message": "Gespeicherte Schleifen für einen selten genutzten Eintrag wurden entfernt (höchstens 1.000)"
+  },
+  "pruned_other": {
+    "message": "Gespeicherte Schleifen für {n} selten genutzte Einträge wurden entfernt (höchstens 1.000)"
+  },
+  "backupInvalid": {
+    "message": "Keine gültige Loopsmith-Sicherungsdatei."
+  },
+  "backupNoItems": {
+    "message": "Die Sicherung enthält keine Einträge."
+  },
+  "localFile": {
+    "message": "Lokale Datei"
+  },
+  "popupSections": {
+    "message": "Bereiche"
+  },
+  "tabPage": {
+    "message": "Seite"
+  },
+  "tabSaved": {
+    "message": "Gespeichert"
+  },
+  "tabSavedCount": {
+    "message": "Gespeichert · {n}"
+  },
+  "tabKeys": {
+    "message": "Tasten"
+  },
+  "allowNewSites": {
+    "message": "Neue Seiten erlauben"
+  },
+  "permTitleOne": {
+    "message": "Loopsmith auf {site} erlauben"
+  },
+  "permTitleMany": {
+    "message": "Seitenberechtigungen aktualisieren"
+  },
+  "permSub": {
+    "message": "Neue integrierte Seiten ({sites}) brauchen nach dem Update deine Erlaubnis."
+  },
+  "allowSite": {
+    "message": "{site} erlauben"
+  },
+  "allowSites_one": {
+    "message": "{n} Seite erlauben"
+  },
+  "allowSites_other": {
+    "message": "{n} Seiten erlauben"
+  },
+  "currentMedia": {
+    "message": "Aktuelles Medium"
+  },
+  "savedLoopsOff_one": {
+    "message": "{n} gespeicherte Schleife · Schleife aus"
+  },
+  "savedLoopsOff_other": {
+    "message": "{n} gespeicherte Schleifen · Schleife aus"
+  },
+  "noLoopsYet": {
+    "message": "Noch keine Schleifen für dieses Medium"
+  },
+  "turnOn": {
+    "message": "Einschalten"
+  },
+  "playLoop": {
+    "message": "Schleife spielen"
+  },
+  "prevShort": {
+    "message": "Zurück"
+  },
+  "editor": {
+    "message": "Editor"
+  },
+  "loopingOtherTab": {
+    "message": "Schleife in einem anderen Tab"
+  },
+  "loopingActive": {
+    "message": "Schleife aktiv"
+  },
+  "goToTab": {
+    "message": "Zum Tab"
+  },
+  "stop": {
+    "message": "Stopp"
+  },
+  "localMediaFile": {
+    "message": "Lokale Mediendatei"
+  },
+  "fileAccessFirst": {
+    "message": "Erlaube zuerst den Zugriff auf Datei-URLs in den Erweiterungseinstellungen."
+  },
+  "openExtSettings": {
+    "message": "Erweiterungseinstellungen öffnen"
+  },
+  "fileAccessNote": {
+    "message": "Schalte „Zugriff auf Datei-URLs zulassen“ ein, komm dann zurück und aktiviere lokale Dateien."
+  },
+  "onLocalFiles": {
+    "message": "Für lokale Dateien an. Fahre über den Player für die Schleifentaste."
+  },
+  "turnOffLocalFiles": {
+    "message": "Für lokale Dateien ausschalten"
+  },
+  "offLocalFiles": {
+    "message": "Für lokale Dateien aus."
+  },
+  "turnOnLocalFiles": {
+    "message": "Für lokale Dateien einschalten"
+  },
+  "reloadFileTab": {
+    "message": "Lade den Datei-Tab neu, um die Schleifentaste zu entfernen."
+  },
+  "thisPage": {
+    "message": "Diese Seite"
+  },
+  "cantRunHere": {
+    "message": "Loopsmith läuft nicht auf Browserseiten. Öffne eine Seite mit einem Video oder einer Audiodatei."
+  },
+  "noAccess": {
+    "message": "Loopsmith hat keinen Zugriff auf {site}."
+  },
+  "allowOn": {
+    "message": "Auf {site} erlauben"
+  },
+  "worksOn": {
+    "message": "Funktioniert auf {site} sofort."
+  },
+  "onEverywhere": {
+    "message": "Auf allen Websites an."
+  },
+  "turnOffEverywhere": {
+    "message": "Auf allen Websites ausschalten"
+  },
+  "onThisSite": {
+    "message": "Auf dieser Seite an. Fahre über ein Video für die Schleifentaste."
+  },
+  "turnOffThisSite": {
+    "message": "Auf dieser Seite ausschalten"
+  },
+  "offThisSite": {
+    "message": "Auf dieser Seite aus."
+  },
+  "turnOnThisSite": {
+    "message": "Auf dieser Seite einschalten"
+  },
+  "turnOnEverywhere": {
+    "message": "Auf allen Websites einschalten"
+  },
+  "reloadToRemove": {
+    "message": "Lade die Seite neu, um die Schleifentaste zu entfernen."
+  },
+  "reloadPage": {
+    "message": "Seite neu laden"
+  },
+  "copyDiagnostics": {
+    "message": "Diagnose für einen Fehlerbericht kopieren"
+  },
+  "diagnostics": {
+    "message": "Diagnose"
+  },
+  "reportCopied": {
+    "message": "Kopiert. Füge es in deinen Fehlerbericht ein."
+  },
+  "reportSelect": {
+    "message": "Markiere und kopiere den Text unten."
+  },
+  "searchPlaceholder": {
+    "message": "Gespeicherte Titel oder Videos suchen …"
+  },
+  "searchAria": {
+    "message": "Gespeicherte Schleifen durchsuchen"
+  },
+  "removedItem": {
+    "message": "„{title}“ entfernt"
+  },
+  "noMatches": {
+    "message": "Keine gespeicherten Einträge passen zur Suche."
+  },
+  "libraryEmpty": {
+    "message": "Schleifen, die du auf einem Video oder Titel speicherst, erscheinen hier."
+  },
+  "loopCount_one": {
+    "message": "{n} Schleife"
+  },
+  "loopCount_other": {
+    "message": "{n} Schleifen"
+  },
+  "localFileTitle": {
+    "message": "Lokale Datei: im Browser öffnen, um ihre gespeicherten Schleifen zu nutzen"
+  },
+  "openLocalFileNote": {
+    "message": "Öffne diese lokale Datei in einem Browser-Tab, um ihre Schleifen zu spielen."
+  },
+  "deleteSavedFor": {
+    "message": "Gespeicherte Schleifen für {title} löschen"
+  },
+  "deleteSaved": {
+    "message": "Gespeicherte Schleifen löschen"
+  },
+  "exportJson": {
+    "message": "Als JSON exportieren"
+  },
+  "importJson": {
+    "message": "JSON importieren"
+  },
+  "exported_one": {
+    "message": "{n} gespeicherter Eintrag exportiert."
+  },
+  "exported_other": {
+    "message": "{n} gespeicherte Einträge exportiert."
+  },
+  "cantReadJson": {
+    "message": "JSON-Datei konnte nicht gelesen werden."
+  },
+  "importAdded_one": {
+    "message": "{n} hinzugefügt"
+  },
+  "importAdded_other": {
+    "message": "{n} hinzugefügt"
+  },
+  "importUpdated_one": {
+    "message": "{n} aktualisiert"
+  },
+  "importUpdated_other": {
+    "message": "{n} aktualisiert"
+  },
+  "importKept_one": {
+    "message": "{n} behalten (neuer)"
+  },
+  "importKept_other": {
+    "message": "{n} behalten (neuer)"
+  },
+  "importComplete": {
+    "message": "Import abgeschlossen: {parts}."
+  },
+  "nothingNew": {
+    "message": "Nichts Neues zu importieren."
+  },
+  "keysHint": {
+    "message": "Klicke auf ein Kürzel, um es zu ändern (Rücktaste schaltet es aus)."
+  },
+  "keysFoot": {
+    "message": "{keys} springt zu Schleife 1…9."
+  },
+  "resetDefaults": {
+    "message": "Zurücksetzen"
+  },
+  "browserShortcuts": {
+    "message": "Browserweite Kürzel"
+  },
+  "pressKeys": {
+    "message": "Tasten drücken …"
+  },
+  "keyBtnTitle": {
+    "message": "Klicken, dann ein Kürzel mit Umschalt, Alt, Strg oder Cmd drücken (Rücktaste schaltet es aus)"
+  },
+  "needModifier": {
+    "message": "Nimm Umschalt, Alt, Strg oder Cmd dazu, damit normale Seitentasten weiter funktionieren."
+  },
+  "restoredDefaults": {
+    "message": "Standardkürzel wiederhergestellt."
+  },
+  "firefoxShortcuts": {
+    "message": "Öffne in Firefox about:addons → ⚙️ → Tastenkombinationen für Erweiterungen verwalten, um fensterweite Kürzel festzulegen."
+  }
+}

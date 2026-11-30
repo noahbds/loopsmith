@@ -28,7 +28,7 @@ export default {
   // Its icons are images: the button takes the colour of its clock (light or dark theme).
   barTint: () => document.querySelector('.playbackTimeline__duration'),
   engaged: () => true,
-  waitingText: 'Press play to load the track, then set your loops.',
+  waitingKey: 'waitingTrack',
 
   identify(p) {
     const d = p.duration;

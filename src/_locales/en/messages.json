@@ -1,0 +1,1011 @@
+{
+  "locale": {
+    "message": "en",
+    "description": "The code of this translation (en, fr, pt-BR…). Used for plural rules and the page language."
+  },
+  "extName": {
+    "message": "Loopsmith: A-B Loop for Any Video",
+    "description": "Extension name in the store and the browser (75 characters at most)."
+  },
+  "extDescription": {
+    "message": "Repeat one or several sections of a video a chosen number of times. Drag the handles, type a timestamp, or grab the current time.",
+    "description": "Store and add-on manager description (132 characters at most)."
+  },
+  "cmdToggle": {
+    "message": "Turn looping on or off"
+  },
+  "cmdPlay": {
+    "message": "Play the selected loop from its start"
+  },
+  "cmdMarkStart": {
+    "message": "Set loop start (A) to the current time"
+  },
+  "cmdMarkEnd": {
+    "message": "Set loop end (B) to the current time"
+  },
+  "cmdNext": {
+    "message": "Skip to the next loop"
+  },
+  "cmdPrev": {
+    "message": "Go to the previous loop"
+  },
+  "actionMarkA": {
+    "message": "Start at the current time"
+  },
+  "actionMarkB": {
+    "message": "End at the current time"
+  },
+  "actionStart": {
+    "message": "Play the selected loop"
+  },
+  "actionToggle": {
+    "message": "Looping on / off"
+  },
+  "actionNext": {
+    "message": "Next loop"
+  },
+  "actionPrev": {
+    "message": "Previous loop"
+  },
+  "actionSkipRep": {
+    "message": "Skip this repetition"
+  },
+  "actionRestart": {
+    "message": "Restart this repetition"
+  },
+  "actionTap": {
+    "message": "Tap to mark sections"
+  },
+  "actionShiftBack": {
+    "message": "Move loop back by its length"
+  },
+  "actionShiftForward": {
+    "message": "Move loop ahead by its length"
+  },
+  "actionHalve": {
+    "message": "Halve loop length"
+  },
+  "actionDouble": {
+    "message": "Double loop length"
+  },
+  "keyOff": {
+    "message": "Off",
+    "description": "Shown instead of a key combination when a shortcut is turned off."
+  },
+  "withKey": {
+    "message": "{label}  ({key})",
+    "description": "A button tooltip followed by its keyboard shortcut."
+  },
+  "sectionLoop": {
+    "message": "Section loop",
+    "description": "Name of the loop button and the panel it opens."
+  },
+  "sectionLoopTitle": {
+    "message": "Section loop (Loopsmith)"
+  },
+  "addLoop": {
+    "message": "Add a loop"
+  },
+  "addLoopTitle": {
+    "message": "Add a loop at the current time\nShift+click: right after this loop"
+  },
+  "loops": {
+    "message": "Loops"
+  },
+  "more": {
+    "message": "More"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "dragToMove": {
+    "message": "Drag to move (double-click: back to the usual place)"
+  },
+  "gotIt": {
+    "message": "Got it"
+  },
+  "tipShortcuts": {
+    "message": "Tip: every shortcut is listed under ⋯",
+    "description": "⋯ is the \"More\" menu button."
+  },
+  "renameTheLoop": {
+    "message": "Rename the loop"
+  },
+  "renameLoopN": {
+    "message": "Rename loop {n}"
+  },
+  "fineOn": {
+    "message": "Times to hundredths of a second"
+  },
+  "fineOffMenu": {
+    "message": "Round times to tenths of a second"
+  },
+  "fineOff": {
+    "message": "Times to tenths of a second"
+  },
+  "stripHideWhileLooping": {
+    "message": "Hide the strip while looping"
+  },
+  "stripShowWhileLooping": {
+    "message": "Show a strip while looping"
+  },
+  "addLoopAfter": {
+    "message": "Add a loop right after this one"
+  },
+  "loopThisChapter": {
+    "message": "Loop this chapter"
+  },
+  "loopChapterNamed": {
+    "message": "Loop chapter: {title}",
+    "description": "{title} is the video chapter’s name."
+  },
+  "stepOrResize": {
+    "message": "Step or resize loop"
+  },
+  "copyShareLink": {
+    "message": "Copy link with loops"
+  },
+  "sortLoops": {
+    "message": "Number loops by start time"
+  },
+  "removeAllLoops": {
+    "message": "Remove all loops"
+  },
+  "keyboardShortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "helpMark": {
+    "message": "Start / end at the current time"
+  },
+  "helpNextPrev": {
+    "message": "Next / previous loop"
+  },
+  "helpTap": {
+    "message": "Tap to mark: each press ends a section and starts the next"
+  },
+  "helpShift": {
+    "message": "Move loop back / ahead by its length"
+  },
+  "helpScale": {
+    "message": "Halve / double loop length"
+  },
+  "helpGoto": {
+    "message": "Go to loop 1 … 9 (not on AZERTY keyboards)"
+  },
+  "loopNameAria": {
+    "message": "Name of loop {n}"
+  },
+  "looping": {
+    "message": "Looping"
+  },
+  "turnLoopingOff": {
+    "message": "Turn looping off"
+  },
+  "openEditor": {
+    "message": "Open the editor"
+  },
+  "hideStrip": {
+    "message": "Hide this strip (looping goes on)"
+  },
+  "loopStart": {
+    "message": "Loop start"
+  },
+  "loopEnd": {
+    "message": "Loop end"
+  },
+  "trackTitle": {
+    "message": "Drag the A and B handles, or the bar between them to move the whole loop"
+  },
+  "zoomAria": {
+    "message": "Zoom the slider on this loop"
+  },
+  "zoomTitle": {
+    "message": "Zoom on this loop, or back to the whole video\nMouse wheel on the slider zooms freely · Shift+wheel moves · double-click resets"
+  },
+  "miniTitle": {
+    "message": "Overview: drag to move the zoomed window"
+  },
+  "lengthOf": {
+    "message": "Length {len}",
+    "description": "{len} is a duration such as 0:12.5"
+  },
+  "fieldStart": {
+    "message": "Start",
+    "description": "Label of the loop start (A) time field."
+  },
+  "fieldEnd": {
+    "message": "End",
+    "description": "Label of the loop end (B) time field."
+  },
+  "timeInputTitle": {
+    "message": "Type a time: 9:00 · 1:02:03 · 90s · 9m30s\n↑ / ↓ adjust the part under the cursor",
+    "description": "Keep the example times as they are: they show the formats that can be typed."
+  },
+  "startEarlier": {
+    "message": "Start earlier"
+  },
+  "startLater": {
+    "message": "Start later"
+  },
+  "endEarlier": {
+    "message": "End earlier"
+  },
+  "endLater": {
+    "message": "End later"
+  },
+  "stepEarlierTitle": {
+    "message": "−1 s  (Shift: 10 s · Alt: the finest step)"
+  },
+  "stepLaterTitle": {
+    "message": "+1 s  (Shift: 10 s · Alt: the finest step)"
+  },
+  "setStartNow": {
+    "message": "Set start to the current time"
+  },
+  "setEndNow": {
+    "message": "Set end to the current time"
+  },
+  "useCurrentTime": {
+    "message": "Use the current time  ({key})"
+  },
+  "chainStart": {
+    "message": "Start after {name}",
+    "description": "{name} is a loop: \"Loop 2\" or its own name."
+  },
+  "chainStartTitle": {
+    "message": "Start this loop at {time}, right where {name} ends"
+  },
+  "chainEnd": {
+    "message": "End before {name}"
+  },
+  "chainEndTitle": {
+    "message": "End this loop at {time}, right where {name} starts"
+  },
+  "countTitle": {
+    "message": "How many times this loop plays"
+  },
+  "fewerPlays": {
+    "message": "Fewer plays"
+  },
+  "morePlays": {
+    "message": "More plays"
+  },
+  "fewerTitle": {
+    "message": "Fewer  (Shift: 10)"
+  },
+  "moreTitle": {
+    "message": "More  (Shift: 10)"
+  },
+  "repeatForever": {
+    "message": "Repeat forever"
+  },
+  "timesToPlay": {
+    "message": "Times to play"
+  },
+  "betweenLoops": {
+    "message": "Between loops"
+  },
+  "playOn": {
+    "message": "Play on",
+    "description": "Keep playing (don’t stop or jump). A short button label."
+  },
+  "betweenPlayTitle": {
+    "message": "When a loop is done, keep playing up to the next one (a loop that starts inside it plays next, from its start)"
+  },
+  "jump": {
+    "message": "Jump",
+    "description": "A short button label."
+  },
+  "betweenJumpTitle": {
+    "message": "When a loop is done, skip the stretch before the next one and jump to its start"
+  },
+  "afterLast": {
+    "message": "After the last",
+    "description": "Heading: what happens after the last loop."
+  },
+  "endPlayTitle": {
+    "message": "After the last loop, keep playing the video"
+  },
+  "pause": {
+    "message": "Pause",
+    "description": "A short button label."
+  },
+  "endPauseTitle": {
+    "message": "Pause after the last loop"
+  },
+  "repeat": {
+    "message": "Repeat",
+    "description": "A short button label."
+  },
+  "endRepeatTitle": {
+    "message": "Play all the loops again, a number of times or again and again"
+  },
+  "next": {
+    "message": "Next",
+    "description": "A short button label: go to the next track or video, or the next loop."
+  },
+  "endNextTitle": {
+    "message": "After the last loop, go to the next track or video (the site’s own next button; without one, skip to the end)"
+  },
+  "fewerRounds": {
+    "message": "Fewer rounds"
+  },
+  "moreRounds": {
+    "message": "More rounds"
+  },
+  "setsForeverAria": {
+    "message": "Play the loops again and again"
+  },
+  "againAndAgain": {
+    "message": "Again and again"
+  },
+  "rounds": {
+    "message": "Rounds",
+    "description": "How many times the whole set of loops plays."
+  },
+  "setsNoteForever": {
+    "message": "Again and again, until you stop"
+  },
+  "setsNote_one": {
+    "message": "{n} time through in all, then pauses"
+  },
+  "setsNote_other": {
+    "message": "{n} times through in all, then pauses"
+  },
+  "autoLabel": {
+    "message": "If the video or track has saved loops"
+  },
+  "doNothing": {
+    "message": "Do nothing"
+  },
+  "autoWaitTitle": {
+    "message": "Looping stays off until you turn it on"
+  },
+  "turnLoopingOn": {
+    "message": "Turn looping on"
+  },
+  "autoOn": {
+    "message": "Turn looping on",
+    "description": "Short button label: when saved loops load, turn looping on."
+  },
+  "autoOnTitle": {
+    "message": "Looping turns on by itself as soon as it loads; playback stays where it is"
+  },
+  "playLoop1": {
+    "message": "Play loop 1"
+  },
+  "autoStartTitle": {
+    "message": "Looping turns on and playback jumps to the start of the first loop"
+  },
+  "forAllLoops": {
+    "message": "for all loops",
+    "description": "Section divider, shown in small capitals."
+  },
+  "deleteLoopN": {
+    "message": "Delete loop {n}"
+  },
+  "deleteTheLoop": {
+    "message": "Delete the loop"
+  },
+  "canUndo": {
+    "message": "{label} (can be undone)"
+  },
+  "thenSwitchedOff": {
+    "message": "Switched off: kept, but not played"
+  },
+  "thenForever": {
+    "message": "Repeats until you skip it or turn looping off"
+  },
+  "thenFromStart": {
+    "message": "Then {name}, from its start"
+  },
+  "thenJumpsTo": {
+    "message": "Then jumps to {name}"
+  },
+  "thenPlaysInto": {
+    "message": "Then plays on into {name}"
+  },
+  "thenPauses": {
+    "message": "Then pauses"
+  },
+  "thenStartOver": {
+    "message": "Then all loops start over"
+  },
+  "thenNextVideo": {
+    "message": "Then the next video"
+  },
+  "thenNextTrack": {
+    "message": "Then the next track"
+  },
+  "thenPlaysOn": {
+    "message": "Then plays on"
+  },
+  "lastThenPauses": {
+    "message": "Last loop, then pauses"
+  },
+  "lastThenStartOver": {
+    "message": "Last loop, then all loops start over"
+  },
+  "lastThenNextVideo": {
+    "message": "Last loop, then the next video"
+  },
+  "lastThenNextTrack": {
+    "message": "Last loop, then the next track"
+  },
+  "lastThenPlaysOn": {
+    "message": "Last loop, then plays on"
+  },
+  "mainTitle": {
+    "message": "Turn looping on / off  ({key})\nThe video stays where it is"
+  },
+  "turnOff": {
+    "message": "Turn off"
+  },
+  "prevTitle": {
+    "message": "Previous loop  ({key})\nLater in a repetition: restart it"
+  },
+  "nextTitle": {
+    "message": "Skip to the next loop  ({key})"
+  },
+  "skipRepTitle": {
+    "message": "Skip this repetition: it counts as played  ({key})"
+  },
+  "playLoopNFromStart": {
+    "message": "Play loop {n} from its start"
+  },
+  "playThisLoopFromStart": {
+    "message": "Play this loop from its start"
+  },
+  "startTitle": {
+    "message": "{label}  ({key})\nTurns looping on if it is off"
+  },
+  "repN": {
+    "message": "Rep {n}",
+    "description": "Short for repetition. {n} is like \"2 / 5\"."
+  },
+  "nextName": {
+    "message": "Next: {name}"
+  },
+  "loopAhead": {
+    "message": "Loop ahead"
+  },
+  "pastLoops": {
+    "message": "Past the loops"
+  },
+  "roundN": {
+    "message": "round {n}",
+    "description": "Shown after the status, as in \"Loop 1 · 2 / 3 · round 2\"."
+  },
+  "roundNofM": {
+    "message": "round {n}/{m}"
+  },
+  "loopN": {
+    "message": "Loop {n}"
+  },
+  "loopLowerN": {
+    "message": "loop {n}",
+    "description": "Used inside a sentence, as in \"Then jumps to loop 2\"."
+  },
+  "loopSingle": {
+    "message": "Loop",
+    "description": "The loop, when there is only one."
+  },
+  "wholeVideo": {
+    "message": "Whole video"
+  },
+  "wholeTrack": {
+    "message": "Whole track"
+  },
+  "thirtyFromHere": {
+    "message": "30 s from here"
+  },
+  "thirtyTitle": {
+    "message": "A 30-second loop that starts at the current time"
+  },
+  "createLoop1": {
+    "message": "Create loop 1"
+  },
+  "emptyTip": {
+    "message": "Or, while it plays, press {a} at the start and {b} at the end, or tap {m} at each section."
+  },
+  "liveNotice": {
+    "message": "Live streams can’t be looped."
+  },
+  "adLooping": {
+    "message": "Ad playing — the loops pick up right after."
+  },
+  "adPlaying": {
+    "message": "Ad playing…"
+  },
+  "tooShortVideo": {
+    "message": "This video is too short to loop a section."
+  },
+  "tooShortTrack": {
+    "message": "This track is too short to loop a section."
+  },
+  "waitingVideo": {
+    "message": "Waiting for the video…"
+  },
+  "waitingTrack": {
+    "message": "Press play to load the track, then set your loops."
+  },
+  "chipOff": {
+    "message": "off",
+    "description": "Very short: shown on a loop chip that is switched off."
+  },
+  "chipDotOnAria": {
+    "message": "Loop {n} switched on"
+  },
+  "chipDotOffAria": {
+    "message": "Loop {n} switched off"
+  },
+  "chipDotOnTitle": {
+    "message": "Switch loop {n} off. It is kept, just not played."
+  },
+  "chipDotOffTitle": {
+    "message": "Switch loop {n} back on"
+  },
+  "chipNamed": {
+    "message": "{name} (loop {n})",
+    "description": "{name} is the name the user gave the loop."
+  },
+  "chipSwitchedOff": {
+    "message": "switched off"
+  },
+  "chipSkipped": {
+    "message": "skipped"
+  },
+  "chipClickAgain": {
+    "message": "Click again to jump to its start"
+  },
+  "chipClickToEdit": {
+    "message": "Click to edit"
+  },
+  "chipDblRename": {
+    "message": "double-click to rename"
+  },
+  "roundToast": {
+    "message": "Round {n}"
+  },
+  "roundToastOf": {
+    "message": "Round {n} of {m}"
+  },
+  "finishedNextVideo": {
+    "message": "Loops finished · next video"
+  },
+  "finishedNextTrack": {
+    "message": "Loops finished · next track"
+  },
+  "finishedRounds_one": {
+    "message": "Loops finished · {n} round"
+  },
+  "finishedRounds_other": {
+    "message": "Loops finished · {n} rounds"
+  },
+  "finishedPlayed": {
+    "message": "Loop finished · played {n}×"
+  },
+  "loopFinished": {
+    "message": "Loop finished"
+  },
+  "loopsFinished": {
+    "message": "Loops finished"
+  },
+  "runAgain": {
+    "message": "Run again"
+  },
+  "liveCantLoop": {
+    "message": "Live streams can’t be looped"
+  },
+  "createLoopFirst": {
+    "message": "Create a loop first"
+  },
+  "videoNotReady": {
+    "message": "The video isn’t ready yet"
+  },
+  "trackNotReady": {
+    "message": "The track isn’t ready yet"
+  },
+  "loopingSections_one": {
+    "message": "Looping {n} section"
+  },
+  "loopingSections_other": {
+    "message": "Looping {n} sections"
+  },
+  "loopingWhat": {
+    "message": "Looping {what}",
+    "description": "{what} is a loop’s times, like \"0:10 → 0:20 · 5×\"."
+  },
+  "fromSavedLoops": {
+    "message": "{text} (saved loops)"
+  },
+  "fromLoop": {
+    "message": "From {name} · {what}"
+  },
+  "loopingOff": {
+    "message": "Looping off"
+  },
+  "notAvailable": {
+    "message": "Not available right now"
+  },
+  "notInLoop": {
+    "message": "Not inside a loop"
+  },
+  "repSkipped": {
+    "message": "Repetition skipped"
+  },
+  "loopSkipped": {
+    "message": "Loop skipped"
+  },
+  "backTo": {
+    "message": "Back to {name}"
+  },
+  "restarted": {
+    "message": "Restarted"
+  },
+  "nothingBefore": {
+    "message": "Nothing before this"
+  },
+  "noLoopN": {
+    "message": "No loop {n}"
+  },
+  "noChapter": {
+    "message": "No chapter here"
+  },
+  "chapterNamed": {
+    "message": "Chapter: {name}"
+  },
+  "chapterRange": {
+    "message": "Chapter {a} → {b}"
+  },
+  "linkCopied": {
+    "message": "Link with loops copied"
+  },
+  "linkCopyFailed": {
+    "message": "Couldn’t copy link"
+  },
+  "startSetTo": {
+    "message": "Start set to {time}"
+  },
+  "endSetTo": {
+    "message": "End set to {time}"
+  },
+  "stripHidden": {
+    "message": "Strip hidden. Looping goes on."
+  },
+  "show": {
+    "message": "Show"
+  },
+  "alreadyInOrder": {
+    "message": "Already in order"
+  },
+  "loopsSorted": {
+    "message": "Loops numbered by start time"
+  },
+  "maxLoops": {
+    "message": "{n} loops is the maximum"
+  },
+  "noRoomAfter": {
+    "message": "No room after this loop"
+  },
+  "tapStart": {
+    "message": "Start {time} · tap again to end the section"
+  },
+  "tapMarked": {
+    "message": "{name} · {a} → {b} · tap again for the next section"
+  },
+  "nothingToUndo": {
+    "message": "Nothing to undo"
+  },
+  "undone": {
+    "message": "Undone"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "loopNRemoved": {
+    "message": "Loop {n} removed"
+  },
+  "loopRemoved": {
+    "message": "Loop removed"
+  },
+  "allLoopsRemoved": {
+    "message": "All loops removed"
+  },
+  "sharedLoaded_one": {
+    "message": "Shared loop loaded"
+  },
+  "sharedLoaded_other": {
+    "message": "{n} shared loops loaded"
+  },
+  "keepMine": {
+    "message": "Keep mine"
+  },
+  "play": {
+    "message": "Play"
+  },
+  "changedInOtherTab": {
+    "message": "These loops were changed in another tab"
+  },
+  "updatedFromOtherTab": {
+    "message": "Loops updated from another tab"
+  },
+  "storageFailed": {
+    "message": "Loops couldn’t be saved: the browser’s storage is full or unavailable"
+  },
+  "pruned_one": {
+    "message": "Saved loops for one rarely used item were removed (1,000 at most)"
+  },
+  "pruned_other": {
+    "message": "Saved loops for {n} rarely used items were removed (1,000 at most)"
+  },
+  "backupInvalid": {
+    "message": "Not a valid Loopsmith backup file."
+  },
+  "backupNoItems": {
+    "message": "Backup has no items list."
+  },
+  "localFile": {
+    "message": "Local file"
+  },
+  "popupSections": {
+    "message": "Sections"
+  },
+  "tabPage": {
+    "message": "Page",
+    "description": "Popup tab: the current web page."
+  },
+  "tabSaved": {
+    "message": "Saved",
+    "description": "Popup tab: the library of saved loops."
+  },
+  "tabSavedCount": {
+    "message": "Saved · {n}"
+  },
+  "tabKeys": {
+    "message": "Keys",
+    "description": "Popup tab: keyboard shortcuts. Keep it short."
+  },
+  "allowNewSites": {
+    "message": "Allow new sites"
+  },
+  "permTitleOne": {
+    "message": "Allow Loopsmith on {site}"
+  },
+  "permTitleMany": {
+    "message": "Update site permissions"
+  },
+  "permSub": {
+    "message": "New built-in sites ({sites}) need your permission after updating."
+  },
+  "allowSite": {
+    "message": "Allow {site}"
+  },
+  "allowSites_one": {
+    "message": "Allow {n} site"
+  },
+  "allowSites_other": {
+    "message": "Allow {n} sites"
+  },
+  "currentMedia": {
+    "message": "Current media"
+  },
+  "savedLoopsOff_one": {
+    "message": "{n} saved loop · looping off"
+  },
+  "savedLoopsOff_other": {
+    "message": "{n} saved loops · looping off"
+  },
+  "noLoopsYet": {
+    "message": "No loops yet on this media"
+  },
+  "turnOn": {
+    "message": "Turn on"
+  },
+  "playLoop": {
+    "message": "Play loop"
+  },
+  "prevShort": {
+    "message": "Prev",
+    "description": "Short for \"Previous\" on a small button."
+  },
+  "editor": {
+    "message": "Editor"
+  },
+  "loopingOtherTab": {
+    "message": "Looping in another tab"
+  },
+  "loopingActive": {
+    "message": "Looping active"
+  },
+  "goToTab": {
+    "message": "Go to tab"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "localMediaFile": {
+    "message": "Local media file"
+  },
+  "fileAccessFirst": {
+    "message": "Allow file URL access in extension settings first."
+  },
+  "openExtSettings": {
+    "message": "Open extension settings"
+  },
+  "fileAccessNote": {
+    "message": "Turn on “Allow access to file URLs”, then come back and enable local files.",
+    "description": "Use the exact name of this switch in Chrome’s extension details page in your language."
+  },
+  "onLocalFiles": {
+    "message": "On for local files. Hover the player for the loop button."
+  },
+  "turnOffLocalFiles": {
+    "message": "Turn off for local files"
+  },
+  "offLocalFiles": {
+    "message": "Off for local files."
+  },
+  "turnOnLocalFiles": {
+    "message": "Turn on for local files"
+  },
+  "reloadFileTab": {
+    "message": "Reload the file tab to remove the loop button."
+  },
+  "thisPage": {
+    "message": "This page"
+  },
+  "cantRunHere": {
+    "message": "Loopsmith can’t run on browser pages. Open a page with a video or audio file."
+  },
+  "noAccess": {
+    "message": "Loopsmith doesn’t have access to {site}."
+  },
+  "allowOn": {
+    "message": "Allow on {site}"
+  },
+  "worksOn": {
+    "message": "Works on {site} out of the box."
+  },
+  "onEverywhere": {
+    "message": "On for every website."
+  },
+  "turnOffEverywhere": {
+    "message": "Turn off for every website"
+  },
+  "onThisSite": {
+    "message": "On for this site. Hover a video for the loop button."
+  },
+  "turnOffThisSite": {
+    "message": "Turn off for this site"
+  },
+  "offThisSite": {
+    "message": "Off on this site."
+  },
+  "turnOnThisSite": {
+    "message": "Turn on for this site"
+  },
+  "turnOnEverywhere": {
+    "message": "Turn on for every website"
+  },
+  "reloadToRemove": {
+    "message": "Reload the page to remove the loop button."
+  },
+  "reloadPage": {
+    "message": "Reload page"
+  },
+  "copyDiagnostics": {
+    "message": "Copy diagnostics for a bug report"
+  },
+  "diagnostics": {
+    "message": "Diagnostics"
+  },
+  "reportCopied": {
+    "message": "Copied. Paste it into your bug report."
+  },
+  "reportSelect": {
+    "message": "Select and copy the text below."
+  },
+  "searchPlaceholder": {
+    "message": "Search saved tracks or videos…"
+  },
+  "searchAria": {
+    "message": "Search saved loops"
+  },
+  "removedItem": {
+    "message": "Removed “{title}”"
+  },
+  "noMatches": {
+    "message": "No saved items match your search."
+  },
+  "libraryEmpty": {
+    "message": "Loops you save on any video or track appear here."
+  },
+  "loopCount_one": {
+    "message": "{n} loop"
+  },
+  "loopCount_other": {
+    "message": "{n} loops"
+  },
+  "localFileTitle": {
+    "message": "Local file: open it in your browser to use its saved loops"
+  },
+  "openLocalFileNote": {
+    "message": "Open this local file in a browser tab to play its loops."
+  },
+  "deleteSavedFor": {
+    "message": "Delete saved loops for {title}"
+  },
+  "deleteSaved": {
+    "message": "Delete saved loops"
+  },
+  "exportJson": {
+    "message": "Export JSON"
+  },
+  "importJson": {
+    "message": "Import JSON"
+  },
+  "exported_one": {
+    "message": "Exported {n} saved item."
+  },
+  "exported_other": {
+    "message": "Exported {n} saved items."
+  },
+  "cantReadJson": {
+    "message": "Couldn’t read JSON file."
+  },
+  "importAdded_one": {
+    "message": "{n} added"
+  },
+  "importAdded_other": {
+    "message": "{n} added"
+  },
+  "importUpdated_one": {
+    "message": "{n} updated"
+  },
+  "importUpdated_other": {
+    "message": "{n} updated"
+  },
+  "importKept_one": {
+    "message": "{n} kept as newer"
+  },
+  "importKept_other": {
+    "message": "{n} kept as newer"
+  },
+  "importComplete": {
+    "message": "Import complete: {parts}.",
+    "description": "{parts} is a list like \"3 added and 1 updated\"."
+  },
+  "nothingNew": {
+    "message": "Nothing new to import."
+  },
+  "keysHint": {
+    "message": "Click a shortcut to change it (Backspace turns it off)."
+  },
+  "keysFoot": {
+    "message": "{keys} jumps to loop 1…9.",
+    "description": "{keys} is drawn as the keys Shift+1…9."
+  },
+  "resetDefaults": {
+    "message": "Reset defaults"
+  },
+  "browserShortcuts": {
+    "message": "Browser-wide shortcuts"
+  },
+  "pressKeys": {
+    "message": "Press keys…"
+  },
+  "keyBtnTitle": {
+    "message": "Click, then press a shortcut with Shift, Alt, Ctrl or Cmd (Backspace turns it off)"
+  },
+  "needModifier": {
+    "message": "Include Shift, Alt, Ctrl or Cmd so normal page keys keep working."
+  },
+  "restoredDefaults": {
+    "message": "Restored default shortcuts."
+  },
+  "firefoxShortcuts": {
+    "message": "In Firefox, open about:addons → ⚙️ → Manage Extension Shortcuts to set window-wide shortcuts.",
+    "description": "Use Firefox’s own name for “Manage Extension Shortcuts” in your language."
+  }
+}

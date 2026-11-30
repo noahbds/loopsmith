@@ -2,6 +2,7 @@
 
 import { loopsFromSaved, serializeLoops } from './engine.js';
 import { isNum } from './util.js';
+import { t } from './i18n.js';
 
 /** @typedef {import('../types.js').LoopDefaults} LoopDefaults */
 /** @typedef {import('./store.js').Entry} Entry */
@@ -69,9 +70,9 @@ export function exportBackup(store, extVersion = '') {
  * @returns {{ ok: true, imported: number, updated: number, skipped: number } | { ok: false, error: string }}
  */
 export function importBackup(store, raw, defaults = { count: 5, infinite: false }) {
-  if (!isObj(raw)) return { ok: false, error: 'Not a valid Loopsmith backup file.' };
+  if (!isObj(raw)) return { ok: false, error: t('backupInvalid') };
   const map = isObj(raw.items) ? raw.items : null;
-  if (!map) return { ok: false, error: 'Backup has no items list.' };
+  if (!map) return { ok: false, error: t('backupNoItems') };
 
   let imported = 0;
   let updated = 0;
@@ -136,7 +137,7 @@ export function siteLabelOf(id) {
   if (rest.startsWith('bilibili:')) return 'Bilibili';
   if (rest.startsWith('dailymotion:')) return 'Dailymotion';
   if (rest.startsWith('vimeo:')) return 'Vimeo';
-  if (rest.startsWith('file/')) return 'Local file';
+  if (rest.startsWith('file/')) return t('localFile');
   const slash = rest.indexOf('/');
   const hash = rest.indexOf('#');
   const end = slash >= 0 ? slash : hash >= 0 ? hash : rest.length;

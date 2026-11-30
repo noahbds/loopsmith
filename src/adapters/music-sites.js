@@ -95,7 +95,7 @@ const musicBase = {
   dockInset: 88,
   endGuard: 1.5,
   engaged: () => true,
-  waitingText: 'Press play to load the track, then set your loops.',
+  waitingKey: 'waitingTrack',
   findPlayer: findMusicMedia,
 };
 

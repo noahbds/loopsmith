@@ -198,7 +198,7 @@ transition:opacity .16s ease,transform .22s cubic-bezier(.2,.9,.3,1.15),visibili
 .lsm-panel .lsm-field{min-width:0}
 .lsm-panel .lsm-val{display:grid;place-items:center;cursor:default;-webkit-user-select:none;user-select:none}
 .lsm-panel .lsm-note{align-self:end;padding-bottom:9px;color:var(--mute);font-size:11.5px;line-height:1.3}
-.lsm-panel .lsm-label{display:flex;align-items:center;gap:6px;height:15px;margin-bottom:4px;color:var(--mute);font-size:11.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.lsm-panel .lsm-label{display:flex;align-items:center;gap:6px;min-height:15px;line-height:15px;margin-bottom:4px;color:var(--mute);font-size:11.5px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
 .lsm-panel .lsm-tag{display:grid;place-items:center;width:15px;height:15px;border-radius:4px;background:rgba(255,255,255,.14);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:0}
 .lsm-panel .lsm-box{display:flex;align-items:center;height:34px;padding:0 3px;border-radius:9px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .15s,background .15s}
 .lsm-panel .lsm-box:hover{background:rgba(255,255,255,.11)}
@@ -218,7 +218,7 @@ transition:opacity .16s ease,transform .22s cubic-bezier(.2,.9,.3,1.15),visibili
 
 .lsm-panel .lsm-seg{position:relative;display:grid;grid-template-columns:repeat(var(--n,3),1fr);height:34px;padding:3px;border-radius:9px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);transition:opacity .2s}
 .lsm-panel .lsm-seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / var(--n,3));transform:translateX(calc(var(--i,0) * 100%));border-radius:6px;background:rgba(255,255,255,.18);transition:transform .22s cubic-bezier(.3,1.2,.5,1)}
-.lsm-panel .lsm-seg button{position:relative;min-width:0;border-radius:6px;color:var(--mute);font-size:11.5px;font-weight:600;white-space:nowrap;transition:color .15s}
+.lsm-panel .lsm-seg button{position:relative;min-width:0;padding:0 4px;overflow:hidden;text-overflow:ellipsis;border-radius:6px;color:var(--mute);font-size:11.5px;font-weight:600;white-space:nowrap;transition:color .15s}
 .lsm-panel .lsm-seg button[aria-pressed="true"]{color:#fff}
 .lsm-panel .lsm-seg.lsm-dim{opacity:.45}
 .lsm-panel .lsm-run{display:grid;gap:10px}

@@ -12,10 +12,10 @@
       <img src="icon.svg" alt="" width="24" height="24">
       <h1>Loopsmith</h1>
     </div>
-    <nav class="tabs" role="tablist" aria-label="Sections">
-      <button type="button" role="tab" id="tabBtnPage" data-tab="page" aria-selected="true">Page</button>
-      <button type="button" role="tab" id="tabBtnSaved" data-tab="saved" aria-selected="false">Saved</button>
-      <button type="button" role="tab" id="tabBtnKeys" data-tab="keys" aria-selected="false">Keys</button>
+    <nav class="tabs" role="tablist" aria-label="Sections" data-i18n-attr="aria-label:popupSections">
+      <button type="button" role="tab" id="tabBtnPage" data-tab="page" aria-selected="true" data-i18n="tabPage">Page</button>
+      <button type="button" role="tab" id="tabBtnSaved" data-tab="saved" aria-selected="false" data-i18n="tabSaved">Saved</button>
+      <button type="button" role="tab" id="tabBtnKeys" data-tab="keys" aria-selected="false" data-i18n="tabKeys">Keys</button>
     </nav>
   </header>
 
@@ -23,8 +23,8 @@
     <p class="perm-title" id="permTitle"></p>
     <p class="perm-sub" id="permSub"></p>
     <div class="mini-btns">
-      <button type="button" id="permAllowBtn" class="pill-btn accent">Allow new sites</button>
-      <button type="button" id="permDismissBtn" class="pill-btn" hidden>Close</button>
+      <button type="button" id="permAllowBtn" class="pill-btn accent" data-i18n="allowNewSites">Allow new sites</button>
+      <button type="button" id="permDismissBtn" class="pill-btn" hidden data-i18n="close">Close</button>
     </div>
   </div>
 
@@ -55,35 +55,35 @@
     </div>
 
     <p class="note" id="note" hidden></p>
-    <button type="button" id="diag" class="link">Copy diagnostics for a bug report</button>
-    <textarea id="diagText" readonly hidden rows="7" spellcheck="false" aria-label="Diagnostics"></textarea>
+    <button type="button" id="diag" class="link" data-i18n="copyDiagnostics">Copy diagnostics for a bug report</button>
+    <textarea id="diagText" readonly hidden rows="7" spellcheck="false" aria-label="Diagnostics" data-i18n-attr="aria-label:diagnostics"></textarea>
   </section>
 
   <section id="paneSaved" class="pane" role="tabpanel" aria-labelledby="tabBtnSaved" hidden>
     <div class="search-row">
-      <input type="search" id="searchInput" placeholder="Search saved tracks or videos…" autocomplete="off" spellcheck="false" aria-label="Search saved loops">
+      <input type="search" id="searchInput" placeholder="Search saved tracks or videos…" autocomplete="off" spellcheck="false" aria-label="Search saved loops" data-i18n-attr="placeholder:searchPlaceholder;aria-label:searchAria">
     </div>
     <div id="undoBar" class="undo-bar" hidden>
       <span id="undoText"></span>
-      <button type="button" id="undoBtn" class="pill-btn">Undo</button>
+      <button type="button" id="undoBtn" class="pill-btn" data-i18n="undo">Undo</button>
     </div>
     <div id="savedList" class="saved-list" role="list"></div>
     <p class="empty-msg" id="savedEmpty" hidden></p>
     <div class="backup-bar">
-      <button type="button" id="exportBtn" class="pill-btn">Export JSON</button>
-      <button type="button" id="importBtn" class="pill-btn">Import JSON</button>
+      <button type="button" id="exportBtn" class="pill-btn" data-i18n="exportJson">Export JSON</button>
+      <button type="button" id="importBtn" class="pill-btn" data-i18n="importJson">Import JSON</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
     </div>
     <p class="note" id="backupNote" hidden></p>
   </section>
 
   <section id="paneKeys" class="pane" role="tabpanel" aria-labelledby="tabBtnKeys" hidden>
-    <p class="keys-hint">Click a shortcut to change it (Backspace turns it off).</p>
+    <p class="keys-hint" data-i18n="keysHint">Click a shortcut to change it (Backspace turns it off).</p>
     <div id="keysList" class="keys-list"></div>
-    <p class="keys-foot"><kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>9</kbd> jumps to loop 1…9.</p>
+    <p class="keys-foot" id="keysFoot"></p>
     <div class="keys-actions">
-      <button type="button" id="resetKeysBtn" class="pill-btn">Reset defaults</button>
-      <button type="button" id="browserKeysBtn" class="link">Browser-wide shortcuts</button>
+      <button type="button" id="resetKeysBtn" class="pill-btn" data-i18n="resetDefaults">Reset defaults</button>
+      <button type="button" id="browserKeysBtn" class="link" data-i18n="browserShortcuts">Browser-wide shortcuts</button>
     </div>
     <p class="note" id="keysNote" hidden></p>
   </section>

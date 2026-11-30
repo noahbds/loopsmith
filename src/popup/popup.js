@@ -9,6 +9,7 @@ import { createStore } from '../core/store.js';
 import { exportBackup, importBackup, siteLabelOf, entryUrlOf } from '../core/backup.js';
 import { SHORTCUT_DEFS, bindingFromEvent, cleanKeyMap, formatBinding, specFor } from '../core/keys.js';
 import { el } from '../ui/dom.js';
+import { t, tn, localizeDocument } from '../core/i18n.js';
 import { buildReport } from './report.js';
 
 const api = globalThis.browser || globalThis.chrome;
@@ -22,6 +23,13 @@ const isStandalone = params.get('standalone') === '1';
 const isPermPrompt = params.get('prompt') === 'permissions';
 const isFirefox = typeof browser !== 'undefined' && !!browser.runtime;
 if (isStandalone) document.body.classList.add('standalone');
+localizeDocument(document);
+// "Shift+1…9 jumps to loop 1…9", with the keys drawn as keys.
+{
+  const kbd = (text) => el('kbd', { text });
+  const [before, after = ''] = t('keysFoot').split('{keys}');
+  $('keysFoot').replaceChildren(before, kbd('Shift'), '+', kbd('1'), '…', kbd('9'), after);
+}
 
 let storeReady = false;
 let tab = null;
@@ -39,6 +47,11 @@ async function ensureStore() {
     if (!$('paneKeys').hidden) renderKeys();
   });
   storeReady = true;
+}
+
+// "A, B and C" in the popup's language.
+function listOf(items) {
+  try { return new Intl.ListFormat(document.documentElement.lang || undefined, { type: 'conjunction' }).format(items); } catch (_) { return items.join(', '); }
 }
 
 function show(node, text, onClick) {
@@ -69,11 +82,11 @@ async function renderPermBanner() {
     banner.hidden = true;
     return;
   }
-  const names = missing.map((s) => s.name).join(', ');
+  const names = listOf(missing.map((s) => s.name));
   const origins = missing.flatMap((s) => s.matches);
-  $('permTitle').textContent = missing.length === 1 ? `Allow Loopsmith on ${names}` : 'Update site permissions';
-  $('permSub').textContent = `New built-in sites (${names}) need your permission after updating.`;
-  $('permAllowBtn').textContent = missing.length === 1 ? `Allow ${names}` : `Allow ${missing.length} sites`;
+  $('permTitle').textContent = missing.length === 1 ? t('permTitleOne', { site: names }) : t('permTitleMany');
+  $('permSub').textContent = t('permSub', { sites: names });
+  $('permAllowBtn').textContent = missing.length === 1 ? t('allowSite', { site: names }) : tn('allowSites', missing.length);
   $('permAllowBtn').onclick = () => allow(origins);
   const dismiss = $('permDismissBtn');
   dismiss.hidden = !isPermPrompt;
@@ -130,12 +143,12 @@ async function renderLiveCards() {
   if (here && here.mediaOk) {
     nowCard.hidden = false;
     $('nowDot').classList.toggle('on', !!here.active);
-    $('nowTitle').textContent = here.title || 'Current media';
+    $('nowTitle').textContent = here.title || t('currentMedia');
     $('nowSub').textContent = here.active
-      ? (here.statusText || 'Looping')
+      ? (here.statusText || t('looping'))
       : here.loops
-        ? `${here.loops} saved loop${here.loops === 1 ? '' : 's'} · looping off`
-        : 'No loops yet on this media';
+        ? tn('savedLoopsOff', here.loops)
+        : t('noLoopsYet');
     const btns = $('nowBtns');
     btns.replaceChildren();
     const addBtn = (text, action, accent = false) => {
@@ -144,14 +157,14 @@ async function renderLiveCards() {
       btns.append(b);
     };
     if (here.loops > 0) {
-      addBtn(here.active ? 'Turn off' : 'Turn on', 'toggle', !here.active);
-      if (!here.active) addBtn('Play loop', 'start');
+      addBtn(here.active ? t('turnOff') : t('turnOn'), 'toggle', !here.active);
+      if (!here.active) addBtn(t('playLoop'), 'start');
       if (here.active && here.loops > 1) {
-        addBtn('Prev', 'prev');
-        addBtn('Next', 'next');
+        addBtn(t('prevShort'), 'prev');
+        addBtn(t('next'), 'next');
       }
     }
-    addBtn('Editor', 'open', here.loops === 0);
+    addBtn(t('editor'), 'open', here.loops === 0);
   }
 
   let activeList = [];
@@ -159,18 +172,18 @@ async function renderLiveCards() {
   const other = activeList.find((item) => !tab || item.tabId !== tab.id);
   if (other) {
     otherCard.hidden = false;
-    $('otherTitle').textContent = other.title || 'Looping in another tab';
-    $('otherSub').textContent = other.statusText || 'Looping active';
+    $('otherTitle').textContent = other.title || t('loopingOtherTab');
+    $('otherSub').textContent = other.statusText || t('loopingActive');
     const btns = $('otherBtns');
     btns.replaceChildren();
-    const goBtn = el('button', { type: 'button', class: 'pill-btn accent', text: 'Go to tab' });
+    const goBtn = el('button', { type: 'button', class: 'pill-btn accent', text: t('goToTab') });
     goBtn.addEventListener('click', () => {
       api.tabs.update(other.tabId, { active: true });
       window.close();
     });
-    const nextBtn = el('button', { type: 'button', class: 'pill-btn', text: 'Next' });
+    const nextBtn = el('button', { type: 'button', class: 'pill-btn', text: t('next') });
     nextBtn.addEventListener('click', () => sendTabControl(other.tabId, 'next'));
-    const stopBtn = el('button', { type: 'button', class: 'pill-btn', text: 'Stop' });
+    const stopBtn = el('button', { type: 'button', class: 'pill-btn', text: t('stop') });
     stopBtn.addEventListener('click', () => sendTabControl(other.tabId, 'stop'));
     btns.append(goBtn, nextBtn, stopBtn);
   }
@@ -190,34 +203,34 @@ async function renderPage(opts = {}) {
   await renderLiveCards();
 
   if (protocol === 'file:') {
-    site.textContent = 'Local media file';
+    site.textContent = t('localMediaFile');
     const fileOk = await fileSchemeAllowed();
     const granted = await api.permissions.contains({ origins: [FILE_ORIGIN] });
     if (!fileOk) {
-      status.textContent = 'Allow file URL access in extension settings first.';
-      show(primary, 'Open extension settings', () => {
+      status.textContent = t('fileAccessFirst');
+      show(primary, t('openExtSettings'), () => {
         api.tabs.create({ url: `chrome://extensions/?id=${api.runtime.id}` });
         window.close();
       });
-      show(note, 'Turn on “Allow access to file URLs”, then come back and enable local files.');
+      show(note, t('fileAccessNote'));
       return;
     }
     if (granted) {
-      status.textContent = 'On for local files. Hover the player for the loop button.';
+      status.textContent = t('onLocalFiles');
       status.classList.add('on');
       primary.classList.add('quiet');
-      show(primary, 'Turn off for local files', () => revoke([FILE_ORIGIN]));
+      show(primary, t('turnOffLocalFiles'), () => revoke([FILE_ORIGIN]));
     } else {
-      status.textContent = 'Off for local files.';
-      show(primary, 'Turn on for local files', () => allow([FILE_ORIGIN]));
+      status.textContent = t('offLocalFiles');
+      show(primary, t('turnOnLocalFiles'), () => allow([FILE_ORIGIN]));
     }
-    if (opts.removed) show(note, 'Reload the file tab to remove the loop button.');
+    if (opts.removed) show(note, t('reloadFileTab'));
     return;
   }
 
   if (!/^https?:$/.test(protocol)) {
-    site.textContent = 'This page';
-    status.textContent = 'Loopsmith can’t run on browser pages. Open a page with a video or audio file.';
+    site.textContent = t('thisPage');
+    status.textContent = t('cantRunHere');
     show(primary, '');
     return;
   }
@@ -226,11 +239,11 @@ async function renderPage(opts = {}) {
   const builtIn = builtInFor(host);
   if (builtIn) {
     if (!(await api.permissions.contains({ origins: builtIn.matches }))) {
-      status.textContent = `Loopsmith doesn’t have access to ${builtIn.name}.`;
-      show(primary, `Allow on ${builtIn.name}`, () => allow(builtIn.matches));
+      status.textContent = t('noAccess', { site: builtIn.name });
+      show(primary, t('allowOn', { site: builtIn.name }), () => allow(builtIn.matches));
       return;
     }
-    status.textContent = `Works on ${builtIn.name} out of the box.`;
+    status.textContent = t('worksOn', { site: builtIn.name });
     status.classList.add('on');
     show(primary, '');
     return;
@@ -241,24 +254,24 @@ async function renderPage(opts = {}) {
   const here = everywhere || (await api.permissions.contains({ origins: [pattern] }));
 
   if (everywhere) {
-    status.textContent = 'On for every website.';
+    status.textContent = t('onEverywhere');
     status.classList.add('on');
     primary.classList.add('quiet');
-    show(primary, 'Turn off for every website', () => revoke([ALL]));
+    show(primary, t('turnOffEverywhere'), () => revoke([ALL]));
   } else if (here) {
-    status.textContent = 'On for this site. Hover a video for the loop button.';
+    status.textContent = t('onThisSite');
     status.classList.add('on');
     primary.classList.add('quiet');
-    show(primary, 'Turn off for this site', () => revoke([pattern]));
+    show(primary, t('turnOffThisSite'), () => revoke([pattern]));
   } else {
-    status.textContent = 'Off on this site.';
-    show(primary, 'Turn on for this site', () => allow([pattern]));
-    show(secondary, 'Turn on for every website', () => allow([ALL]));
+    status.textContent = t('offThisSite');
+    show(primary, t('turnOnThisSite'), () => allow([pattern]));
+    show(secondary, t('turnOnEverywhere'), () => allow([ALL]));
   }
 
   if (opts.removed) {
-    show(note, 'Reload the page to remove the loop button.');
-    show(secondary, 'Reload page', () => {
+    show(note, t('reloadToRemove'));
+    show(secondary, t('reloadPage'), () => {
       api.tabs.reload(tab.id);
       window.close();
     });
@@ -270,7 +283,7 @@ async function renderPage(opts = {}) {
 function updateSavedCount() {
   if (!storeReady) return;
   const n = store.entries().length;
-  $('tabBtnSaved').textContent = n > 0 ? `Saved · ${n}` : 'Saved';
+  $('tabBtnSaved').textContent = n > 0 ? t('tabSavedCount', { n }) : t('tabSaved');
 }
 
 function readableTitle(id, entry) {
@@ -300,12 +313,12 @@ async function renderLibrary() {
 
   $('undoBar').hidden = !deletedItem;
   if (deletedItem) {
-    $('undoText').textContent = `Removed “${readableTitle(deletedItem.id, deletedItem.entry).slice(0, 26)}”`;
+    $('undoText').textContent = t('removedItem', { title: readableTitle(deletedItem.id, deletedItem.entry).slice(0, 26) });
   }
 
   if (!matches.length) {
     empty.hidden = false;
-    empty.textContent = all.length ? 'No saved items match your search.' : 'Loops you save on any video or track appear here.';
+    empty.textContent = all.length ? t('noMatches') : t('libraryEmpty');
     return;
   }
   empty.hidden = true;
@@ -314,20 +327,20 @@ async function renderLibrary() {
     const count = entry.loops.length;
     const site = siteLabelOf(id);
     const named = entry.loops.map((l) => l && l.name).filter(Boolean).slice(0, 2).join(', ');
-    const meta = `${site} · ${count} loop${count === 1 ? '' : 's'}${named ? ` · ${named}` : ''}`;
+    const meta = `${site} · ${tn('loopCount', count)}${named ? ` · ${named}` : ''}`;
     const targetUrl = entryUrlOf(id, entry);
 
     const openBtn = el('button', {
       type: 'button',
       class: 'saved-open',
-      title: targetUrl || 'Local file: open it in your browser to use its saved loops',
+      title: targetUrl || t('localFileTitle'),
     },
     el('span', { class: 'saved-title', text: readableTitle(id, entry) }),
     el('span', { class: 'saved-meta', text: meta }));
 
     openBtn.addEventListener('click', () => {
       if (!targetUrl) {
-        show($('backupNote'), 'Open this local file in a browser tab to play its loops.');
+        show($('backupNote'), t('openLocalFileNote'));
         return;
       }
       api.tabs.create({ url: targetUrl });
@@ -337,8 +350,8 @@ async function renderLibrary() {
     const delBtn = el('button', {
       type: 'button',
       class: 'saved-del',
-      'aria-label': `Delete saved loops for ${readableTitle(id, entry)}`,
-      title: 'Delete saved loops',
+      'aria-label': t('deleteSavedFor', { title: readableTitle(id, entry) }),
+      title: t('deleteSaved'),
       text: '×',
     });
     delBtn.addEventListener('click', async () => {
@@ -374,7 +387,7 @@ $('exportBtn').addEventListener('click', async () => {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   const count = Object.keys(data.items).length;
-  show($('backupNote'), `Exported ${count} saved item${count === 1 ? '' : 's'}.`);
+  show($('backupNote'), tn('exported', count));
 });
 
 async function importJsonText(text) {
@@ -383,7 +396,7 @@ async function importJsonText(text) {
   try {
     parsed = JSON.parse(text);
   } catch (_) {
-    show($('backupNote'), 'Couldn’t read JSON file.');
+    show($('backupNote'), t('cantReadJson'));
     return;
   }
   const res = importBackup(store, parsed);
@@ -394,10 +407,10 @@ async function importJsonText(text) {
   await store.flush();
   await renderLibrary();
   const parts = [];
-  if (res.imported) parts.push(`${res.imported} added`);
-  if (res.updated) parts.push(`${res.updated} updated`);
-  if (res.skipped) parts.push(`${res.skipped} kept as newer`);
-  show($('backupNote'), parts.length ? `Import complete: ${parts.join(', ')}.` : 'Nothing new to import.');
+  if (res.imported) parts.push(tn('importAdded', res.imported));
+  if (res.updated) parts.push(tn('importUpdated', res.updated));
+  if (res.skipped) parts.push(tn('importKept', res.skipped));
+  show($('backupNote'), parts.length ? t('importComplete', { parts: listOf(parts) }) : t('nothingNew'));
 }
 
 $('importBtn').addEventListener('click', () => {
@@ -451,18 +464,18 @@ async function renderKeys() {
   for (const def of SHORTCUT_DEFS) {
     const spec = specFor(def.action, custom);
     const isRec = recordingAction === def.action;
-    const text = isRec ? 'Press keys…' : formatBinding(spec);
+    const text = isRec ? t('pressKeys') : formatBinding(spec);
     const btn = el('button', {
       type: 'button',
       class: `key-btn${isRec ? ' recording' : !spec ? ' off' : ''}`,
       text,
-      title: 'Click, then press a shortcut with Shift, Alt, Ctrl or Cmd (Backspace turns it off)',
+      title: t('keyBtnTitle'),
     });
     btn.addEventListener('click', () => {
       recordingAction = recordingAction === def.action ? null : def.action;
       renderKeys();
     });
-    list.append(el('div', { class: 'key-row' }, el('span', { text: def.label }), btn));
+    list.append(el('div', { class: 'key-row' }, el('span', { text: t(def.labelKey) }), btn));
   }
 }
 
@@ -485,7 +498,7 @@ window.addEventListener('keydown', async (e) => {
   }
   const spec = bindingFromEvent(e);
   if (!spec) {
-    show($('keysNote'), 'Include Shift, Alt, Ctrl or Cmd so normal page keys keep working.');
+    show($('keysNote'), t('needModifier'));
     return;
   }
   // Ensure no two actions share the same custom chord.
@@ -503,13 +516,13 @@ window.addEventListener('keydown', async (e) => {
 $('resetKeysBtn').addEventListener('click', async () => {
   recordingAction = null;
   await saveCustomKeys({});
-  show($('keysNote'), 'Restored default shortcuts.');
+  show($('keysNote'), t('restoredDefaults'));
   renderKeys();
 });
 
 $('browserKeysBtn').addEventListener('click', () => {
   if (isFirefox) {
-    show($('keysNote'), 'In Firefox, open about:addons → ⚙️ → Manage Extension Shortcuts to set window-wide shortcuts.');
+    show($('keysNote'), t('firefoxShortcuts'));
   } else {
     api.tabs.create({ url: 'chrome://extensions/shortcuts' });
     if (!isStandalone) window.close();
@@ -531,7 +544,7 @@ async function diagnostics() {
     await navigator.clipboard.writeText(text);
     copied = true;
   } catch (_) { /* the text is selected: Ctrl/Cmd+C works */ }
-  show($('note'), copied ? 'Copied. Paste it into your bug report.' : 'Select and copy the text below.');
+  show($('note'), copied ? t('reportCopied') : t('reportSelect'));
 }
 
 $('diag').addEventListener('click', diagnostics);

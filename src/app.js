@@ -19,6 +19,7 @@ import { createRender } from './app/render.js';
 import { createControls } from './app/controls.js';
 import { createLayout } from './app/layout.js';
 import { createHotkeys } from './app/hotkeys.js';
+import { t, tn } from './core/i18n.js';
 
 export function start(adapter, store, opts = {}) {
   // Every part adds its functions to A and reaches the others through it, once all are created.
@@ -108,9 +109,9 @@ export function start(adapter, store, opts = {}) {
   store.on('error', () => {
     if (warned) return;
     warned = true;
-    A.toast('Loops couldn’t be saved: the browser’s storage is full or unavailable');
+    A.toast(t('storageFailed'));
   });
-  store.on('prune', (n) => A.toast(`Saved loops for ${n === 1 ? 'one' : n} rarely used item${n === 1 ? '' : 's'} were removed (1,000 at most)`));
+  store.on('prune', (n) => A.toast(tn('pruned', n)));
   window.addEventListener('keydown', onHotkey, true);
   window.addEventListener('pagehide', () => {
     store.flush();

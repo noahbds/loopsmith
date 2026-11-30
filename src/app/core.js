@@ -6,6 +6,7 @@ import { cleanTitle, cleanUrl } from '../core/backup.js';
 import { stripShareHash } from '../core/share.js';
 import { chapterAt, mediaTrackChapters, normalizeChapters } from '../core/chapters.js';
 import { cleanKeyMap } from '../core/keys.js';
+import { t } from '../core/i18n.js';
 import * as E from '../core/engine.js';
 import * as V from '../core/view.js';
 
@@ -79,11 +80,11 @@ export function createCore(adapter, store) {
   const fineStep = () => 10 ** -digits(); // the smallest step: 0.1 s, or 0.01 s in fine mode
   const fmtT = (sec) => fmt(sec, S.duration >= 3600, digits());
   // "Loop 2" (or its name); just "Loop" when there is only one.
-  const loopLabel = (l) => l.name || (S.loops.length > 1 ? `Loop ${S.loops.indexOf(l) + 1}` : 'Loop');
+  const loopLabel = (l) => l.name || (S.loops.length > 1 ? t('loopN', { n: S.loops.indexOf(l) + 1 }) : t('loopSingle'));
   // Whether the set of loops plays again once the last loop is done.
   const moreRounds = () => P.end === 'repeat' && (P.setsForever || S.round < P.sets);
   // "Round 2/3" or "Round 2" (endless); empty when the set only plays once.
-  const roundText = () => (P.end !== 'repeat' ? '' : P.setsForever ? ` · round ${S.round}` : ` · round ${S.round}/${P.sets}`);
+  const roundText = () => (P.end !== 'repeat' ? '' : ' · ' + (P.setsForever ? t('roundN', { n: S.round }) : t('roundNofM', { n: S.round, m: P.sets })));
   // What the loop engine needs to know for a step.
   const runOpts = (guard) => ({ duration: S.duration, guard, after: P.between === 'jump' ? 'next' : 'continue' });
   // The small strip shows while looping with the editor closed.
@@ -124,7 +125,7 @@ export function createCore(adapter, store) {
   }
 
   const isAd = () => adapter.isAd(S.player);
-  // "video" or "track", for messages.
+  // "video" or "track": which wording messages use (each has its own translated text).
   const mediaWord = () => (adapter.dockOnly || (S.video && S.video.tagName === 'AUDIO') ? 'track' : 'video');
 
   // Title of the loaded video or track, for the saved-loops library and toolbar popup.

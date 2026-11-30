@@ -1,0 +1,974 @@
+{
+  "locale": {
+    "message": "es"
+  },
+  "extName": {
+    "message": "Loopsmith: bucle A-B para cualquier vídeo"
+  },
+  "extDescription": {
+    "message": "Repite una o varias secciones de un vídeo las veces que quieras. Arrastra los controles, escribe un tiempo o usa el momento actual."
+  },
+  "cmdToggle": {
+    "message": "Activar o desactivar el bucle"
+  },
+  "cmdPlay": {
+    "message": "Reproducir el bucle seleccionado desde su inicio"
+  },
+  "cmdMarkStart": {
+    "message": "Poner el inicio del bucle (A) en el momento actual"
+  },
+  "cmdMarkEnd": {
+    "message": "Poner el final del bucle (B) en el momento actual"
+  },
+  "cmdNext": {
+    "message": "Saltar al siguiente bucle"
+  },
+  "cmdPrev": {
+    "message": "Volver al bucle anterior"
+  },
+  "actionMarkA": {
+    "message": "Inicio en el momento actual"
+  },
+  "actionMarkB": {
+    "message": "Final en el momento actual"
+  },
+  "actionStart": {
+    "message": "Reproducir el bucle seleccionado"
+  },
+  "actionToggle": {
+    "message": "Bucle activado / desactivado"
+  },
+  "actionNext": {
+    "message": "Bucle siguiente"
+  },
+  "actionPrev": {
+    "message": "Bucle anterior"
+  },
+  "actionSkipRep": {
+    "message": "Saltar esta repetición"
+  },
+  "actionRestart": {
+    "message": "Reiniciar esta repetición"
+  },
+  "actionTap": {
+    "message": "Pulsar para marcar secciones"
+  },
+  "actionShiftBack": {
+    "message": "Retroceder el bucle su duración"
+  },
+  "actionShiftForward": {
+    "message": "Avanzar el bucle su duración"
+  },
+  "actionHalve": {
+    "message": "Reducir el bucle a la mitad"
+  },
+  "actionDouble": {
+    "message": "Duplicar la duración del bucle"
+  },
+  "keyOff": {
+    "message": "Desactivado"
+  },
+  "withKey": {
+    "message": "{label}  ({key})"
+  },
+  "sectionLoop": {
+    "message": "Bucle de sección"
+  },
+  "sectionLoopTitle": {
+    "message": "Bucle de sección (Loopsmith)"
+  },
+  "addLoop": {
+    "message": "Añadir un bucle"
+  },
+  "addLoopTitle": {
+    "message": "Añadir un bucle en el momento actual\nMayús+clic: justo después de este bucle"
+  },
+  "loops": {
+    "message": "Bucles"
+  },
+  "more": {
+    "message": "Más"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "dragToMove": {
+    "message": "Arrastra para mover (doble clic: vuelve a su sitio)"
+  },
+  "gotIt": {
+    "message": "Entendido"
+  },
+  "tipShortcuts": {
+    "message": "Consejo: todos los atajos están en ⋯"
+  },
+  "renameTheLoop": {
+    "message": "Renombrar el bucle"
+  },
+  "renameLoopN": {
+    "message": "Renombrar el bucle {n}"
+  },
+  "fineOn": {
+    "message": "Tiempos en centésimas de segundo"
+  },
+  "fineOffMenu": {
+    "message": "Redondear tiempos a décimas de segundo"
+  },
+  "fineOff": {
+    "message": "Tiempos en décimas de segundo"
+  },
+  "stripHideWhileLooping": {
+    "message": "Ocultar la barra durante el bucle"
+  },
+  "stripShowWhileLooping": {
+    "message": "Mostrar una barra durante el bucle"
+  },
+  "addLoopAfter": {
+    "message": "Añadir un bucle justo después de este"
+  },
+  "loopThisChapter": {
+    "message": "Repetir este capítulo"
+  },
+  "loopChapterNamed": {
+    "message": "Repetir el capítulo: {title}"
+  },
+  "stepOrResize": {
+    "message": "Mover o cambiar la duración del bucle"
+  },
+  "copyShareLink": {
+    "message": "Copiar enlace con los bucles"
+  },
+  "sortLoops": {
+    "message": "Numerar los bucles por inicio"
+  },
+  "removeAllLoops": {
+    "message": "Eliminar todos los bucles"
+  },
+  "keyboardShortcuts": {
+    "message": "Atajos de teclado"
+  },
+  "helpMark": {
+    "message": "Inicio / final en el momento actual"
+  },
+  "helpNextPrev": {
+    "message": "Bucle siguiente / anterior"
+  },
+  "helpTap": {
+    "message": "Pulsar para marcar: cada pulsación termina una sección y empieza la siguiente"
+  },
+  "helpShift": {
+    "message": "Retroceder / avanzar el bucle su duración"
+  },
+  "helpScale": {
+    "message": "Reducir a la mitad / duplicar la duración"
+  },
+  "helpGoto": {
+    "message": "Ir al bucle 1 … 9 (no en teclados AZERTY)"
+  },
+  "loopNameAria": {
+    "message": "Nombre del bucle {n}"
+  },
+  "looping": {
+    "message": "En bucle"
+  },
+  "turnLoopingOff": {
+    "message": "Desactivar el bucle"
+  },
+  "openEditor": {
+    "message": "Abrir el editor"
+  },
+  "hideStrip": {
+    "message": "Ocultar esta barra (el bucle sigue)"
+  },
+  "loopStart": {
+    "message": "Inicio del bucle"
+  },
+  "loopEnd": {
+    "message": "Final del bucle"
+  },
+  "trackTitle": {
+    "message": "Arrastra los controles A y B, o la barra entre ellos para mover todo el bucle"
+  },
+  "zoomAria": {
+    "message": "Ampliar el control deslizante en este bucle"
+  },
+  "zoomTitle": {
+    "message": "Ampliar este bucle, o volver al vídeo completo\nRueda del ratón en el control: zoom libre · Mayús+rueda: desplazar · doble clic: restablecer"
+  },
+  "miniTitle": {
+    "message": "Vista general: arrastra para mover la ventana ampliada"
+  },
+  "lengthOf": {
+    "message": "Duración {len}"
+  },
+  "fieldStart": {
+    "message": "Inicio"
+  },
+  "fieldEnd": {
+    "message": "Final"
+  },
+  "timeInputTitle": {
+    "message": "Escribe un tiempo: 9:00 · 1:02:03 · 90s · 9m30s\n↑ / ↓ ajustan la parte bajo el cursor"
+  },
+  "startEarlier": {
+    "message": "Inicio antes"
+  },
+  "startLater": {
+    "message": "Inicio después"
+  },
+  "endEarlier": {
+    "message": "Final antes"
+  },
+  "endLater": {
+    "message": "Final después"
+  },
+  "stepEarlierTitle": {
+    "message": "−1 s  (Mayús: 10 s · Alt: el paso más fino)"
+  },
+  "stepLaterTitle": {
+    "message": "+1 s  (Mayús: 10 s · Alt: el paso más fino)"
+  },
+  "setStartNow": {
+    "message": "Poner el inicio en el momento actual"
+  },
+  "setEndNow": {
+    "message": "Poner el final en el momento actual"
+  },
+  "useCurrentTime": {
+    "message": "Usar el momento actual  ({key})"
+  },
+  "chainStart": {
+    "message": "Empezar después de {name}"
+  },
+  "chainStartTitle": {
+    "message": "Hacer que este bucle empiece en {time}, justo donde termina {name}"
+  },
+  "chainEnd": {
+    "message": "Terminar antes de {name}"
+  },
+  "chainEndTitle": {
+    "message": "Hacer que este bucle termine en {time}, justo donde empieza {name}"
+  },
+  "countTitle": {
+    "message": "Cuántas veces se reproduce este bucle"
+  },
+  "fewerPlays": {
+    "message": "Menos repeticiones"
+  },
+  "morePlays": {
+    "message": "Más repeticiones"
+  },
+  "fewerTitle": {
+    "message": "Menos  (Mayús: 10)"
+  },
+  "moreTitle": {
+    "message": "Más  (Mayús: 10)"
+  },
+  "repeatForever": {
+    "message": "Repetir sin fin"
+  },
+  "timesToPlay": {
+    "message": "Veces"
+  },
+  "betweenLoops": {
+    "message": "Entre bucles"
+  },
+  "playOn": {
+    "message": "Seguir"
+  },
+  "betweenPlayTitle": {
+    "message": "Al terminar un bucle, seguir hasta el siguiente (un bucle que empieza dentro se reproduce después, desde su inicio)"
+  },
+  "jump": {
+    "message": "Saltar"
+  },
+  "betweenJumpTitle": {
+    "message": "Al terminar un bucle, saltar el tramo anterior al siguiente e ir a su inicio"
+  },
+  "afterLast": {
+    "message": "Tras el último"
+  },
+  "endPlayTitle": {
+    "message": "Tras el último bucle, seguir reproduciendo el vídeo"
+  },
+  "pause": {
+    "message": "Pausa"
+  },
+  "endPauseTitle": {
+    "message": "Pausar tras el último bucle"
+  },
+  "repeat": {
+    "message": "Repetir"
+  },
+  "endRepeatTitle": {
+    "message": "Volver a reproducir todos los bucles, varias veces o sin fin"
+  },
+  "next": {
+    "message": "Siguiente"
+  },
+  "endNextTitle": {
+    "message": "Tras el último bucle, pasar a la siguiente canción o vídeo (el botón «siguiente» del sitio; si no hay, ir al final)"
+  },
+  "fewerRounds": {
+    "message": "Menos rondas"
+  },
+  "moreRounds": {
+    "message": "Más rondas"
+  },
+  "setsForeverAria": {
+    "message": "Reproducir los bucles una y otra vez"
+  },
+  "againAndAgain": {
+    "message": "Una y otra vez"
+  },
+  "rounds": {
+    "message": "Rondas"
+  },
+  "setsNoteForever": {
+    "message": "Una y otra vez, hasta que pares"
+  },
+  "setsNote_one": {
+    "message": "{n} vuelta en total, luego pausa"
+  },
+  "setsNote_other": {
+    "message": "{n} vueltas en total, luego pausa"
+  },
+  "autoLabel": {
+    "message": "Si el vídeo o la canción tiene bucles guardados"
+  },
+  "doNothing": {
+    "message": "No hacer nada"
+  },
+  "autoWaitTitle": {
+    "message": "El bucle queda desactivado hasta que lo actives"
+  },
+  "turnLoopingOn": {
+    "message": "Activar el bucle"
+  },
+  "autoOn": {
+    "message": "Activar"
+  },
+  "autoOnTitle": {
+    "message": "El bucle se activa solo en cuanto carga; la reproducción sigue donde está"
+  },
+  "playLoop1": {
+    "message": "Desde el bucle 1"
+  },
+  "autoStartTitle": {
+    "message": "El bucle se activa y la reproducción salta al inicio del primer bucle"
+  },
+  "forAllLoops": {
+    "message": "para todos los bucles"
+  },
+  "deleteLoopN": {
+    "message": "Eliminar el bucle {n}"
+  },
+  "deleteTheLoop": {
+    "message": "Eliminar el bucle"
+  },
+  "canUndo": {
+    "message": "{label} (se puede deshacer)"
+  },
+  "thenSwitchedOff": {
+    "message": "Desactivado: se conserva, pero no se reproduce"
+  },
+  "thenForever": {
+    "message": "Se repite hasta que lo saltes o desactives el bucle"
+  },
+  "thenFromStart": {
+    "message": "Luego {name}, desde su inicio"
+  },
+  "thenJumpsTo": {
+    "message": "Luego salta a {name}"
+  },
+  "thenPlaysInto": {
+    "message": "Luego sigue hasta {name}"
+  },
+  "thenPauses": {
+    "message": "Luego pausa"
+  },
+  "thenStartOver": {
+    "message": "Luego todos los bucles vuelven a empezar"
+  },
+  "thenNextVideo": {
+    "message": "Luego el siguiente vídeo"
+  },
+  "thenNextTrack": {
+    "message": "Luego la siguiente canción"
+  },
+  "thenPlaysOn": {
+    "message": "Luego sigue la reproducción"
+  },
+  "lastThenPauses": {
+    "message": "Último bucle, luego pausa"
+  },
+  "lastThenStartOver": {
+    "message": "Último bucle, luego todo vuelve a empezar"
+  },
+  "lastThenNextVideo": {
+    "message": "Último bucle, luego el siguiente vídeo"
+  },
+  "lastThenNextTrack": {
+    "message": "Último bucle, luego la siguiente canción"
+  },
+  "lastThenPlaysOn": {
+    "message": "Último bucle, luego sigue la reproducción"
+  },
+  "mainTitle": {
+    "message": "Activar / desactivar el bucle  ({key})\nEl vídeo sigue donde está"
+  },
+  "turnOff": {
+    "message": "Desactivar"
+  },
+  "prevTitle": {
+    "message": "Bucle anterior  ({key})\nA mitad de una repetición: reiniciarla"
+  },
+  "nextTitle": {
+    "message": "Saltar al siguiente bucle  ({key})"
+  },
+  "skipRepTitle": {
+    "message": "Saltar esta repetición: cuenta como reproducida  ({key})"
+  },
+  "playLoopNFromStart": {
+    "message": "Reproducir el bucle {n} desde su inicio"
+  },
+  "playThisLoopFromStart": {
+    "message": "Reproducir este bucle desde su inicio"
+  },
+  "startTitle": {
+    "message": "{label}  ({key})\nActiva el bucle si está desactivado"
+  },
+  "repN": {
+    "message": "Rep. {n}"
+  },
+  "nextName": {
+    "message": "Siguiente: {name}"
+  },
+  "loopAhead": {
+    "message": "Bucle por delante"
+  },
+  "pastLoops": {
+    "message": "Después de los bucles"
+  },
+  "roundN": {
+    "message": "ronda {n}"
+  },
+  "roundNofM": {
+    "message": "ronda {n}/{m}"
+  },
+  "loopN": {
+    "message": "Bucle {n}"
+  },
+  "loopLowerN": {
+    "message": "el bucle {n}"
+  },
+  "loopSingle": {
+    "message": "Bucle"
+  },
+  "wholeVideo": {
+    "message": "Todo el vídeo"
+  },
+  "wholeTrack": {
+    "message": "Toda la canción"
+  },
+  "thirtyFromHere": {
+    "message": "30 s desde aquí"
+  },
+  "thirtyTitle": {
+    "message": "Un bucle de 30 segundos que empieza en el momento actual"
+  },
+  "createLoop1": {
+    "message": "Crear el bucle 1"
+  },
+  "emptyTip": {
+    "message": "O, mientras se reproduce, pulsa {a} al inicio y {b} al final, o pulsa {m} en cada sección."
+  },
+  "liveNotice": {
+    "message": "Las emisiones en directo no se pueden repetir."
+  },
+  "adLooping": {
+    "message": "Anuncio en curso: los bucles siguen justo después."
+  },
+  "adPlaying": {
+    "message": "Anuncio en curso…"
+  },
+  "tooShortVideo": {
+    "message": "Este vídeo es demasiado corto para repetir una sección."
+  },
+  "tooShortTrack": {
+    "message": "Esta canción es demasiado corta para repetir una sección."
+  },
+  "waitingVideo": {
+    "message": "Esperando el vídeo…"
+  },
+  "waitingTrack": {
+    "message": "Dale a reproducir para cargar la canción y luego crea tus bucles."
+  },
+  "chipOff": {
+    "message": "desact."
+  },
+  "chipDotOnAria": {
+    "message": "Bucle {n} activado"
+  },
+  "chipDotOffAria": {
+    "message": "Bucle {n} desactivado"
+  },
+  "chipDotOnTitle": {
+    "message": "Desactivar el bucle {n}. Se conserva, pero no se reproduce."
+  },
+  "chipDotOffTitle": {
+    "message": "Volver a activar el bucle {n}"
+  },
+  "chipNamed": {
+    "message": "{name} (bucle {n})"
+  },
+  "chipSwitchedOff": {
+    "message": "desactivado"
+  },
+  "chipSkipped": {
+    "message": "saltado"
+  },
+  "chipClickAgain": {
+    "message": "Vuelve a hacer clic para ir a su inicio"
+  },
+  "chipClickToEdit": {
+    "message": "Haz clic para editar"
+  },
+  "chipDblRename": {
+    "message": "doble clic para renombrar"
+  },
+  "roundToast": {
+    "message": "Ronda {n}"
+  },
+  "roundToastOf": {
+    "message": "Ronda {n} de {m}"
+  },
+  "finishedNextVideo": {
+    "message": "Bucles terminados · siguiente vídeo"
+  },
+  "finishedNextTrack": {
+    "message": "Bucles terminados · siguiente canción"
+  },
+  "finishedRounds_one": {
+    "message": "Bucles terminados · {n} ronda"
+  },
+  "finishedRounds_other": {
+    "message": "Bucles terminados · {n} rondas"
+  },
+  "finishedPlayed": {
+    "message": "Bucle terminado · reproducido {n}×"
+  },
+  "loopFinished": {
+    "message": "Bucle terminado"
+  },
+  "loopsFinished": {
+    "message": "Bucles terminados"
+  },
+  "runAgain": {
+    "message": "Otra vez"
+  },
+  "liveCantLoop": {
+    "message": "Las emisiones en directo no se pueden repetir"
+  },
+  "createLoopFirst": {
+    "message": "Primero crea un bucle"
+  },
+  "videoNotReady": {
+    "message": "El vídeo aún no está listo"
+  },
+  "trackNotReady": {
+    "message": "La canción aún no está lista"
+  },
+  "loopingSections_one": {
+    "message": "Repitiendo {n} sección"
+  },
+  "loopingSections_other": {
+    "message": "Repitiendo {n} secciones"
+  },
+  "loopingWhat": {
+    "message": "Repitiendo {what}"
+  },
+  "fromSavedLoops": {
+    "message": "{text} (bucles guardados)"
+  },
+  "fromLoop": {
+    "message": "Desde {name} · {what}"
+  },
+  "loopingOff": {
+    "message": "Bucle desactivado"
+  },
+  "notAvailable": {
+    "message": "No disponible ahora mismo"
+  },
+  "notInLoop": {
+    "message": "No estás dentro de un bucle"
+  },
+  "repSkipped": {
+    "message": "Repetición saltada"
+  },
+  "loopSkipped": {
+    "message": "Bucle saltado"
+  },
+  "backTo": {
+    "message": "De vuelta a {name}"
+  },
+  "restarted": {
+    "message": "Reiniciado"
+  },
+  "nothingBefore": {
+    "message": "No hay nada antes"
+  },
+  "noLoopN": {
+    "message": "No hay bucle {n}"
+  },
+  "noChapter": {
+    "message": "Aquí no hay capítulo"
+  },
+  "chapterNamed": {
+    "message": "Capítulo: {name}"
+  },
+  "chapterRange": {
+    "message": "Capítulo {a} → {b}"
+  },
+  "linkCopied": {
+    "message": "Enlace con los bucles copiado"
+  },
+  "linkCopyFailed": {
+    "message": "No se pudo copiar el enlace"
+  },
+  "startSetTo": {
+    "message": "Inicio en {time}"
+  },
+  "endSetTo": {
+    "message": "Final en {time}"
+  },
+  "stripHidden": {
+    "message": "Barra oculta. El bucle sigue."
+  },
+  "show": {
+    "message": "Mostrar"
+  },
+  "alreadyInOrder": {
+    "message": "Ya están en orden"
+  },
+  "loopsSorted": {
+    "message": "Bucles numerados por inicio"
+  },
+  "maxLoops": {
+    "message": "Máximo {n} bucles"
+  },
+  "noRoomAfter": {
+    "message": "No hay sitio después de este bucle"
+  },
+  "tapStart": {
+    "message": "Inicio {time} · pulsa de nuevo para terminar la sección"
+  },
+  "tapMarked": {
+    "message": "{name} · {a} → {b} · pulsa de nuevo para la siguiente sección"
+  },
+  "nothingToUndo": {
+    "message": "Nada que deshacer"
+  },
+  "undone": {
+    "message": "Deshecho"
+  },
+  "undo": {
+    "message": "Deshacer"
+  },
+  "loopNRemoved": {
+    "message": "Bucle {n} eliminado"
+  },
+  "loopRemoved": {
+    "message": "Bucle eliminado"
+  },
+  "allLoopsRemoved": {
+    "message": "Todos los bucles eliminados"
+  },
+  "sharedLoaded_one": {
+    "message": "Bucle compartido cargado"
+  },
+  "sharedLoaded_other": {
+    "message": "{n} bucles compartidos cargados"
+  },
+  "keepMine": {
+    "message": "Quedarme los míos"
+  },
+  "play": {
+    "message": "Reproducir"
+  },
+  "changedInOtherTab": {
+    "message": "Estos bucles se cambiaron en otra pestaña"
+  },
+  "updatedFromOtherTab": {
+    "message": "Bucles actualizados desde otra pestaña"
+  },
+  "storageFailed": {
+    "message": "No se pudieron guardar los bucles: el almacenamiento del navegador está lleno o no disponible"
+  },
+  "pruned_one": {
+    "message": "Se eliminaron los bucles guardados de un elemento poco usado (máximo 1000)"
+  },
+  "pruned_other": {
+    "message": "Se eliminaron los bucles guardados de {n} elementos poco usados (máximo 1000)"
+  },
+  "backupInvalid": {
+    "message": "No es un archivo de copia de seguridad de Loopsmith válido."
+  },
+  "backupNoItems": {
+    "message": "La copia de seguridad no tiene lista de elementos."
+  },
+  "localFile": {
+    "message": "Archivo local"
+  },
+  "popupSections": {
+    "message": "Secciones"
+  },
+  "tabPage": {
+    "message": "Página"
+  },
+  "tabSaved": {
+    "message": "Guardados"
+  },
+  "tabSavedCount": {
+    "message": "Guardados · {n}"
+  },
+  "tabKeys": {
+    "message": "Teclas"
+  },
+  "allowNewSites": {
+    "message": "Permitir sitios nuevos"
+  },
+  "permTitleOne": {
+    "message": "Permitir Loopsmith en {site}"
+  },
+  "permTitleMany": {
+    "message": "Actualizar permisos de sitios"
+  },
+  "permSub": {
+    "message": "Los nuevos sitios integrados ({sites}) necesitan tu permiso tras la actualización."
+  },
+  "allowSite": {
+    "message": "Permitir {site}"
+  },
+  "allowSites_one": {
+    "message": "Permitir {n} sitio"
+  },
+  "allowSites_other": {
+    "message": "Permitir {n} sitios"
+  },
+  "currentMedia": {
+    "message": "Contenido actual"
+  },
+  "savedLoopsOff_one": {
+    "message": "{n} bucle guardado · bucle desactivado"
+  },
+  "savedLoopsOff_other": {
+    "message": "{n} bucles guardados · bucle desactivado"
+  },
+  "noLoopsYet": {
+    "message": "Aún no hay bucles en este contenido"
+  },
+  "turnOn": {
+    "message": "Activar"
+  },
+  "playLoop": {
+    "message": "Reproducir bucle"
+  },
+  "prevShort": {
+    "message": "Ant."
+  },
+  "editor": {
+    "message": "Editor"
+  },
+  "loopingOtherTab": {
+    "message": "En bucle en otra pestaña"
+  },
+  "loopingActive": {
+    "message": "Bucle activo"
+  },
+  "goToTab": {
+    "message": "Ir a la pestaña"
+  },
+  "stop": {
+    "message": "Detener"
+  },
+  "localMediaFile": {
+    "message": "Archivo multimedia local"
+  },
+  "fileAccessFirst": {
+    "message": "Primero permite el acceso a URLs de archivo en los ajustes de la extensión."
+  },
+  "openExtSettings": {
+    "message": "Abrir ajustes de la extensión"
+  },
+  "fileAccessNote": {
+    "message": "Activa «Permitir el acceso a las URL de archivo», vuelve y activa los archivos locales."
+  },
+  "onLocalFiles": {
+    "message": "Activado para archivos locales. Pasa el ratón por el reproductor para ver el botón de bucle."
+  },
+  "turnOffLocalFiles": {
+    "message": "Desactivar para archivos locales"
+  },
+  "offLocalFiles": {
+    "message": "Desactivado para archivos locales."
+  },
+  "turnOnLocalFiles": {
+    "message": "Activar para archivos locales"
+  },
+  "reloadFileTab": {
+    "message": "Recarga la pestaña del archivo para quitar el botón de bucle."
+  },
+  "thisPage": {
+    "message": "Esta página"
+  },
+  "cantRunHere": {
+    "message": "Loopsmith no funciona en páginas del navegador. Abre una página con un vídeo o un archivo de audio."
+  },
+  "noAccess": {
+    "message": "Loopsmith no tiene acceso a {site}."
+  },
+  "allowOn": {
+    "message": "Permitir en {site}"
+  },
+  "worksOn": {
+    "message": "Funciona en {site} sin configurar nada."
+  },
+  "onEverywhere": {
+    "message": "Activado en todos los sitios web."
+  },
+  "turnOffEverywhere": {
+    "message": "Desactivar en todos los sitios"
+  },
+  "onThisSite": {
+    "message": "Activado en este sitio. Pasa el ratón por un vídeo para ver el botón de bucle."
+  },
+  "turnOffThisSite": {
+    "message": "Desactivar en este sitio"
+  },
+  "offThisSite": {
+    "message": "Desactivado en este sitio."
+  },
+  "turnOnThisSite": {
+    "message": "Activar en este sitio"
+  },
+  "turnOnEverywhere": {
+    "message": "Activar en todos los sitios"
+  },
+  "reloadToRemove": {
+    "message": "Recarga la página para quitar el botón de bucle."
+  },
+  "reloadPage": {
+    "message": "Recargar página"
+  },
+  "copyDiagnostics": {
+    "message": "Copiar diagnóstico para un informe de error"
+  },
+  "diagnostics": {
+    "message": "Diagnóstico"
+  },
+  "reportCopied": {
+    "message": "Copiado. Pégalo en tu informe de error."
+  },
+  "reportSelect": {
+    "message": "Selecciona y copia el texto de abajo."
+  },
+  "searchPlaceholder": {
+    "message": "Buscar canciones o vídeos guardados…"
+  },
+  "searchAria": {
+    "message": "Buscar bucles guardados"
+  },
+  "removedItem": {
+    "message": "«{title}» eliminado"
+  },
+  "noMatches": {
+    "message": "Ningún elemento guardado coincide con la búsqueda."
+  },
+  "libraryEmpty": {
+    "message": "Los bucles que guardes en cualquier vídeo o canción aparecerán aquí."
+  },
+  "loopCount_one": {
+    "message": "{n} bucle"
+  },
+  "loopCount_other": {
+    "message": "{n} bucles"
+  },
+  "localFileTitle": {
+    "message": "Archivo local: ábrelo en el navegador para usar sus bucles guardados"
+  },
+  "openLocalFileNote": {
+    "message": "Abre este archivo local en una pestaña para reproducir sus bucles."
+  },
+  "deleteSavedFor": {
+    "message": "Eliminar los bucles guardados de {title}"
+  },
+  "deleteSaved": {
+    "message": "Eliminar bucles guardados"
+  },
+  "exportJson": {
+    "message": "Exportar JSON"
+  },
+  "importJson": {
+    "message": "Importar JSON"
+  },
+  "exported_one": {
+    "message": "{n} elemento guardado exportado."
+  },
+  "exported_other": {
+    "message": "{n} elementos guardados exportados."
+  },
+  "cantReadJson": {
+    "message": "No se pudo leer el archivo JSON."
+  },
+  "importAdded_one": {
+    "message": "{n} añadido"
+  },
+  "importAdded_other": {
+    "message": "{n} añadidos"
+  },
+  "importUpdated_one": {
+    "message": "{n} actualizado"
+  },
+  "importUpdated_other": {
+    "message": "{n} actualizados"
+  },
+  "importKept_one": {
+    "message": "{n} conservado por ser más reciente"
+  },
+  "importKept_other": {
+    "message": "{n} conservados por ser más recientes"
+  },
+  "importComplete": {
+    "message": "Importación completa: {parts}."
+  },
+  "nothingNew": {
+    "message": "Nada nuevo que importar."
+  },
+  "keysHint": {
+    "message": "Haz clic en un atajo para cambiarlo (Retroceso lo desactiva)."
+  },
+  "keysFoot": {
+    "message": "{keys} va al bucle 1…9."
+  },
+  "resetDefaults": {
+    "message": "Restablecer"
+  },
+  "browserShortcuts": {
+    "message": "Atajos del navegador"
+  },
+  "pressKeys": {
+    "message": "Pulsa las teclas…"
+  },
+  "keyBtnTitle": {
+    "message": "Haz clic y pulsa un atajo con Mayús, Alt, Ctrl o Cmd (Retroceso lo desactiva)"
+  },
+  "needModifier": {
+    "message": "Incluye Mayús, Alt, Ctrl o Cmd para que las teclas normales de la página sigan funcionando."
+  },
+  "restoredDefaults": {
+    "message": "Atajos predeterminados restablecidos."
+  },
+  "firefoxShortcuts": {
+    "message": "En Firefox, abre about:addons → ⚙️ → Administrar atajos de extensiones para definir atajos en toda la ventana."
+  }
+}

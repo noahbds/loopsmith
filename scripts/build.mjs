@@ -15,8 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const dist = join(root, 'dist');
 
-const NAME = 'Loopsmith: A-B Loop for Any Video';
-const DESCRIPTION = 'Repeat one or several sections of a video a chosen number of times. Drag the handles, type a timestamp, or grab the current time.';
+// Name, description and shortcut names come from src/_locales/<lang>/messages.json.
 const GECKO_ID = 'loopsmith@noahbds';
 
 // Sites with a dedicated adapter run out of the box; every other site is opt-in from the popup
@@ -28,7 +27,17 @@ const PAGE_WORLD = BUILT_IN.filter((s) => s.pageWorld).map((s) => ({
 // The media hook is always built: the background registers it on sites the user turns on.
 const PAGE_SOURCES = [...new Set(['src/page/media-hook.js', ...BUILT_IN.flatMap((s) => s.pageWorld || [])])];
 
-const common = { bundle: true, format: 'iife', charset: 'utf8', legalComments: 'none', logLevel: 'warning' };
+// The browser supplies the translations (chrome.i18n): src/core/i18n.js only needs its bundled
+// English copy outside the extension (tests), so the extension builds get an empty object instead.
+const noFallbackMessages = {
+  name: 'no-fallback-messages',
+  setup(b) {
+    b.onResolve({ filter: /_locales\/en\/messages\.json$/ }, (args) => (args.importer.endsWith(join('core', 'i18n.js')) ? { path: 'en-fallback', namespace: 'i18n-stub' } : undefined));
+    b.onLoad({ filter: /.*/, namespace: 'i18n-stub' }, () => ({ contents: '{}', loader: 'json' }));
+  },
+};
+
+const common = { bundle: true, format: 'iife', charset: 'utf8', legalComments: 'none', logLevel: 'warning', plugins: [noFallbackMessages] };
 
 async function bundle(entry, outfile, extra = {}) {
   await build({ ...common, entryPoints: [join(root, entry)], outfile, ...extra });
@@ -59,22 +68,24 @@ async function extension(out, target) {
   for (const src of PAGE_SOURCES) await bundle(src, join(out, 'page-' + src.split('/').pop()), { target });
   for (const f of ['popup.html', 'popup.css']) cpSync(join(root, 'src/popup', f), join(out, f));
   cpSync(join(root, 'assets/icon.svg'), join(out, 'icon.svg'));
+  cpSync(join(root, 'src/_locales'), join(out, '_locales'), { recursive: true });
   return {
     manifest_version: 3,
-    name: NAME,
+    name: '__MSG_extName__',
     short_name: 'Loopsmith',
     version: pkg.version,
-    description: DESCRIPTION,
+    description: '__MSG_extDescription__',
+    default_locale: 'en',
     permissions: ['storage', 'scripting', 'activeTab'],
     optional_host_permissions: ['*://*/*', 'file:///*'],
     action: { default_title: 'Loopsmith', default_popup: 'popup.html' },
     commands: {
-      'toggle-looping': { description: 'Turn looping on or off' },
-      'play-loop': { description: 'Play the selected loop from its start' },
-      'mark-start': { description: 'Set loop start (A) to the current time' },
-      'mark-end': { description: 'Set loop end (B) to the current time' },
-      'next-loop': { description: 'Skip to the next loop' },
-      'prev-loop': { description: 'Go to the previous loop' },
+      'toggle-looping': { description: '__MSG_cmdToggle__' },
+      'play-loop': { description: '__MSG_cmdPlay__' },
+      'mark-start': { description: '__MSG_cmdMarkStart__' },
+      'mark-end': { description: '__MSG_cmdMarkEnd__' },
+      'next-loop': { description: '__MSG_cmdNext__' },
+      'prev-loop': { description: '__MSG_cmdPrev__' },
     },
     content_scripts: [
       ...PAGE_WORLD.map((p) => ({ matches: p.matches, js: p.js, run_at: 'document_start', all_frames: true, world: 'MAIN' })),

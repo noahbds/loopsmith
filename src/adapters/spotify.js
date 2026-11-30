@@ -58,7 +58,7 @@ export default {
   dockOnly: true,
   dockInset: 80, // the now-playing bar
   engaged: () => true,
-  waitingText: 'Press play to load the track, then set your loops.',
+  waitingKey: 'waitingTrack',
 
   isAd: () => adPlaying(),
 

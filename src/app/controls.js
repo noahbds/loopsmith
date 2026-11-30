@@ -6,6 +6,7 @@ import { chapterEdges } from '../core/chapters.js';
 import { formatBinding, specFor } from '../core/keys.js';
 import * as V from '../core/view.js';
 import { el, icon, I } from '../ui/dom.js';
+import { t } from '../core/i18n.js';
 import { SHADOW_CSS } from '../ui/styles.js';
 
 export function createControls(A) {
@@ -73,17 +74,18 @@ export function createControls(A) {
     ui.field.a.editing = ui.field.b.editing = ui.countState.editing = false;
   }
 
-  function makeField(which, label) {
+  function makeField(which) {
+    const label = t(which === 'a' ? 'fieldStart' : 'fieldEnd');
     const f = { editing: false, stick: null };
     const id = 'lsm-time-' + which;
     const key = which.toUpperCase();
     f.input = el('input', {
       class: 'lsm-time', id, type: 'text', inputmode: 'text', autocomplete: 'off', spellcheck: 'false', maxlength: '14',
-      title: 'Type a time: 9:00 · 1:02:03 · 90s · 9m30s\n↑ / ↓ adjust the part under the cursor',
+      title: t('timeInputTitle'),
     });
-    const minus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': `${label} earlier`, title: '−1 s  (Shift: 10 s · Alt: the finest step)' }, icon(I.minus, 14));
-    const plus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': `${label} later`, title: '+1 s  (Shift: 10 s · Alt: the finest step)' }, icon(I.plus, 14));
-    f.now = el('button', { class: 'lsm-ib lsm-now', type: 'button', 'aria-label': `Set ${label.toLowerCase()} to the current time`, title: `Use the current time  (Shift+${key})` }, icon(I.now, 15));
+    const minus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': t(which === 'a' ? 'startEarlier' : 'endEarlier'), title: t('stepEarlierTitle') }, icon(I.minus, 14));
+    const plus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': t(which === 'a' ? 'startLater' : 'endLater'), title: t('stepLaterTitle') }, icon(I.plus, 14));
+    f.now = el('button', { class: 'lsm-ib lsm-now', type: 'button', 'aria-label': t(which === 'a' ? 'setStartNow' : 'setEndNow'), title: t('useCurrentTime', { key: `Shift+${key}` }) }, icon(I.now, 15));
     f.root = el('div', { class: 'lsm-field' },
       el('label', { class: 'lsm-label', for: id }, el('b', { class: 'lsm-tag', text: key }), label),
       el('div', { class: 'lsm-box' }, minus, f.input, plus, f.now));
@@ -407,20 +409,20 @@ export function createControls(A) {
       b.addEventListener('click', () => { A.closeMenu(); run(); });
       return b;
     };
-    ui.miRename = item('Rename loop', () => A.startRename(S.sel));
-    ui.miFine = item('Times to hundredths of a second', () => A.setFine(!P.fine));
-    ui.miStrip = item('Hide the strip while looping', () => A.setStrip(!P.strip));
-    ui.miAfter = item('Add a loop right after this one', () => A.addLoopAfter());
-    ui.miChapter = item('Loop this chapter', () => A.loopChapter());
-    ui.miTap = item('Tap to mark sections', () => A.tapMark(), 'Shift+M');
-    ui.miStepBack = stepBtn('⇤ −1×', 'Move loop back by its length', () => A.shiftSelected(-1));
-    ui.miStepFwd = stepBtn('+1× ⇥', 'Move loop ahead by its length', () => A.shiftSelected(1));
-    ui.miHalve = stepBtn('½×', 'Halve loop length', () => A.scaleSelected(0.5));
-    ui.miDouble = stepBtn('2×', 'Double loop length', () => A.scaleSelected(2));
-    ui.miStepRow = el('div', { class: 'lsm-mi-steps', role: 'group', 'aria-label': 'Step or resize loop' }, ui.miStepBack, ui.miStepFwd, ui.miHalve, ui.miDouble);
-    ui.miShare = item('Copy link with loops', () => A.copyShareLink());
-    ui.miSort = item('Number loops by start time', () => A.sortLoops());
-    ui.miClear = item('Remove all loops', () => A.clearAll());
+    ui.miRename = item(t('renameTheLoop'), () => A.startRename(S.sel));
+    ui.miFine = item(t('fineOn'), () => A.setFine(!P.fine));
+    ui.miStrip = item(t('stripHideWhileLooping'), () => A.setStrip(!P.strip));
+    ui.miAfter = item(t('addLoopAfter'), () => A.addLoopAfter());
+    ui.miChapter = item(t('loopThisChapter'), () => A.loopChapter());
+    ui.miTap = item(t('actionTap'), () => A.tapMark(), 'Shift+M');
+    ui.miStepBack = stepBtn('⇤ −1×', t('actionShiftBack'), () => A.shiftSelected(-1));
+    ui.miStepFwd = stepBtn('+1× ⇥', t('actionShiftForward'), () => A.shiftSelected(1));
+    ui.miHalve = stepBtn('½×', t('actionHalve'), () => A.scaleSelected(0.5));
+    ui.miDouble = stepBtn('2×', t('actionDouble'), () => A.scaleSelected(2));
+    ui.miStepRow = el('div', { class: 'lsm-mi-steps', role: 'group', 'aria-label': t('stepOrResize') }, ui.miStepBack, ui.miStepFwd, ui.miHalve, ui.miDouble);
+    ui.miShare = item(t('copyShareLink'), () => A.copyShareLink());
+    ui.miSort = item(t('sortLoops'), () => A.sortLoops());
+    ui.miClear = item(t('removeAllLoops'), () => A.clearAll());
     const menu = el('div', { class: 'lsm-menu', role: 'menu', hidden: true },
       ui.miRename,
       ui.miAfter,
@@ -432,7 +434,7 @@ export function createControls(A) {
       ui.miFine,
       ui.miStrip,
       ui.miClear,
-      item('Keyboard shortcuts', toggleHelp));
+      item(t('keyboardShortcuts'), toggleHelp));
     menu.addEventListener('keydown', (e) => {
       if (!['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
       const items = [...menu.querySelectorAll('[role="menuitem"]')].filter((b) => !b.hidden && !b.closest('[hidden]'));
@@ -456,18 +458,18 @@ export function createControls(A) {
       b.addEventListener('click', run);
       return b;
     };
-    ui.stripGrip = el('span', { class: 'lsm-grip', title: 'Drag to move (double-click: back to the usual place)' }, icon(I.grip, 14));
+    ui.stripGrip = el('span', { class: 'lsm-grip', title: t('dragToMove') }, icon(I.grip, 14));
     ui.stripText = el('span', { class: 'lsm-strip-text' });
     ui.stripFill = el('i');
-    return el('div', { class: 'lsm-strip', role: 'group', 'aria-label': 'Looping' },
+    return el('div', { class: 'lsm-strip', role: 'group', 'aria-label': t('looping') },
       ui.stripGrip,
       el('i', { class: 'lsm-sdot' }),
       ui.stripText,
-      button('Previous loop  (Shift+[)', I.prev, () => A.navigate('prev')),
-      button('Next loop  (Shift+])', I.next, () => A.navigate('skipLoop')),
-      button('Turn looping off  (Shift+R)', I.stop, () => A.stopRun()),
-      button('Open the editor', I.expand, () => A.openPanel()),
-      button('Hide this strip (looping goes on)', I.close, () => A.hideStrip()),
+      button(t('withKey', { label: t('actionPrev'), key: 'Shift+[' }), I.prev, () => A.navigate('prev')),
+      button(t('withKey', { label: t('actionNext'), key: 'Shift+]' }), I.next, () => A.navigate('skipLoop')),
+      button(t('withKey', { label: t('turnLoopingOff'), key: 'Shift+R' }), I.stop, () => A.stopRun()),
+      button(t('openEditor'), I.expand, () => A.openPanel()),
+      button(t('hideStrip'), I.close, () => A.hideStrip()),
       el('span', { class: 'lsm-strip-bar' }, ui.stripFill));
   }
 
@@ -476,16 +478,16 @@ export function createControls(A) {
     if (!ui.helpList) return;
     const keyOf = (action) => formatBinding(specFor(action, P.keys));
     const rows = [
-      [`${keyOf('markA')} / ${keyOf('markB')}`, 'Start / end at the current time'],
-      [keyOf('start'), 'Play the selected loop'],
-      [keyOf('toggle'), 'Looping on / off'],
-      [`${keyOf('next')}  /  ${keyOf('prev')}`, 'Next / previous loop'],
-      [keyOf('skipRep'), 'Skip this repetition'],
-      [keyOf('restart'), 'Restart this repetition'],
-      [keyOf('tap'), 'Tap to mark: each press ends a section and starts the next'],
-      [`${keyOf('shiftBack')}  /  ${keyOf('shiftForward')}`, 'Move loop back / ahead by its length'],
-      [`${keyOf('halve')}  /  ${keyOf('double')}`, 'Halve / double loop length'],
-      ['Shift+1 … 9', 'Go to loop 1 … 9 (not on AZERTY keyboards)'],
+      [`${keyOf('markA')} / ${keyOf('markB')}`, t('helpMark')],
+      [keyOf('start'), t('actionStart')],
+      [keyOf('toggle'), t('actionToggle')],
+      [`${keyOf('next')}  /  ${keyOf('prev')}`, t('helpNextPrev')],
+      [keyOf('skipRep'), t('actionSkipRep')],
+      [keyOf('restart'), t('actionRestart')],
+      [keyOf('tap'), t('helpTap')],
+      [`${keyOf('shiftBack')}  /  ${keyOf('shiftForward')}`, t('helpShift')],
+      [`${keyOf('halve')}  /  ${keyOf('double')}`, t('helpScale')],
+      ['Shift+1 … 9', t('helpGoto')],
     ];
     ui.helpList.replaceChildren();
     for (const [k, v] of rows) ui.helpList.append(el('kbd', { text: k }), el('span', { text: v }));
@@ -494,7 +496,7 @@ export function createControls(A) {
   function buildHelp() {
     ui.helpList = el('div', { class: 'lsm-help-rows' });
     syncHelp();
-    return el('div', { class: 'lsm-help', hidden: true }, el('div', { class: 'lsm-label', text: 'Keyboard shortcuts' }), ui.helpList);
+    return el('div', { class: 'lsm-help', hidden: true }, el('div', { class: 'lsm-label', text: t('keyboardShortcuts') }), ui.helpList);
   }
 
   // Renaming in place: the chip's label turns into a text field.
@@ -503,7 +505,7 @@ export function createControls(A) {
     const l = S.loops[i];
     if (!chip || !l || chip.renaming) return;
     chip.renaming = true;
-    const input = el('input', { class: 'lsm-rename', type: 'text', maxlength: String(NAME_MAX), autocomplete: 'off', spellcheck: 'false', 'aria-label': `Name of loop ${i + 1}`, placeholder: `Loop ${i + 1}` });
+    const input = el('input', { class: 'lsm-rename', type: 'text', maxlength: String(NAME_MAX), autocomplete: 'off', spellcheck: 'false', 'aria-label': t('loopNameAria', { n: i + 1 }), placeholder: t('loopN', { n: i + 1 }) });
     input.value = l.name || '';
     chip.main.hidden = true;
     chip.root.append(input);
@@ -537,7 +539,7 @@ export function createControls(A) {
     for (const mi of [ui.miRename, ui.miAfter, ui.miStepRow, ui.miShare, ui.miClear]) mi.hidden = !has;
     const ch = A.currentChapter();
     ui.miChapter.hidden = !ch;
-    if (ch) ui.miChapter.firstChild.textContent = ch.title ? `Loop chapter: ${ch.title.slice(0, 18)}` : 'Loop this chapter';
+    if (ch) ui.miChapter.firstChild.textContent = ch.title ? t('loopChapterNamed', { title: ch.title.slice(0, 18) }) : t('loopThisChapter');
     const tapKbd = ui.miTap.querySelector('kbd');
     if (tapKbd) {
       const spec = specFor('tap', P.keys);
@@ -548,15 +550,15 @@ export function createControls(A) {
       const s = specFor(act, P.keys);
       return s ? `  (${formatBinding(s)})` : '';
     };
-    ui.miStepBack.title = `Move loop back by its length${hintOf('shiftBack')}`;
-    ui.miStepFwd.title = `Move loop ahead by its length${hintOf('shiftForward')}`;
-    ui.miHalve.title = `Halve loop length${hintOf('halve')}`;
-    ui.miDouble.title = `Double loop length${hintOf('double')}`;
+    ui.miStepBack.title = t('actionShiftBack') + hintOf('shiftBack');
+    ui.miStepFwd.title = t('actionShiftForward') + hintOf('shiftForward');
+    ui.miHalve.title = t('actionHalve') + hintOf('halve');
+    ui.miDouble.title = t('actionDouble') + hintOf('double');
     const many = S.loops.length > 1;
-    ui.miRename.firstChild.textContent = many ? `Rename loop ${S.sel + 1}` : 'Rename the loop';
+    ui.miRename.firstChild.textContent = many ? t('renameLoopN', { n: S.sel + 1 }) : t('renameTheLoop');
     ui.miSort.hidden = !many;
-    ui.miStrip.firstChild.textContent = P.strip ? 'Hide the strip while looping' : 'Show a strip while looping';
-    ui.miFine.firstChild.textContent = P.fine ? 'Round times to tenths of a second' : 'Times to hundredths of a second';
+    ui.miStrip.firstChild.textContent = P.strip ? t('stripHideWhileLooping') : t('stripShowWhileLooping');
+    ui.miFine.firstChild.textContent = P.fine ? t('fineOffMenu') : t('fineOn');
     ui.panel.scrollTop = 0; // the menu hangs from the top of the panel
     ui.menu.hidden = false;
     ui.more.setAttribute('aria-expanded', 'true');
@@ -576,7 +578,7 @@ export function createControls(A) {
   function buildUI() {
     ui.badge = el('span', { class: 'lsm-badge' });
     ui.btn = el('button', {
-      class: floating ? 'lsm-pill' : `${adapter.buttonClass || ''} lsm-btn`.trim(), type: 'button', title: 'Section loop (Loopsmith)', 'aria-label': 'Section loop',
+      class: floating ? 'lsm-pill' : `${adapter.buttonClass || ''} lsm-btn`.trim(), type: 'button', title: t('sectionLoopTitle'), 'aria-label': t('sectionLoop'),
       'aria-haspopup': 'dialog', 'aria-expanded': 'false',
     }, icon(I.loop, floating ? 22 : 24), ui.badge);
     ui.btn.addEventListener('click', (e) => {
@@ -593,11 +595,11 @@ export function createControls(A) {
     ui.toast = el('div', { class: 'lsm-toast', role: 'status', 'aria-live': 'polite' });
 
     // Header: one chip per loop
-    ui.add = el('button', { class: 'lsm-hb lsm-add', type: 'button', 'aria-label': 'Add a loop', title: 'Add a loop at the current time\nShift+click: right after this loop' }, icon(I.plus, 14));
+    ui.add = el('button', { class: 'lsm-hb lsm-add', type: 'button', 'aria-label': t('addLoop'), title: t('addLoopTitle') }, icon(I.plus, 14));
     ui.add.addEventListener('click', (e) => (e.shiftKey ? A.addLoopAfter() : A.addLoop()));
-    ui.chipRow = el('div', { class: 'lsm-chips', role: 'toolbar', 'aria-label': 'Loops' }, ui.add);
+    ui.chipRow = el('div', { class: 'lsm-chips', role: 'toolbar', 'aria-label': t('loops') }, ui.add);
     bindToolbar(ui.chipRow);
-    ui.more = el('button', { class: 'lsm-hb lsm-more', type: 'button', 'aria-label': 'More', title: 'More', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, icon(I.more, 16));
+    ui.more = el('button', { class: 'lsm-hb lsm-more', type: 'button', 'aria-label': t('more'), title: t('more'), 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, icon(I.more, 16));
     ui.more.addEventListener('click', (e) => {
       if (!ui.menu.hidden) A.closeMenu();
       else {
@@ -608,45 +610,45 @@ export function createControls(A) {
         }
       }
     });
-    const close = el('button', { class: 'lsm-hb', type: 'button', 'aria-label': 'Close', title: 'Close' }, icon(I.close, 16));
+    const close = el('button', { class: 'lsm-hb', type: 'button', 'aria-label': t('close'), title: t('close') }, icon(I.close, 16));
     close.addEventListener('click', A.closePanel);
-    ui.grip = el('span', { class: 'lsm-grip', title: 'Drag to move (double-click: back to the usual place)' }, icon(I.grip, 14));
+    ui.grip = el('span', { class: 'lsm-grip', title: t('dragToMove') }, icon(I.grip, 14));
     const head = el('div', { class: 'lsm-head' }, ui.grip, ui.chipRow, ui.more, close);
     ui.menu = buildMenu();
     ui.notice = el('div', { class: 'lsm-notice', role: 'status' });
-    const gotIt = el('button', { class: 'lsm-hint-btn', type: 'button', text: 'Got it' });
+    const gotIt = el('button', { class: 'lsm-hint-btn', type: 'button', text: t('gotIt') });
     gotIt.addEventListener('click', () => {
       P.hintSeen = true;
       A.rememberPrefs();
       A.render();
     });
-    ui.hint = el('div', { class: 'lsm-hint', hidden: true }, el('span', { text: 'Tip: every shortcut is listed under ⋯' }), gotIt);
+    ui.hint = el('div', { class: 'lsm-hint', hidden: true }, el('span', { text: t('tipShortcuts') }), gotIt);
 
     // Slider
-    ui.thumb.a = el('div', { class: 'lsm-thumb lsm-thumb-a', 'data-which': 'a', role: 'slider', tabindex: '0', 'aria-valuemin': '0', 'aria-label': 'Loop start', text: 'A' });
-    ui.thumb.b = el('div', { class: 'lsm-thumb lsm-thumb-b', 'data-which': 'b', role: 'slider', tabindex: '0', 'aria-valuemin': '0', 'aria-label': 'Loop end', text: 'B' });
+    ui.thumb.a = el('div', { class: 'lsm-thumb lsm-thumb-a', 'data-which': 'a', role: 'slider', tabindex: '0', 'aria-valuemin': '0', 'aria-label': t('loopStart'), text: 'A' });
+    ui.thumb.b = el('div', { class: 'lsm-thumb lsm-thumb-b', 'data-which': 'b', role: 'slider', tabindex: '0', 'aria-valuemin': '0', 'aria-label': t('loopEnd'), text: 'B' });
     ui.tip = el('div', { class: 'lsm-tip' });
     ui.ghostBox = el('div', { class: 'lsm-ghosts' });
     ui.play = el('div', { class: 'lsm-play' });
     ui.lane = el('div', { class: 'lsm-lane' },
       el('div', { class: 'lsm-rail' }), ui.ghostBox, el('div', { class: 'lsm-fill' }), ui.play,
       ui.thumb.a, ui.thumb.b, ui.tip);
-    ui.track = el('div', { class: 'lsm-track', title: 'Drag the A and B handles, or the bar between them to move the whole loop' }, ui.lane);
+    ui.track = el('div', { class: 'lsm-track', title: t('trackTitle') }, ui.lane);
     ui.len = el('span', { class: 'lsm-len' });
     ui.scaleStart = el('span', { text: '0:00' });
     ui.scaleEnd = el('span');
-    ui.zoom = el('button', { class: 'lsm-zoom', type: 'button', 'aria-pressed': 'false', 'aria-label': 'Zoom the slider on this loop', title: 'Zoom on this loop, or back to the whole video\nMouse wheel on the slider zooms freely · Shift+wheel moves · double-click resets' }, icon(I.zoom, 14));
+    ui.zoom = el('button', { class: 'lsm-zoom', type: 'button', 'aria-pressed': 'false', 'aria-label': t('zoomAria'), title: t('zoomTitle') }, icon(I.zoom, 14));
     ui.zoom.addEventListener('click', () => A.setZoom(!S.zoom));
     // Overview of the whole media while zoomed in: the window is the bracket; drag it to move.
     ui.miniMarks = el('div', { class: 'lsm-mini-marks' });
     ui.miniWin = el('div', { class: 'lsm-mini-win' });
-    ui.mini = el('div', { class: 'lsm-mini', hidden: true, title: 'Overview: drag to move the zoomed window' }, ui.miniMarks, ui.miniWin);
+    ui.mini = el('div', { class: 'lsm-mini', hidden: true, title: t('miniTitle') }, ui.miniMarks, ui.miniWin);
     const slider = el('div', { class: 'lsm-slider' }, ui.track, ui.mini,
       el('div', { class: 'lsm-scale' }, ui.scaleStart, el('span', { class: 'lsm-mid' }, ui.len, ui.zoom), ui.scaleEnd));
 
     // Timestamps
-    ui.field.a = makeField('a', 'Start');
-    ui.field.b = makeField('b', 'End');
+    ui.field.a = makeField('a');
+    ui.field.b = makeField('b');
     const fields = el('div', { class: 'lsm-row' }, ui.field.a.root, ui.field.b.root);
 
     // Join this loop to its neighbours: start where the previous loop ends, end where the next starts.
@@ -658,12 +660,12 @@ export function createControls(A) {
 
     // Repeat count
     ui.countState = { editing: false };
-    ui.count = el('input', { class: 'lsm-num', id: 'lsm-count', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: '3', title: 'How many times this loop plays' });
-    const cMinus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': 'Fewer plays', title: 'Fewer  (Shift: 10)' }, icon(I.minus, 14));
-    const cPlus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': 'More plays', title: 'More  (Shift: 10)' }, icon(I.plus, 14));
-    ui.inf = el('button', { class: 'lsm-ib lsm-inf', type: 'button', 'aria-label': 'Repeat forever', 'aria-pressed': 'false', title: 'Repeat forever', text: '∞' });
+    ui.count = el('input', { class: 'lsm-num', id: 'lsm-count', type: 'text', inputmode: 'numeric', autocomplete: 'off', maxlength: '3', title: t('countTitle') });
+    const cMinus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': t('fewerPlays'), title: t('fewerTitle') }, icon(I.minus, 14));
+    const cPlus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': t('morePlays'), title: t('moreTitle') }, icon(I.plus, 14));
+    ui.inf = el('button', { class: 'lsm-ib lsm-inf', type: 'button', 'aria-label': t('repeatForever'), 'aria-pressed': 'false', title: t('repeatForever'), text: '∞' });
     const countField = el('div', { class: 'lsm-field' },
-      el('label', { class: 'lsm-label', for: 'lsm-count', text: 'Times to play' }),
+      el('label', { class: 'lsm-label', for: 'lsm-count', text: t('timesToPlay') }),
       el('div', { class: 'lsm-box' }, cMinus, ui.count, cPlus, ui.inf));
 
     const commitCount = () => {
@@ -740,41 +742,41 @@ export function createControls(A) {
       const box = el('div', { class: `lsm-seg ${cls}`, role: 'group', 'aria-label': label, style: `--n:${options.length}` }, ...btns);
       return { box, btns, field: el('div', { class: 'lsm-field' }, el('div', { class: 'lsm-label', text: label }), box) };
     };
-    ui.segBetween = seg('Between loops', 'lsm-seg-between', [
-      ['play', 'Play on', 'When a loop is done, keep playing up to the next one (a loop that starts inside it plays next, from its start)'],
-      ['jump', 'Jump', 'When a loop is done, skip the stretch before the next one and jump to its start'],
+    ui.segBetween = seg(t('betweenLoops'), 'lsm-seg-between', [
+      ['play', t('playOn'), t('betweenPlayTitle')],
+      ['jump', t('jump'), t('betweenJumpTitle')],
     ], A.setBetween);
-    ui.segEnd = seg('After the last', 'lsm-seg-end', [
-      ['play', 'Play on', 'After the last loop, keep playing the video'],
-      ['pause', 'Pause', 'Pause after the last loop'],
-      ['repeat', 'Repeat', 'Play all the loops again, a number of times or again and again'],
-      ['next', 'Next', 'After the last loop, go to the next track or video (the site’s own next button; without one, skip to the end)'],
+    ui.segEnd = seg(t('afterLast'), 'lsm-seg-end', [
+      ['play', t('playOn'), t('endPlayTitle')],
+      ['pause', t('pause'), t('endPauseTitle')],
+      ['repeat', t('repeat'), t('endRepeatTitle')],
+      ['next', t('next'), t('endNextTitle')],
     ], A.setEnd);
 
     // Rounds, when the set plays again.
     ui.setsVal = el('output', { class: 'lsm-num lsm-val', 'aria-live': 'off' });
-    const sMinus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': 'Fewer rounds', title: 'Fewer rounds' }, icon(I.minus, 14));
-    const sPlus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': 'More rounds', title: 'More rounds' }, icon(I.plus, 14));
-    ui.setsInf = el('button', { class: 'lsm-ib lsm-inf', type: 'button', 'aria-label': 'Play the loops again and again', 'aria-pressed': 'false', title: 'Again and again', text: '∞' });
+    const sMinus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': t('fewerRounds'), title: t('fewerRounds') }, icon(I.minus, 14));
+    const sPlus = el('button', { class: 'lsm-ib', type: 'button', 'aria-label': t('moreRounds'), title: t('moreRounds') }, icon(I.plus, 14));
+    ui.setsInf = el('button', { class: 'lsm-ib lsm-inf', type: 'button', 'aria-label': t('setsForeverAria'), 'aria-pressed': 'false', title: t('againAndAgain'), text: '∞' });
     ui.setsNote = el('span', { class: 'lsm-note' });
     holdRepeat(sMinus, () => { if (P.setsForever) A.setSetsForever(false); else A.setSets(P.sets - 1); });
     holdRepeat(sPlus, () => { if (P.setsForever) A.setSetsForever(false); else A.setSets(P.sets + 1); });
     ui.setsInf.addEventListener('click', () => A.setSetsForever(!P.setsForever));
     ui.rounds = el('div', { class: 'lsm-row lsm-opts lsm-rounds', hidden: true },
       el('div', { class: 'lsm-field' },
-        el('div', { class: 'lsm-label', text: 'Rounds' }),
+        el('div', { class: 'lsm-label', text: t('rounds') }),
         el('div', { class: 'lsm-box' }, sMinus, ui.setsVal, sPlus, ui.setsInf)),
       ui.setsNote);
 
     // When media with saved loops loads: leave it, turn looping on, or play from the first loop.
-    ui.segAuto = seg('If the video or track has saved loops', 'lsm-seg-auto', [
-      ['wait', 'Do nothing', 'Looping stays off until you turn it on'],
-      ['on', 'Turn looping on', 'Looping turns on by itself as soon as it loads; playback stays where it is'],
-      ['start', 'Play loop 1', 'Looping turns on and playback jumps to the start of the first loop'],
+    ui.segAuto = seg(t('autoLabel'), 'lsm-seg-auto', [
+      ['wait', t('doNothing'), t('autoWaitTitle')],
+      ['on', t('autoOn'), t('autoOnTitle')],
+      ['start', t('playLoop1'), t('autoStartTitle')],
     ], A.setAuto);
 
     const run = el('div', { class: 'lsm-run' },
-      el('div', { class: 'lsm-sect', text: 'for all loops' }),
+      el('div', { class: 'lsm-sect', text: t('forAllLoops') }),
       // One under the other: four choices after the last don't fit in half the width.
       ui.segBetween.field,
       ui.segEnd.field,
@@ -785,13 +787,13 @@ export function createControls(A) {
     // Turning looping on and starting a loop are separate: the first leaves the video where it is.
     ui.start = el('button', { class: 'lsm-start', type: 'button' }, icon(I.play, 18));
     ui.start.addEventListener('click', A.startLoop);
-    ui.mainText = el('span', { text: 'Turn looping on' });
-    ui.main = el('button', { class: 'lsm-main', type: 'button', 'aria-pressed': 'false', title: 'Turn looping on / off  (Shift+R)\nThe video stays where it is' },
+    ui.mainText = el('span', { text: t('turnLoopingOn') });
+    ui.main = el('button', { class: 'lsm-main', type: 'button', 'aria-pressed': 'false', title: t('mainTitle', { key: 'Shift+R' }) },
       icon(I.loop, 18, 'lsm-ic-idle'), icon(I.stop, 18, 'lsm-ic-stop'), ui.mainText);
     ui.main.addEventListener('click', () => (S.active ? A.stopRun() : A.armRun()));
-    ui.prev = el('button', { class: 'lsm-skip', type: 'button', 'aria-label': 'Previous loop', title: 'Previous loop  (Shift+[)\nLater in a repetition: restart it' }, icon(I.prev, 16));
+    ui.prev = el('button', { class: 'lsm-skip', type: 'button', 'aria-label': t('actionPrev'), title: t('prevTitle', { key: 'Shift+[' }) }, icon(I.prev, 16));
     ui.prev.addEventListener('click', () => A.navigate('prev'));
-    ui.next = el('button', { class: 'lsm-skip', type: 'button', 'aria-label': 'Next loop', title: 'Skip to the next loop  (Shift+])' }, icon(I.next, 16));
+    ui.next = el('button', { class: 'lsm-skip', type: 'button', 'aria-label': t('actionNext'), title: t('nextTitle', { key: 'Shift+]' }) }, icon(I.next, 16));
     ui.next.addEventListener('click', () => A.navigate('skipLoop'));
     const actions = el('div', { class: 'lsm-actions' }, ui.prev, ui.start, ui.main, ui.next);
 
@@ -799,9 +801,9 @@ export function createControls(A) {
     // What is playing now: shown while looping.
     ui.statusText = el('span', { class: 'lsm-status-text' });
     ui.statusFill = el('i');
-    const restartRep = ui.repRestart = el('button', { class: 'lsm-ib lsm-rep-restart', type: 'button', 'aria-label': 'Restart this repetition', title: 'Restart this repetition  (Shift+Z)' }, icon(I.replay, 15));
+    const restartRep = ui.repRestart = el('button', { class: 'lsm-ib lsm-rep-restart', type: 'button', 'aria-label': t('actionRestart'), title: t('withKey', { label: t('actionRestart'), key: 'Shift+Z' }) }, icon(I.replay, 15));
     restartRep.addEventListener('click', () => A.navigate('restart'));
-    const skipRep = ui.repSkip = el('button', { class: 'lsm-ib lsm-rep-skip', type: 'button', 'aria-label': 'Skip this repetition', title: 'Skip this repetition: it counts as played  (Shift+\\)' }, icon(I.forward, 15));
+    const skipRep = ui.repSkip = el('button', { class: 'lsm-ib lsm-rep-skip', type: 'button', 'aria-label': t('actionSkipRep'), title: t('skipRepTitle', { key: 'Shift+\\' }) }, icon(I.forward, 15));
     skipRep.addEventListener('click', () => A.navigate('skipRep'));
     ui.status = el('div', { class: 'lsm-status', hidden: true },
       el('div', { class: 'lsm-status-row' }, ui.statusText, restartRep, skipRep),
@@ -809,19 +811,19 @@ export function createControls(A) {
     const foot = el('div', { class: 'lsm-foot' }, ui.status, actions);
 
     // No loop yet.
-    ui.wholeBtn = el('button', { class: 'lsm-cta', type: 'button', text: 'Whole video' });
+    ui.wholeBtn = el('button', { class: 'lsm-cta', type: 'button', text: t('wholeVideo') });
     ui.wholeBtn.addEventListener('click', A.addWhole);
-    const hereBtn = el('button', { class: 'lsm-cta lsm-alt', type: 'button', text: '30 s from here', title: 'A 30-second loop that starts at the current time' });
+    const hereBtn = el('button', { class: 'lsm-cta lsm-alt', type: 'button', text: t('thirtyFromHere'), title: t('thirtyTitle') });
     hereBtn.addEventListener('click', A.addLoop);
     ui.empty = el('div', { class: 'lsm-empty', hidden: true },
-      el('p', { class: 'lsm-empty-title', text: 'Create loop 1' }),
+      el('p', { class: 'lsm-empty-title', text: t('createLoop1') }),
       el('div', { class: 'lsm-empty-btns' }, ui.wholeBtn, hereBtn),
-      el('p', { class: 'lsm-empty-tip', text: 'Or, while it plays, press Shift+A at the start and Shift+B at the end, or tap Shift+M at each section.' }));
+      el('p', { class: 'lsm-empty-tip', text: t('emptyTip', { a: 'Shift+A', b: 'Shift+B', m: 'Shift+M' }) }));
 
     ui.body = el('fieldset', { class: 'lsm-body' }, slider, fields, ui.snapRow, opts, run, foot);
     ui.strip = buildStrip();
     ui.help = buildHelp();
-    ui.panel = el('div', { class: 'lsm-panel', role: 'dialog', 'aria-label': 'Section loop' }, head, ui.menu, ui.hint, ui.notice, ui.empty, ui.body, ui.help);
+    ui.panel = el('div', { class: 'lsm-panel', role: 'dialog', 'aria-label': t('sectionLoop') }, head, ui.menu, ui.hint, ui.notice, ui.empty, ui.body, ui.help);
 
     // The panel and the toast live in a shadow root: the site's CSS can't reach them.
     // Open, so focus and composedPath() still see which field is being typed in.

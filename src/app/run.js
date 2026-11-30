@@ -2,6 +2,7 @@
 
 import * as E from '../core/engine.js';
 import { pressNextKey } from '../core/nextkey.js';
+import { t, tn } from '../core/i18n.js';
 
 export function createRun(A) {
   const { S, P, ui, adapter, cur, describe, isAd, moreRounds, ready, rememberLoops, runOpts, skipped } = A;
@@ -170,7 +171,7 @@ export function createRun(A) {
     play();
     A.render();
     A.replay(ui.badge, 'lsm-pop');
-    if (!S.open) A.toast(`Round ${S.round}${P.setsForever ? '' : ` of ${P.sets}`}`);
+    if (!S.open) A.toast(P.setsForever ? t('roundToast', { n: S.round }) : t('roundToastOf', { n: S.round, m: P.sets }));
   }
 
   // Looping off: every count starts over.
@@ -191,12 +192,12 @@ export function createRun(A) {
     if (P.end === 'next') {
       A.render();
       nextMedia();
-      A.toast(`Loops finished · next ${word}`);
+      A.toast(t(word === 'track' ? 'finishedNextTrack' : 'finishedNextVideo'));
       return;
     }
     if (P.end !== 'play' && S.video && !S.video.paused) S.video.pause();
     A.render();
-    A.toast(rounds > 1 ? `Loops finished · ${rounds} rounds` : single && played ? `Loop finished · played ${played}×` : single ? 'Loop finished' : 'Loops finished', { label: 'Run again', run: runAgain });
+    A.toast(rounds > 1 ? tn('finishedRounds', rounds) : single && played ? t('finishedPlayed', { n: played }) : single ? t('loopFinished') : t('loopsFinished'), { label: t('runAgain'), run: runAgain });
   }
 
   // "After the last: Next", best first: what the site does for the ⏭ media key, its own next
@@ -225,7 +226,7 @@ export function createRun(A) {
     A.commitEdits();
     A.syncVideo();
     if (!ready()) {
-      A.toast(S.live ? 'Live streams can’t be looped' : A.mediaOk() ? 'Create a loop first' : `The ${A.mediaWord()} isn’t ready yet`);
+      A.toast(S.live ? t('liveCantLoop') : A.mediaOk() ? t('createLoopFirst') : t(A.mediaWord() === 'track' ? 'trackNotReady' : 'videoNotReady'));
       return false;
     }
     if ((needSel || !S.loops.some((l) => l.on)) && !cur().on) {
@@ -255,8 +256,8 @@ export function createRun(A) {
     wake();
     if (!S.open) {
       const on = S.loops.filter((l) => l.on);
-      const what = on.length > 1 ? `Looping ${on.length} sections` : `Looping ${describe(on[0])}`;
-      A.toast(saved ? `${what} (saved loops)` : what, saved ? { label: 'Turn off', run: stopRun } : undefined);
+      const what = on.length > 1 ? tn('loopingSections', on.length) : t('loopingWhat', { what: describe(on[0]) });
+      A.toast(saved ? t('fromSavedLoops', { text: what }) : what, saved ? { label: t('turnOff'), run: stopRun } : undefined);
     }
   }
 
@@ -277,7 +278,7 @@ export function createRun(A) {
     if (!S.active) return;
     endRun();
     A.render();
-    if (!S.open) A.toast('Looping off');
+    if (!S.open) A.toast(t('loopingOff'));
   }
 
   // The loop the skip / previous / restart actions work on: the one in charge at the playhead.
@@ -312,38 +313,38 @@ export function createRun(A) {
     A.commitEdits();
     A.syncVideo();
     if (!ready() || !S.trusted || isAd()) {
-      A.toast('Not available right now');
+      A.toast(t('notAvailable'));
       return;
     }
     if (!S.active && !arm(false)) return;
-    const t = playhead();
+    const at = playhead();
     const opts = runOpts(turnGuard());
     const target = inCharge();
     let step = null;
     let say = '';
-    let miss = 'Not inside a loop';
+    let miss = t('notInLoop');
     switch (kind) {
       case 'skipRep':
         step = E.skipRep(S.loops, target, opts);
-        say = 'Repetition skipped';
+        say = t('repSkipped');
         break;
       case 'skipLoop':
-        step = E.skipLoop(S.loops, target, t, opts);
-        say = step && step.next ? `${A.loopLabel(step.next)} · ${describe(step.next)}` : 'Loop skipped';
+        step = E.skipLoop(S.loops, target, at, opts);
+        say = step && step.next ? `${A.loopLabel(step.next)} · ${describe(step.next)}` : t('loopSkipped');
         break;
       case 'prev':
-        step = E.prevLoop(S.loops, target, t);
-        say = step && step.prev ? `Back to ${A.loopLabel(step.prev)}` : 'Restarted';
-        miss = 'Nothing before this';
+        step = E.prevLoop(S.loops, target, at);
+        say = step && step.prev ? t('backTo', { name: A.loopLabel(step.prev) }) : t('restarted');
+        miss = t('nothingBefore');
         break;
       case 'restart':
         step = E.restartRep(target);
-        say = 'Restarted';
+        say = t('restarted');
         break;
       case 'goto':
         step = E.gotoLoop(S.loops[arg], S.loops);
         if (step) say = `${A.loopLabel(step.goto)} · ${describe(step.goto)}`;
-        miss = `No loop ${Number(arg) + 1}`;
+        miss = t('noLoopN', { n: Number(arg) + 1 });
         break;
     }
     if (!step) {
@@ -369,7 +370,7 @@ export function createRun(A) {
       return;
     }
     follow(step, { play: true });
-    if (saved && !S.open) A.toast(`From ${A.loopLabel(first)} · ${describe(first)} (saved loops)`, { label: 'Turn off', run: stopRun });
+    if (saved && !S.open) A.toast(t('fromSavedLoops', { text: t('fromLoop', { name: A.loopLabel(first), what: describe(first) }) }), { label: t('turnOff'), run: stopRun });
   }
 
   // After an edit during a run: if nothing is left to play, looping turns itself off.

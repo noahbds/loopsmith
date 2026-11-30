@@ -2,6 +2,15 @@
 
 All notable changes are listed here. Versions follow [semantic versioning](https://semver.org/).
 
+## 1.8.0
+
+**Languages**
+- Loopsmith now speaks French, German, Spanish, Brazilian Portuguese, Japanese and Korean, in the
+  player panel, the toolbar popup, the browser's shortcut settings, and the extension's name and
+  summary in the stores. It follows the browser's language and falls back to English.
+- The toolbar popup is slightly wider (360 px) so longer translations fit, and labels in the panel
+  wrap instead of overlapping when a translation is long.
+
 ## 1.7.0
 
 Saved-loops library and JSON backup in the popup, four more built-in music sites, local media

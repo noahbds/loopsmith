@@ -1,0 +1,974 @@
+{
+  "locale": {
+    "message": "pt-BR"
+  },
+  "extName": {
+    "message": "Loopsmith: loop A-B para qualquer vídeo"
+  },
+  "extDescription": {
+    "message": "Repita um ou mais trechos de um vídeo quantas vezes quiser. Arraste as alças, digite um tempo ou use o momento atual."
+  },
+  "cmdToggle": {
+    "message": "Ligar ou desligar o loop"
+  },
+  "cmdPlay": {
+    "message": "Tocar o loop selecionado desde o início"
+  },
+  "cmdMarkStart": {
+    "message": "Definir o início do loop (A) no momento atual"
+  },
+  "cmdMarkEnd": {
+    "message": "Definir o fim do loop (B) no momento atual"
+  },
+  "cmdNext": {
+    "message": "Pular para o próximo loop"
+  },
+  "cmdPrev": {
+    "message": "Voltar ao loop anterior"
+  },
+  "actionMarkA": {
+    "message": "Início no momento atual"
+  },
+  "actionMarkB": {
+    "message": "Fim no momento atual"
+  },
+  "actionStart": {
+    "message": "Tocar o loop selecionado"
+  },
+  "actionToggle": {
+    "message": "Loop ligado / desligado"
+  },
+  "actionNext": {
+    "message": "Próximo loop"
+  },
+  "actionPrev": {
+    "message": "Loop anterior"
+  },
+  "actionSkipRep": {
+    "message": "Pular esta repetição"
+  },
+  "actionRestart": {
+    "message": "Reiniciar esta repetição"
+  },
+  "actionTap": {
+    "message": "Toque para marcar trechos"
+  },
+  "actionShiftBack": {
+    "message": "Recuar o loop pelo seu tamanho"
+  },
+  "actionShiftForward": {
+    "message": "Avançar o loop pelo seu tamanho"
+  },
+  "actionHalve": {
+    "message": "Reduzir o loop à metade"
+  },
+  "actionDouble": {
+    "message": "Dobrar o tamanho do loop"
+  },
+  "keyOff": {
+    "message": "Desligado"
+  },
+  "withKey": {
+    "message": "{label}  ({key})"
+  },
+  "sectionLoop": {
+    "message": "Loop de trecho"
+  },
+  "sectionLoopTitle": {
+    "message": "Loop de trecho (Loopsmith)"
+  },
+  "addLoop": {
+    "message": "Adicionar um loop"
+  },
+  "addLoopTitle": {
+    "message": "Adicionar um loop no momento atual\nShift+clique: logo depois deste loop"
+  },
+  "loops": {
+    "message": "Loops"
+  },
+  "more": {
+    "message": "Mais"
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "dragToMove": {
+    "message": "Arraste para mover (clique duplo: volta ao lugar de sempre)"
+  },
+  "gotIt": {
+    "message": "Entendi"
+  },
+  "tipShortcuts": {
+    "message": "Dica: todos os atalhos estão em ⋯"
+  },
+  "renameTheLoop": {
+    "message": "Renomear o loop"
+  },
+  "renameLoopN": {
+    "message": "Renomear o loop {n}"
+  },
+  "fineOn": {
+    "message": "Tempos em centésimos de segundo"
+  },
+  "fineOffMenu": {
+    "message": "Arredondar tempos para décimos de segundo"
+  },
+  "fineOff": {
+    "message": "Tempos em décimos de segundo"
+  },
+  "stripHideWhileLooping": {
+    "message": "Ocultar a barra durante o loop"
+  },
+  "stripShowWhileLooping": {
+    "message": "Mostrar uma barra durante o loop"
+  },
+  "addLoopAfter": {
+    "message": "Adicionar um loop logo depois deste"
+  },
+  "loopThisChapter": {
+    "message": "Fazer loop deste capítulo"
+  },
+  "loopChapterNamed": {
+    "message": "Loop do capítulo: {title}"
+  },
+  "stepOrResize": {
+    "message": "Mover ou redimensionar o loop"
+  },
+  "copyShareLink": {
+    "message": "Copiar link com os loops"
+  },
+  "sortLoops": {
+    "message": "Numerar loops pelo início"
+  },
+  "removeAllLoops": {
+    "message": "Remover todos os loops"
+  },
+  "keyboardShortcuts": {
+    "message": "Atalhos de teclado"
+  },
+  "helpMark": {
+    "message": "Início / fim no momento atual"
+  },
+  "helpNextPrev": {
+    "message": "Próximo / anterior loop"
+  },
+  "helpTap": {
+    "message": "Toque para marcar: cada toque encerra um trecho e começa o próximo"
+  },
+  "helpShift": {
+    "message": "Recuar / avançar o loop pelo seu tamanho"
+  },
+  "helpScale": {
+    "message": "Reduzir à metade / dobrar o tamanho"
+  },
+  "helpGoto": {
+    "message": "Ir para o loop 1 … 9 (não em teclados AZERTY)"
+  },
+  "loopNameAria": {
+    "message": "Nome do loop {n}"
+  },
+  "looping": {
+    "message": "Em loop"
+  },
+  "turnLoopingOff": {
+    "message": "Desligar o loop"
+  },
+  "openEditor": {
+    "message": "Abrir o editor"
+  },
+  "hideStrip": {
+    "message": "Ocultar esta barra (o loop continua)"
+  },
+  "loopStart": {
+    "message": "Início do loop"
+  },
+  "loopEnd": {
+    "message": "Fim do loop"
+  },
+  "trackTitle": {
+    "message": "Arraste as alças A e B, ou a barra entre elas para mover o loop inteiro"
+  },
+  "zoomAria": {
+    "message": "Ampliar o controle neste loop"
+  },
+  "zoomTitle": {
+    "message": "Ampliar este loop, ou voltar ao vídeo inteiro\nRoda do mouse no controle: zoom livre · Shift+roda: move · clique duplo: redefine"
+  },
+  "miniTitle": {
+    "message": "Visão geral: arraste para mover a janela ampliada"
+  },
+  "lengthOf": {
+    "message": "Duração {len}"
+  },
+  "fieldStart": {
+    "message": "Início"
+  },
+  "fieldEnd": {
+    "message": "Fim"
+  },
+  "timeInputTitle": {
+    "message": "Digite um tempo: 9:00 · 1:02:03 · 90s · 9m30s\n↑ / ↓ ajustam a parte sob o cursor"
+  },
+  "startEarlier": {
+    "message": "Início mais cedo"
+  },
+  "startLater": {
+    "message": "Início mais tarde"
+  },
+  "endEarlier": {
+    "message": "Fim mais cedo"
+  },
+  "endLater": {
+    "message": "Fim mais tarde"
+  },
+  "stepEarlierTitle": {
+    "message": "−1 s  (Shift: 10 s · Alt: o menor passo)"
+  },
+  "stepLaterTitle": {
+    "message": "+1 s  (Shift: 10 s · Alt: o menor passo)"
+  },
+  "setStartNow": {
+    "message": "Definir o início no momento atual"
+  },
+  "setEndNow": {
+    "message": "Definir o fim no momento atual"
+  },
+  "useCurrentTime": {
+    "message": "Usar o momento atual  ({key})"
+  },
+  "chainStart": {
+    "message": "Começar depois de {name}"
+  },
+  "chainStartTitle": {
+    "message": "Começar este loop em {time}, exatamente onde {name} termina"
+  },
+  "chainEnd": {
+    "message": "Terminar antes de {name}"
+  },
+  "chainEndTitle": {
+    "message": "Terminar este loop em {time}, exatamente onde {name} começa"
+  },
+  "countTitle": {
+    "message": "Quantas vezes este loop toca"
+  },
+  "fewerPlays": {
+    "message": "Menos repetições"
+  },
+  "morePlays": {
+    "message": "Mais repetições"
+  },
+  "fewerTitle": {
+    "message": "Menos  (Shift: 10)"
+  },
+  "moreTitle": {
+    "message": "Mais  (Shift: 10)"
+  },
+  "repeatForever": {
+    "message": "Repetir sem parar"
+  },
+  "timesToPlay": {
+    "message": "Vezes"
+  },
+  "betweenLoops": {
+    "message": "Entre loops"
+  },
+  "playOn": {
+    "message": "Continuar"
+  },
+  "betweenPlayTitle": {
+    "message": "Quando um loop termina, continuar tocando até o próximo (um loop que começa dentro dele toca em seguida, desde o início)"
+  },
+  "jump": {
+    "message": "Pular"
+  },
+  "betweenJumpTitle": {
+    "message": "Quando um loop termina, pular o trecho antes do próximo e ir direto para o início dele"
+  },
+  "afterLast": {
+    "message": "Após o último"
+  },
+  "endPlayTitle": {
+    "message": "Após o último loop, continuar tocando o vídeo"
+  },
+  "pause": {
+    "message": "Pausar"
+  },
+  "endPauseTitle": {
+    "message": "Pausar após o último loop"
+  },
+  "repeat": {
+    "message": "Repetir"
+  },
+  "endRepeatTitle": {
+    "message": "Tocar todos os loops de novo, algumas vezes ou sem parar"
+  },
+  "next": {
+    "message": "Próximo"
+  },
+  "endNextTitle": {
+    "message": "Após o último loop, ir para a próxima faixa ou vídeo (o botão “próximo” do site; sem ele, pular para o fim)"
+  },
+  "fewerRounds": {
+    "message": "Menos rodadas"
+  },
+  "moreRounds": {
+    "message": "Mais rodadas"
+  },
+  "setsForeverAria": {
+    "message": "Tocar os loops sem parar"
+  },
+  "againAndAgain": {
+    "message": "Sem parar"
+  },
+  "rounds": {
+    "message": "Rodadas"
+  },
+  "setsNoteForever": {
+    "message": "De novo e de novo, até você parar"
+  },
+  "setsNote_one": {
+    "message": "{n} volta no total, depois pausa"
+  },
+  "setsNote_other": {
+    "message": "{n} voltas no total, depois pausa"
+  },
+  "autoLabel": {
+    "message": "Se o vídeo ou a faixa tiver loops salvos"
+  },
+  "doNothing": {
+    "message": "Não fazer nada"
+  },
+  "autoWaitTitle": {
+    "message": "O loop fica desligado até você ligá-lo"
+  },
+  "turnLoopingOn": {
+    "message": "Ligar o loop"
+  },
+  "autoOn": {
+    "message": "Ligar"
+  },
+  "autoOnTitle": {
+    "message": "O loop liga sozinho assim que carrega; a reprodução fica onde está"
+  },
+  "playLoop1": {
+    "message": "Do loop 1"
+  },
+  "autoStartTitle": {
+    "message": "O loop liga e a reprodução vai para o início do primeiro loop"
+  },
+  "forAllLoops": {
+    "message": "para todos os loops"
+  },
+  "deleteLoopN": {
+    "message": "Excluir o loop {n}"
+  },
+  "deleteTheLoop": {
+    "message": "Excluir o loop"
+  },
+  "canUndo": {
+    "message": "{label} (pode ser desfeito)"
+  },
+  "thenSwitchedOff": {
+    "message": "Desligado: mantido, mas não tocado"
+  },
+  "thenForever": {
+    "message": "Repete até você pular ou desligar o loop"
+  },
+  "thenFromStart": {
+    "message": "Depois {name}, desde o início"
+  },
+  "thenJumpsTo": {
+    "message": "Depois pula para {name}"
+  },
+  "thenPlaysInto": {
+    "message": "Depois continua até {name}"
+  },
+  "thenPauses": {
+    "message": "Depois pausa"
+  },
+  "thenStartOver": {
+    "message": "Depois todos os loops recomeçam"
+  },
+  "thenNextVideo": {
+    "message": "Depois o próximo vídeo"
+  },
+  "thenNextTrack": {
+    "message": "Depois a próxima faixa"
+  },
+  "thenPlaysOn": {
+    "message": "Depois continua tocando"
+  },
+  "lastThenPauses": {
+    "message": "Último loop, depois pausa"
+  },
+  "lastThenStartOver": {
+    "message": "Último loop, depois tudo recomeça"
+  },
+  "lastThenNextVideo": {
+    "message": "Último loop, depois o próximo vídeo"
+  },
+  "lastThenNextTrack": {
+    "message": "Último loop, depois a próxima faixa"
+  },
+  "lastThenPlaysOn": {
+    "message": "Último loop, depois continua tocando"
+  },
+  "mainTitle": {
+    "message": "Ligar / desligar o loop  ({key})\nO vídeo fica onde está"
+  },
+  "turnOff": {
+    "message": "Desligar"
+  },
+  "prevTitle": {
+    "message": "Loop anterior  ({key})\nNo meio de uma repetição: reiniciá-la"
+  },
+  "nextTitle": {
+    "message": "Pular para o próximo loop  ({key})"
+  },
+  "skipRepTitle": {
+    "message": "Pular esta repetição: ela conta como tocada  ({key})"
+  },
+  "playLoopNFromStart": {
+    "message": "Tocar o loop {n} desde o início"
+  },
+  "playThisLoopFromStart": {
+    "message": "Tocar este loop desde o início"
+  },
+  "startTitle": {
+    "message": "{label}  ({key})\nLiga o loop se estiver desligado"
+  },
+  "repN": {
+    "message": "Rep. {n}"
+  },
+  "nextName": {
+    "message": "A seguir: {name}"
+  },
+  "loopAhead": {
+    "message": "Loop à frente"
+  },
+  "pastLoops": {
+    "message": "Depois dos loops"
+  },
+  "roundN": {
+    "message": "rodada {n}"
+  },
+  "roundNofM": {
+    "message": "rodada {n}/{m}"
+  },
+  "loopN": {
+    "message": "Loop {n}"
+  },
+  "loopLowerN": {
+    "message": "o loop {n}"
+  },
+  "loopSingle": {
+    "message": "Loop"
+  },
+  "wholeVideo": {
+    "message": "Vídeo inteiro"
+  },
+  "wholeTrack": {
+    "message": "Faixa inteira"
+  },
+  "thirtyFromHere": {
+    "message": "30 s a partir daqui"
+  },
+  "thirtyTitle": {
+    "message": "Um loop de 30 segundos que começa no momento atual"
+  },
+  "createLoop1": {
+    "message": "Criar o loop 1"
+  },
+  "emptyTip": {
+    "message": "Ou, enquanto toca, pressione {a} no início e {b} no fim, ou toque {m} em cada trecho."
+  },
+  "liveNotice": {
+    "message": "Transmissões ao vivo não podem entrar em loop."
+  },
+  "adLooping": {
+    "message": "Anúncio tocando — os loops continuam logo depois."
+  },
+  "adPlaying": {
+    "message": "Anúncio tocando…"
+  },
+  "tooShortVideo": {
+    "message": "Este vídeo é curto demais para fazer loop de um trecho."
+  },
+  "tooShortTrack": {
+    "message": "Esta faixa é curta demais para fazer loop de um trecho."
+  },
+  "waitingVideo": {
+    "message": "Aguardando o vídeo…"
+  },
+  "waitingTrack": {
+    "message": "Dê play para carregar a faixa e depois defina seus loops."
+  },
+  "chipOff": {
+    "message": "desl."
+  },
+  "chipDotOnAria": {
+    "message": "Loop {n} ligado"
+  },
+  "chipDotOffAria": {
+    "message": "Loop {n} desligado"
+  },
+  "chipDotOnTitle": {
+    "message": "Desligar o loop {n}. Ele é mantido, só não é tocado."
+  },
+  "chipDotOffTitle": {
+    "message": "Religar o loop {n}"
+  },
+  "chipNamed": {
+    "message": "{name} (loop {n})"
+  },
+  "chipSwitchedOff": {
+    "message": "desligado"
+  },
+  "chipSkipped": {
+    "message": "pulado"
+  },
+  "chipClickAgain": {
+    "message": "Clique de novo para ir ao início"
+  },
+  "chipClickToEdit": {
+    "message": "Clique para editar"
+  },
+  "chipDblRename": {
+    "message": "clique duplo para renomear"
+  },
+  "roundToast": {
+    "message": "Rodada {n}"
+  },
+  "roundToastOf": {
+    "message": "Rodada {n} de {m}"
+  },
+  "finishedNextVideo": {
+    "message": "Loops concluídos · próximo vídeo"
+  },
+  "finishedNextTrack": {
+    "message": "Loops concluídos · próxima faixa"
+  },
+  "finishedRounds_one": {
+    "message": "Loops concluídos · {n} rodada"
+  },
+  "finishedRounds_other": {
+    "message": "Loops concluídos · {n} rodadas"
+  },
+  "finishedPlayed": {
+    "message": "Loop concluído · tocado {n}×"
+  },
+  "loopFinished": {
+    "message": "Loop concluído"
+  },
+  "loopsFinished": {
+    "message": "Loops concluídos"
+  },
+  "runAgain": {
+    "message": "De novo"
+  },
+  "liveCantLoop": {
+    "message": "Transmissões ao vivo não podem entrar em loop"
+  },
+  "createLoopFirst": {
+    "message": "Crie um loop primeiro"
+  },
+  "videoNotReady": {
+    "message": "O vídeo ainda não está pronto"
+  },
+  "trackNotReady": {
+    "message": "A faixa ainda não está pronta"
+  },
+  "loopingSections_one": {
+    "message": "Em loop: {n} trecho"
+  },
+  "loopingSections_other": {
+    "message": "Em loop: {n} trechos"
+  },
+  "loopingWhat": {
+    "message": "Em loop: {what}"
+  },
+  "fromSavedLoops": {
+    "message": "{text} (loops salvos)"
+  },
+  "fromLoop": {
+    "message": "A partir de {name} · {what}"
+  },
+  "loopingOff": {
+    "message": "Loop desligado"
+  },
+  "notAvailable": {
+    "message": "Indisponível no momento"
+  },
+  "notInLoop": {
+    "message": "Fora de um loop"
+  },
+  "repSkipped": {
+    "message": "Repetição pulada"
+  },
+  "loopSkipped": {
+    "message": "Loop pulado"
+  },
+  "backTo": {
+    "message": "De volta a {name}"
+  },
+  "restarted": {
+    "message": "Reiniciado"
+  },
+  "nothingBefore": {
+    "message": "Nada antes disto"
+  },
+  "noLoopN": {
+    "message": "Não há loop {n}"
+  },
+  "noChapter": {
+    "message": "Nenhum capítulo aqui"
+  },
+  "chapterNamed": {
+    "message": "Capítulo: {name}"
+  },
+  "chapterRange": {
+    "message": "Capítulo {a} → {b}"
+  },
+  "linkCopied": {
+    "message": "Link com os loops copiado"
+  },
+  "linkCopyFailed": {
+    "message": "Não foi possível copiar o link"
+  },
+  "startSetTo": {
+    "message": "Início definido em {time}"
+  },
+  "endSetTo": {
+    "message": "Fim definido em {time}"
+  },
+  "stripHidden": {
+    "message": "Barra oculta. O loop continua."
+  },
+  "show": {
+    "message": "Mostrar"
+  },
+  "alreadyInOrder": {
+    "message": "Já está em ordem"
+  },
+  "loopsSorted": {
+    "message": "Loops numerados pelo início"
+  },
+  "maxLoops": {
+    "message": "No máximo {n} loops"
+  },
+  "noRoomAfter": {
+    "message": "Sem espaço depois deste loop"
+  },
+  "tapStart": {
+    "message": "Início {time} · toque de novo para encerrar o trecho"
+  },
+  "tapMarked": {
+    "message": "{name} · {a} → {b} · toque de novo para o próximo trecho"
+  },
+  "nothingToUndo": {
+    "message": "Nada para desfazer"
+  },
+  "undone": {
+    "message": "Desfeito"
+  },
+  "undo": {
+    "message": "Desfazer"
+  },
+  "loopNRemoved": {
+    "message": "Loop {n} removido"
+  },
+  "loopRemoved": {
+    "message": "Loop removido"
+  },
+  "allLoopsRemoved": {
+    "message": "Todos os loops removidos"
+  },
+  "sharedLoaded_one": {
+    "message": "Loop compartilhado carregado"
+  },
+  "sharedLoaded_other": {
+    "message": "{n} loops compartilhados carregados"
+  },
+  "keepMine": {
+    "message": "Manter os meus"
+  },
+  "play": {
+    "message": "Tocar"
+  },
+  "changedInOtherTab": {
+    "message": "Estes loops foram alterados em outra aba"
+  },
+  "updatedFromOtherTab": {
+    "message": "Loops atualizados de outra aba"
+  },
+  "storageFailed": {
+    "message": "Não foi possível salvar os loops: o armazenamento do navegador está cheio ou indisponível"
+  },
+  "pruned_one": {
+    "message": "Loops salvos de um item pouco usado foram removidos (no máximo 1.000)"
+  },
+  "pruned_other": {
+    "message": "Loops salvos de {n} itens pouco usados foram removidos (no máximo 1.000)"
+  },
+  "backupInvalid": {
+    "message": "Não é um arquivo de backup válido do Loopsmith."
+  },
+  "backupNoItems": {
+    "message": "O backup não tem lista de itens."
+  },
+  "localFile": {
+    "message": "Arquivo local"
+  },
+  "popupSections": {
+    "message": "Seções"
+  },
+  "tabPage": {
+    "message": "Página"
+  },
+  "tabSaved": {
+    "message": "Salvos"
+  },
+  "tabSavedCount": {
+    "message": "Salvos · {n}"
+  },
+  "tabKeys": {
+    "message": "Teclas"
+  },
+  "allowNewSites": {
+    "message": "Permitir novos sites"
+  },
+  "permTitleOne": {
+    "message": "Permitir o Loopsmith em {site}"
+  },
+  "permTitleMany": {
+    "message": "Atualizar permissões de sites"
+  },
+  "permSub": {
+    "message": "Os novos sites integrados ({sites}) precisam da sua permissão após a atualização."
+  },
+  "allowSite": {
+    "message": "Permitir {site}"
+  },
+  "allowSites_one": {
+    "message": "Permitir {n} site"
+  },
+  "allowSites_other": {
+    "message": "Permitir {n} sites"
+  },
+  "currentMedia": {
+    "message": "Mídia atual"
+  },
+  "savedLoopsOff_one": {
+    "message": "{n} loop salvo · loop desligado"
+  },
+  "savedLoopsOff_other": {
+    "message": "{n} loops salvos · loop desligado"
+  },
+  "noLoopsYet": {
+    "message": "Ainda não há loops nesta mídia"
+  },
+  "turnOn": {
+    "message": "Ligar"
+  },
+  "playLoop": {
+    "message": "Tocar loop"
+  },
+  "prevShort": {
+    "message": "Ant."
+  },
+  "editor": {
+    "message": "Editor"
+  },
+  "loopingOtherTab": {
+    "message": "Em loop em outra aba"
+  },
+  "loopingActive": {
+    "message": "Loop ativo"
+  },
+  "goToTab": {
+    "message": "Ir para a aba"
+  },
+  "stop": {
+    "message": "Parar"
+  },
+  "localMediaFile": {
+    "message": "Arquivo de mídia local"
+  },
+  "fileAccessFirst": {
+    "message": "Primeiro permita o acesso a URLs de arquivo nas configurações da extensão."
+  },
+  "openExtSettings": {
+    "message": "Abrir configurações da extensão"
+  },
+  "fileAccessNote": {
+    "message": "Ative “Permitir acesso aos URLs de arquivo”, depois volte e ative os arquivos locais."
+  },
+  "onLocalFiles": {
+    "message": "Ligado para arquivos locais. Passe o mouse no player para ver o botão de loop."
+  },
+  "turnOffLocalFiles": {
+    "message": "Desligar para arquivos locais"
+  },
+  "offLocalFiles": {
+    "message": "Desligado para arquivos locais."
+  },
+  "turnOnLocalFiles": {
+    "message": "Ligar para arquivos locais"
+  },
+  "reloadFileTab": {
+    "message": "Recarregue a aba do arquivo para remover o botão de loop."
+  },
+  "thisPage": {
+    "message": "Esta página"
+  },
+  "cantRunHere": {
+    "message": "O Loopsmith não funciona em páginas do navegador. Abra uma página com um vídeo ou arquivo de áudio."
+  },
+  "noAccess": {
+    "message": "O Loopsmith não tem acesso a {site}."
+  },
+  "allowOn": {
+    "message": "Permitir em {site}"
+  },
+  "worksOn": {
+    "message": "Funciona em {site} sem configurar nada."
+  },
+  "onEverywhere": {
+    "message": "Ligado em todos os sites."
+  },
+  "turnOffEverywhere": {
+    "message": "Desligar em todos os sites"
+  },
+  "onThisSite": {
+    "message": "Ligado neste site. Passe o mouse num vídeo para ver o botão de loop."
+  },
+  "turnOffThisSite": {
+    "message": "Desligar neste site"
+  },
+  "offThisSite": {
+    "message": "Desligado neste site."
+  },
+  "turnOnThisSite": {
+    "message": "Ligar neste site"
+  },
+  "turnOnEverywhere": {
+    "message": "Ligar em todos os sites"
+  },
+  "reloadToRemove": {
+    "message": "Recarregue a página para remover o botão de loop."
+  },
+  "reloadPage": {
+    "message": "Recarregar página"
+  },
+  "copyDiagnostics": {
+    "message": "Copiar diagnóstico para um relatório de bug"
+  },
+  "diagnostics": {
+    "message": "Diagnóstico"
+  },
+  "reportCopied": {
+    "message": "Copiado. Cole no seu relatório de bug."
+  },
+  "reportSelect": {
+    "message": "Selecione e copie o texto abaixo."
+  },
+  "searchPlaceholder": {
+    "message": "Buscar faixas ou vídeos salvos…"
+  },
+  "searchAria": {
+    "message": "Buscar loops salvos"
+  },
+  "removedItem": {
+    "message": "“{title}” removido"
+  },
+  "noMatches": {
+    "message": "Nenhum item salvo corresponde à busca."
+  },
+  "libraryEmpty": {
+    "message": "Os loops que você salvar em qualquer vídeo ou faixa aparecem aqui."
+  },
+  "loopCount_one": {
+    "message": "{n} loop"
+  },
+  "loopCount_other": {
+    "message": "{n} loops"
+  },
+  "localFileTitle": {
+    "message": "Arquivo local: abra no navegador para usar os loops salvos"
+  },
+  "openLocalFileNote": {
+    "message": "Abra este arquivo local numa aba do navegador para tocar os loops."
+  },
+  "deleteSavedFor": {
+    "message": "Excluir os loops salvos de {title}"
+  },
+  "deleteSaved": {
+    "message": "Excluir loops salvos"
+  },
+  "exportJson": {
+    "message": "Exportar JSON"
+  },
+  "importJson": {
+    "message": "Importar JSON"
+  },
+  "exported_one": {
+    "message": "{n} item salvo exportado."
+  },
+  "exported_other": {
+    "message": "{n} itens salvos exportados."
+  },
+  "cantReadJson": {
+    "message": "Não foi possível ler o arquivo JSON."
+  },
+  "importAdded_one": {
+    "message": "{n} adicionado"
+  },
+  "importAdded_other": {
+    "message": "{n} adicionados"
+  },
+  "importUpdated_one": {
+    "message": "{n} atualizado"
+  },
+  "importUpdated_other": {
+    "message": "{n} atualizados"
+  },
+  "importKept_one": {
+    "message": "{n} mantido por ser mais recente"
+  },
+  "importKept_other": {
+    "message": "{n} mantidos por serem mais recentes"
+  },
+  "importComplete": {
+    "message": "Importação concluída: {parts}."
+  },
+  "nothingNew": {
+    "message": "Nada novo para importar."
+  },
+  "keysHint": {
+    "message": "Clique num atalho para mudá-lo (Backspace o desliga)."
+  },
+  "keysFoot": {
+    "message": "{keys} vai para o loop 1…9."
+  },
+  "resetDefaults": {
+    "message": "Restaurar padrões"
+  },
+  "browserShortcuts": {
+    "message": "Atalhos do navegador"
+  },
+  "pressKeys": {
+    "message": "Pressione as teclas…"
+  },
+  "keyBtnTitle": {
+    "message": "Clique e pressione um atalho com Shift, Alt, Ctrl ou Cmd (Backspace o desliga)"
+  },
+  "needModifier": {
+    "message": "Inclua Shift, Alt, Ctrl ou Cmd para que as teclas normais da página continuem funcionando."
+  },
+  "restoredDefaults": {
+    "message": "Atalhos padrão restaurados."
+  },
+  "firefoxShortcuts": {
+    "message": "No Firefox, abra about:addons → ⚙️ → Gerenciar atalhos de extensões para definir atalhos em toda a janela."
+  }
+}

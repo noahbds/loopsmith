@@ -1,0 +1,938 @@
+{
+  "locale": {
+    "message": "ja"
+  },
+  "extName": {
+    "message": "Loopsmith: どんな動画でもA-Bリピート"
+  },
+  "extDescription": {
+    "message": "動画の一部分や複数の区間を、好きな回数だけ繰り返し再生。ハンドルをドラッグ、時間を入力、または現在の位置を使えます。"
+  },
+  "cmdToggle": {
+    "message": "ループのオン／オフ"
+  },
+  "cmdPlay": {
+    "message": "選択中のループを最初から再生"
+  },
+  "cmdMarkStart": {
+    "message": "ループの開始（A）を現在の位置に"
+  },
+  "cmdMarkEnd": {
+    "message": "ループの終了（B）を現在の位置に"
+  },
+  "cmdNext": {
+    "message": "次のループへ"
+  },
+  "cmdPrev": {
+    "message": "前のループへ"
+  },
+  "actionMarkA": {
+    "message": "開始を現在の位置に"
+  },
+  "actionMarkB": {
+    "message": "終了を現在の位置に"
+  },
+  "actionStart": {
+    "message": "選択中のループを再生"
+  },
+  "actionToggle": {
+    "message": "ループのオン／オフ"
+  },
+  "actionNext": {
+    "message": "次のループ"
+  },
+  "actionPrev": {
+    "message": "前のループ"
+  },
+  "actionSkipRep": {
+    "message": "この回をスキップ"
+  },
+  "actionRestart": {
+    "message": "この回を最初から"
+  },
+  "actionTap": {
+    "message": "タップで区間をマーク"
+  },
+  "actionShiftBack": {
+    "message": "ループを長さ分だけ前へ"
+  },
+  "actionShiftForward": {
+    "message": "ループを長さ分だけ後ろへ"
+  },
+  "actionHalve": {
+    "message": "ループの長さを半分に"
+  },
+  "actionDouble": {
+    "message": "ループの長さを2倍に"
+  },
+  "keyOff": {
+    "message": "オフ"
+  },
+  "withKey": {
+    "message": "{label}（{key}）"
+  },
+  "sectionLoop": {
+    "message": "区間ループ"
+  },
+  "sectionLoopTitle": {
+    "message": "区間ループ（Loopsmith）"
+  },
+  "addLoop": {
+    "message": "ループを追加"
+  },
+  "addLoopTitle": {
+    "message": "現在の位置にループを追加\nShift+クリック：このループの直後に追加"
+  },
+  "loops": {
+    "message": "ループ"
+  },
+  "more": {
+    "message": "その他"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "dragToMove": {
+    "message": "ドラッグで移動（ダブルクリック：元の位置に戻す）"
+  },
+  "gotIt": {
+    "message": "OK"
+  },
+  "tipShortcuts": {
+    "message": "ヒント：すべてのショートカットは ⋯ にあります"
+  },
+  "renameTheLoop": {
+    "message": "ループの名前を変更"
+  },
+  "renameLoopN": {
+    "message": "ループ {n} の名前を変更"
+  },
+  "fineOn": {
+    "message": "時間を1/100秒単位に"
+  },
+  "fineOffMenu": {
+    "message": "時間を1/10秒単位に丸める"
+  },
+  "fineOff": {
+    "message": "時間を1/10秒単位に"
+  },
+  "stripHideWhileLooping": {
+    "message": "ループ中はバーを隠す"
+  },
+  "stripShowWhileLooping": {
+    "message": "ループ中にバーを表示"
+  },
+  "addLoopAfter": {
+    "message": "このループの直後にループを追加"
+  },
+  "loopThisChapter": {
+    "message": "このチャプターをループ"
+  },
+  "loopChapterNamed": {
+    "message": "チャプターをループ：{title}"
+  },
+  "stepOrResize": {
+    "message": "ループの移動・長さ変更"
+  },
+  "copyShareLink": {
+    "message": "ループ付きのリンクをコピー"
+  },
+  "sortLoops": {
+    "message": "開始時間順に番号を振り直す"
+  },
+  "removeAllLoops": {
+    "message": "すべてのループを削除"
+  },
+  "keyboardShortcuts": {
+    "message": "キーボードショートカット"
+  },
+  "helpMark": {
+    "message": "開始／終了を現在の位置に"
+  },
+  "helpNextPrev": {
+    "message": "次／前のループ"
+  },
+  "helpTap": {
+    "message": "タップでマーク：押すたびに区間が終わり、次の区間が始まります"
+  },
+  "helpShift": {
+    "message": "ループを長さ分だけ前／後ろへ"
+  },
+  "helpScale": {
+    "message": "ループの長さを半分／2倍に"
+  },
+  "helpGoto": {
+    "message": "ループ 1 … 9 へ移動（AZERTY キーボードでは不可）"
+  },
+  "loopNameAria": {
+    "message": "ループ {n} の名前"
+  },
+  "looping": {
+    "message": "ループ中"
+  },
+  "turnLoopingOff": {
+    "message": "ループをオフ"
+  },
+  "openEditor": {
+    "message": "エディタを開く"
+  },
+  "hideStrip": {
+    "message": "このバーを隠す（ループは続きます）"
+  },
+  "loopStart": {
+    "message": "ループ開始"
+  },
+  "loopEnd": {
+    "message": "ループ終了"
+  },
+  "trackTitle": {
+    "message": "A と B のハンドルをドラッグ、または間のバーをドラッグしてループ全体を移動"
+  },
+  "zoomAria": {
+    "message": "スライダーをこのループに拡大"
+  },
+  "zoomTitle": {
+    "message": "このループを拡大、または動画全体に戻す\nスライダー上でホイール：自由に拡大 · Shift+ホイール：移動 · ダブルクリック：リセット"
+  },
+  "miniTitle": {
+    "message": "全体表示：ドラッグで拡大範囲を移動"
+  },
+  "lengthOf": {
+    "message": "長さ {len}"
+  },
+  "fieldStart": {
+    "message": "開始"
+  },
+  "fieldEnd": {
+    "message": "終了"
+  },
+  "timeInputTitle": {
+    "message": "時間を入力：9:00 · 1:02:03 · 90s · 9m30s\n↑ / ↓ でカーソル位置の部分を調整"
+  },
+  "startEarlier": {
+    "message": "開始を早める"
+  },
+  "startLater": {
+    "message": "開始を遅らせる"
+  },
+  "endEarlier": {
+    "message": "終了を早める"
+  },
+  "endLater": {
+    "message": "終了を遅らせる"
+  },
+  "stepEarlierTitle": {
+    "message": "−1 秒（Shift：10 秒 · Alt：最小単位）"
+  },
+  "stepLaterTitle": {
+    "message": "+1 秒（Shift：10 秒 · Alt：最小単位）"
+  },
+  "setStartNow": {
+    "message": "開始を現在の位置に設定"
+  },
+  "setEndNow": {
+    "message": "終了を現在の位置に設定"
+  },
+  "useCurrentTime": {
+    "message": "現在の位置を使う（{key}）"
+  },
+  "chainStart": {
+    "message": "{name} の後から開始"
+  },
+  "chainStartTitle": {
+    "message": "このループを {time}（{name} の終わり）から開始"
+  },
+  "chainEnd": {
+    "message": "{name} の前で終了"
+  },
+  "chainEndTitle": {
+    "message": "このループを {time}（{name} の始まり）で終了"
+  },
+  "countTitle": {
+    "message": "このループを再生する回数"
+  },
+  "fewerPlays": {
+    "message": "回数を減らす"
+  },
+  "morePlays": {
+    "message": "回数を増やす"
+  },
+  "fewerTitle": {
+    "message": "減らす（Shift：10）"
+  },
+  "moreTitle": {
+    "message": "増やす（Shift：10）"
+  },
+  "repeatForever": {
+    "message": "無限に繰り返す"
+  },
+  "timesToPlay": {
+    "message": "再生回数"
+  },
+  "betweenLoops": {
+    "message": "ループの間"
+  },
+  "playOn": {
+    "message": "続ける"
+  },
+  "betweenPlayTitle": {
+    "message": "ループが終わったら次のループまで再生を続けます（途中から始まるループは、その開始から次に再生）"
+  },
+  "jump": {
+    "message": "ジャンプ"
+  },
+  "betweenJumpTitle": {
+    "message": "ループが終わったら、次のループまでの部分を飛ばしてその開始へジャンプ"
+  },
+  "afterLast": {
+    "message": "最後の後"
+  },
+  "endPlayTitle": {
+    "message": "最後のループの後、動画の再生を続ける"
+  },
+  "pause": {
+    "message": "一時停止"
+  },
+  "endPauseTitle": {
+    "message": "最後のループの後に一時停止"
+  },
+  "repeat": {
+    "message": "繰り返す"
+  },
+  "endRepeatTitle": {
+    "message": "すべてのループをもう一度、指定回数または無限に再生"
+  },
+  "next": {
+    "message": "次へ"
+  },
+  "endNextTitle": {
+    "message": "最後のループの後、次の曲や動画へ（サイトの「次へ」ボタンを使用、なければ最後まで飛ばす）"
+  },
+  "fewerRounds": {
+    "message": "周回を減らす"
+  },
+  "moreRounds": {
+    "message": "周回を増やす"
+  },
+  "setsForeverAria": {
+    "message": "ループを何度でも再生"
+  },
+  "againAndAgain": {
+    "message": "何度でも"
+  },
+  "rounds": {
+    "message": "周回"
+  },
+  "setsNoteForever": {
+    "message": "止めるまで何度でも"
+  },
+  "setsNote_other": {
+    "message": "合計 {n} 周、その後一時停止"
+  },
+  "autoLabel": {
+    "message": "動画や曲に保存済みのループがある場合"
+  },
+  "doNothing": {
+    "message": "何もしない"
+  },
+  "autoWaitTitle": {
+    "message": "オンにするまでループはオフのまま"
+  },
+  "turnLoopingOn": {
+    "message": "ループをオン"
+  },
+  "autoOn": {
+    "message": "ループをオン"
+  },
+  "autoOnTitle": {
+    "message": "読み込み時に自動でループがオンになります。再生位置はそのまま"
+  },
+  "playLoop1": {
+    "message": "ループ 1 を再生"
+  },
+  "autoStartTitle": {
+    "message": "ループがオンになり、最初のループの開始へジャンプ"
+  },
+  "forAllLoops": {
+    "message": "すべてのループ共通"
+  },
+  "deleteLoopN": {
+    "message": "ループ {n} を削除"
+  },
+  "deleteTheLoop": {
+    "message": "ループを削除"
+  },
+  "canUndo": {
+    "message": "{label}（元に戻せます）"
+  },
+  "thenSwitchedOff": {
+    "message": "オフ：保存されますが再生されません"
+  },
+  "thenForever": {
+    "message": "スキップするかループをオフにするまで繰り返し"
+  },
+  "thenFromStart": {
+    "message": "次は {name}（最初から）"
+  },
+  "thenJumpsTo": {
+    "message": "次は {name} へジャンプ"
+  },
+  "thenPlaysInto": {
+    "message": "次は {name} まで再生を続ける"
+  },
+  "thenPauses": {
+    "message": "その後一時停止"
+  },
+  "thenStartOver": {
+    "message": "その後すべてのループを最初から"
+  },
+  "thenNextVideo": {
+    "message": "その後次の動画へ"
+  },
+  "thenNextTrack": {
+    "message": "その後次の曲へ"
+  },
+  "thenPlaysOn": {
+    "message": "その後再生を続ける"
+  },
+  "lastThenPauses": {
+    "message": "最後のループ、その後一時停止"
+  },
+  "lastThenStartOver": {
+    "message": "最後のループ、その後すべて最初から"
+  },
+  "lastThenNextVideo": {
+    "message": "最後のループ、その後次の動画へ"
+  },
+  "lastThenNextTrack": {
+    "message": "最後のループ、その後次の曲へ"
+  },
+  "lastThenPlaysOn": {
+    "message": "最後のループ、その後再生を続ける"
+  },
+  "mainTitle": {
+    "message": "ループのオン／オフ（{key}）\n動画の再生位置はそのまま"
+  },
+  "turnOff": {
+    "message": "オフにする"
+  },
+  "prevTitle": {
+    "message": "前のループ（{key}）\n繰り返しの途中なら、その回を最初から"
+  },
+  "nextTitle": {
+    "message": "次のループへスキップ（{key}）"
+  },
+  "skipRepTitle": {
+    "message": "この回をスキップ：再生済みとして数えます（{key}）"
+  },
+  "playLoopNFromStart": {
+    "message": "ループ {n} を最初から再生"
+  },
+  "playThisLoopFromStart": {
+    "message": "このループを最初から再生"
+  },
+  "startTitle": {
+    "message": "{label}（{key}）\nループがオフならオンにします"
+  },
+  "repN": {
+    "message": "{n} 回目"
+  },
+  "nextName": {
+    "message": "次：{name}"
+  },
+  "loopAhead": {
+    "message": "この先にループ"
+  },
+  "pastLoops": {
+    "message": "ループの後"
+  },
+  "roundN": {
+    "message": "{n} 周目"
+  },
+  "roundNofM": {
+    "message": "{n}/{m} 周目"
+  },
+  "loopN": {
+    "message": "ループ {n}"
+  },
+  "loopLowerN": {
+    "message": "ループ {n}"
+  },
+  "loopSingle": {
+    "message": "ループ"
+  },
+  "wholeVideo": {
+    "message": "動画全体"
+  },
+  "wholeTrack": {
+    "message": "曲全体"
+  },
+  "thirtyFromHere": {
+    "message": "ここから 30 秒"
+  },
+  "thirtyTitle": {
+    "message": "現在の位置から始まる 30 秒のループ"
+  },
+  "createLoop1": {
+    "message": "ループ 1 を作成"
+  },
+  "emptyTip": {
+    "message": "または再生中に、開始で {a}、終了で {b} を押すか、区間ごとに {m} をタップ。"
+  },
+  "liveNotice": {
+    "message": "ライブ配信はループできません。"
+  },
+  "adLooping": {
+    "message": "広告再生中 — 終わるとループが再開します。"
+  },
+  "adPlaying": {
+    "message": "広告再生中…"
+  },
+  "tooShortVideo": {
+    "message": "この動画は短すぎて区間ループできません。"
+  },
+  "tooShortTrack": {
+    "message": "この曲は短すぎて区間ループできません。"
+  },
+  "waitingVideo": {
+    "message": "動画を待っています…"
+  },
+  "waitingTrack": {
+    "message": "再生して曲を読み込んでから、ループを設定してください。"
+  },
+  "chipOff": {
+    "message": "オフ"
+  },
+  "chipDotOnAria": {
+    "message": "ループ {n} オン"
+  },
+  "chipDotOffAria": {
+    "message": "ループ {n} オフ"
+  },
+  "chipDotOnTitle": {
+    "message": "ループ {n} をオフにします。保存はされますが再生されません。"
+  },
+  "chipDotOffTitle": {
+    "message": "ループ {n} を再びオンに"
+  },
+  "chipNamed": {
+    "message": "{name}（ループ {n}）"
+  },
+  "chipSwitchedOff": {
+    "message": "オフ"
+  },
+  "chipSkipped": {
+    "message": "スキップ済み"
+  },
+  "chipClickAgain": {
+    "message": "もう一度クリックで開始位置へ"
+  },
+  "chipClickToEdit": {
+    "message": "クリックで編集"
+  },
+  "chipDblRename": {
+    "message": "ダブルクリックで名前を変更"
+  },
+  "roundToast": {
+    "message": "{n} 周目"
+  },
+  "roundToastOf": {
+    "message": "{n}/{m} 周目"
+  },
+  "finishedNextVideo": {
+    "message": "ループ終了 · 次の動画へ"
+  },
+  "finishedNextTrack": {
+    "message": "ループ終了 · 次の曲へ"
+  },
+  "finishedRounds_other": {
+    "message": "ループ終了 · {n} 周"
+  },
+  "finishedPlayed": {
+    "message": "ループ終了 · {n} 回再生"
+  },
+  "loopFinished": {
+    "message": "ループ終了"
+  },
+  "loopsFinished": {
+    "message": "ループ終了"
+  },
+  "runAgain": {
+    "message": "もう一度"
+  },
+  "liveCantLoop": {
+    "message": "ライブ配信はループできません"
+  },
+  "createLoopFirst": {
+    "message": "先にループを作成してください"
+  },
+  "videoNotReady": {
+    "message": "動画の準備がまだできていません"
+  },
+  "trackNotReady": {
+    "message": "曲の準備がまだできていません"
+  },
+  "loopingSections_other": {
+    "message": "{n} 区間をループ中"
+  },
+  "loopingWhat": {
+    "message": "ループ中：{what}"
+  },
+  "fromSavedLoops": {
+    "message": "{text}（保存済みのループ）"
+  },
+  "fromLoop": {
+    "message": "{name} から · {what}"
+  },
+  "loopingOff": {
+    "message": "ループ オフ"
+  },
+  "notAvailable": {
+    "message": "現在は使用できません"
+  },
+  "notInLoop": {
+    "message": "ループの中ではありません"
+  },
+  "repSkipped": {
+    "message": "この回をスキップしました"
+  },
+  "loopSkipped": {
+    "message": "ループをスキップしました"
+  },
+  "backTo": {
+    "message": "{name} に戻りました"
+  },
+  "restarted": {
+    "message": "最初からやり直しました"
+  },
+  "nothingBefore": {
+    "message": "これより前はありません"
+  },
+  "noLoopN": {
+    "message": "ループ {n} はありません"
+  },
+  "noChapter": {
+    "message": "ここにはチャプターがありません"
+  },
+  "chapterNamed": {
+    "message": "チャプター：{name}"
+  },
+  "chapterRange": {
+    "message": "チャプター {a} → {b}"
+  },
+  "linkCopied": {
+    "message": "ループ付きのリンクをコピーしました"
+  },
+  "linkCopyFailed": {
+    "message": "リンクをコピーできませんでした"
+  },
+  "startSetTo": {
+    "message": "開始を {time} に設定"
+  },
+  "endSetTo": {
+    "message": "終了を {time} に設定"
+  },
+  "stripHidden": {
+    "message": "バーを隠しました。ループは続きます。"
+  },
+  "show": {
+    "message": "表示"
+  },
+  "alreadyInOrder": {
+    "message": "すでに順番どおりです"
+  },
+  "loopsSorted": {
+    "message": "開始時間順に番号を振り直しました"
+  },
+  "maxLoops": {
+    "message": "ループは最大 {n} 個です"
+  },
+  "noRoomAfter": {
+    "message": "このループの後に余裕がありません"
+  },
+  "tapStart": {
+    "message": "開始 {time} · もう一度タップで区間を終了"
+  },
+  "tapMarked": {
+    "message": "{name} · {a} → {b} · もう一度タップで次の区間"
+  },
+  "nothingToUndo": {
+    "message": "元に戻す操作はありません"
+  },
+  "undone": {
+    "message": "元に戻しました"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "loopNRemoved": {
+    "message": "ループ {n} を削除しました"
+  },
+  "loopRemoved": {
+    "message": "ループを削除しました"
+  },
+  "allLoopsRemoved": {
+    "message": "すべてのループを削除しました"
+  },
+  "sharedLoaded_other": {
+    "message": "共有されたループを {n} 個読み込みました"
+  },
+  "keepMine": {
+    "message": "自分のを残す"
+  },
+  "play": {
+    "message": "再生"
+  },
+  "changedInOtherTab": {
+    "message": "これらのループは別のタブで変更されました"
+  },
+  "updatedFromOtherTab": {
+    "message": "別のタブからループを更新しました"
+  },
+  "storageFailed": {
+    "message": "ループを保存できませんでした：ブラウザの保存容量がいっぱいか、使用できません"
+  },
+  "pruned_other": {
+    "message": "あまり使われていない {n} 件の保存済みループを削除しました（最大 1,000 件）"
+  },
+  "backupInvalid": {
+    "message": "有効な Loopsmith バックアップファイルではありません。"
+  },
+  "backupNoItems": {
+    "message": "バックアップに項目の一覧がありません。"
+  },
+  "localFile": {
+    "message": "ローカルファイル"
+  },
+  "popupSections": {
+    "message": "セクション"
+  },
+  "tabPage": {
+    "message": "ページ"
+  },
+  "tabSaved": {
+    "message": "保存済み"
+  },
+  "tabSavedCount": {
+    "message": "保存済み · {n}"
+  },
+  "tabKeys": {
+    "message": "キー"
+  },
+  "allowNewSites": {
+    "message": "新しいサイトを許可"
+  },
+  "permTitleOne": {
+    "message": "{site} で Loopsmith を許可"
+  },
+  "permTitleMany": {
+    "message": "サイトの権限を更新"
+  },
+  "permSub": {
+    "message": "新しく対応したサイト（{sites}）は、アップデート後に許可が必要です。"
+  },
+  "allowSite": {
+    "message": "{site} を許可"
+  },
+  "allowSites_other": {
+    "message": "{n} サイトを許可"
+  },
+  "currentMedia": {
+    "message": "現在のメディア"
+  },
+  "savedLoopsOff_other": {
+    "message": "保存済みループ {n} 個 · ループ オフ"
+  },
+  "noLoopsYet": {
+    "message": "このメディアにはまだループがありません"
+  },
+  "turnOn": {
+    "message": "オンにする"
+  },
+  "playLoop": {
+    "message": "ループを再生"
+  },
+  "prevShort": {
+    "message": "前へ"
+  },
+  "editor": {
+    "message": "エディタ"
+  },
+  "loopingOtherTab": {
+    "message": "別のタブでループ中"
+  },
+  "loopingActive": {
+    "message": "ループ中"
+  },
+  "goToTab": {
+    "message": "タブへ移動"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "localMediaFile": {
+    "message": "ローカルのメディアファイル"
+  },
+  "fileAccessFirst": {
+    "message": "まず拡張機能の設定でファイル URL へのアクセスを許可してください。"
+  },
+  "openExtSettings": {
+    "message": "拡張機能の設定を開く"
+  },
+  "fileAccessNote": {
+    "message": "「ファイルの URL へのアクセスを許可する」をオンにしてから戻り、ローカルファイルを有効にしてください。"
+  },
+  "onLocalFiles": {
+    "message": "ローカルファイルで有効。プレーヤーにカーソルを合わせるとループボタンが出ます。"
+  },
+  "turnOffLocalFiles": {
+    "message": "ローカルファイルで無効にする"
+  },
+  "offLocalFiles": {
+    "message": "ローカルファイルでは無効です。"
+  },
+  "turnOnLocalFiles": {
+    "message": "ローカルファイルで有効にする"
+  },
+  "reloadFileTab": {
+    "message": "ループボタンを消すには、ファイルのタブを再読み込みしてください。"
+  },
+  "thisPage": {
+    "message": "このページ"
+  },
+  "cantRunHere": {
+    "message": "Loopsmith はブラウザのページでは動きません。動画や音声ファイルのあるページを開いてください。"
+  },
+  "noAccess": {
+    "message": "Loopsmith は {site} にアクセスできません。"
+  },
+  "allowOn": {
+    "message": "{site} で許可"
+  },
+  "worksOn": {
+    "message": "{site} ではそのまま使えます。"
+  },
+  "onEverywhere": {
+    "message": "すべてのサイトで有効です。"
+  },
+  "turnOffEverywhere": {
+    "message": "すべてのサイトで無効にする"
+  },
+  "onThisSite": {
+    "message": "このサイトで有効。動画にカーソルを合わせるとループボタンが出ます。"
+  },
+  "turnOffThisSite": {
+    "message": "このサイトで無効にする"
+  },
+  "offThisSite": {
+    "message": "このサイトでは無効です。"
+  },
+  "turnOnThisSite": {
+    "message": "このサイトで有効にする"
+  },
+  "turnOnEverywhere": {
+    "message": "すべてのサイトで有効にする"
+  },
+  "reloadToRemove": {
+    "message": "ループボタンを消すには、ページを再読み込みしてください。"
+  },
+  "reloadPage": {
+    "message": "ページを再読み込み"
+  },
+  "copyDiagnostics": {
+    "message": "バグ報告用の診断情報をコピー"
+  },
+  "diagnostics": {
+    "message": "診断情報"
+  },
+  "reportCopied": {
+    "message": "コピーしました。バグ報告に貼り付けてください。"
+  },
+  "reportSelect": {
+    "message": "下のテキストを選択してコピーしてください。"
+  },
+  "searchPlaceholder": {
+    "message": "保存済みの曲や動画を検索…"
+  },
+  "searchAria": {
+    "message": "保存済みのループを検索"
+  },
+  "removedItem": {
+    "message": "「{title}」を削除しました"
+  },
+  "noMatches": {
+    "message": "検索に一致する保存済みの項目はありません。"
+  },
+  "libraryEmpty": {
+    "message": "動画や曲で保存したループがここに表示されます。"
+  },
+  "loopCount_other": {
+    "message": "ループ {n} 個"
+  },
+  "localFileTitle": {
+    "message": "ローカルファイル：ブラウザで開くと保存済みのループを使えます"
+  },
+  "openLocalFileNote": {
+    "message": "ループを再生するには、このローカルファイルをブラウザのタブで開いてください。"
+  },
+  "deleteSavedFor": {
+    "message": "{title} の保存済みループを削除"
+  },
+  "deleteSaved": {
+    "message": "保存済みのループを削除"
+  },
+  "exportJson": {
+    "message": "JSON に書き出し"
+  },
+  "importJson": {
+    "message": "JSON を読み込み"
+  },
+  "exported_other": {
+    "message": "保存済みの項目を {n} 件書き出しました。"
+  },
+  "cantReadJson": {
+    "message": "JSON ファイルを読み込めませんでした。"
+  },
+  "importAdded_other": {
+    "message": "{n} 件追加"
+  },
+  "importUpdated_other": {
+    "message": "{n} 件更新"
+  },
+  "importKept_other": {
+    "message": "{n} 件は新しい方を保持"
+  },
+  "importComplete": {
+    "message": "読み込み完了：{parts}。"
+  },
+  "nothingNew": {
+    "message": "読み込む新しい項目はありません。"
+  },
+  "keysHint": {
+    "message": "ショートカットをクリックして変更（Backspace でオフ）。"
+  },
+  "keysFoot": {
+    "message": "{keys} でループ 1…9 へ移動。"
+  },
+  "resetDefaults": {
+    "message": "初期設定に戻す"
+  },
+  "browserShortcuts": {
+    "message": "ブラウザ全体のショートカット"
+  },
+  "pressKeys": {
+    "message": "キーを押してください…"
+  },
+  "keyBtnTitle": {
+    "message": "クリックしてから、Shift・Alt・Ctrl・Cmd を含むショートカットを押してください（Backspace でオフ）"
+  },
+  "needModifier": {
+    "message": "ページの通常のキー操作を妨げないよう、Shift・Alt・Ctrl・Cmd のいずれかを含めてください。"
+  },
+  "restoredDefaults": {
+    "message": "初期設定のショートカットに戻しました。"
+  },
+  "firefoxShortcuts": {
+    "message": "Firefox では about:addons → ⚙️ →「拡張機能のショートカットキーの管理」で、ウィンドウ全体のショートカットを設定できます。"
+  }
+}

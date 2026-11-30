@@ -5,6 +5,7 @@ import { clamp, roundT, fmt } from '../core/util.js';
 import * as V from '../core/view.js';
 import * as E from '../core/engine.js';
 import { el, setText, setAttr, setStyle, pct } from '../ui/dom.js';
+import { t, tn } from '../core/i18n.js';
 
 export function createRender(A) {
   const { S, P, ui, adapter, floating, L, cur, describe, digits, finished, fitView, fmtT, isAd, loopLabel, mediaOk, mediaWord, ready, roundText, stripWanted, toPct, viewEnd, viewStart } = A;
@@ -16,9 +17,9 @@ export function createRender(A) {
     const v = S.video;
     const ad = isAd();
     let notice = '';
-    if (S.live) notice = 'Live streams can’t be looped.';
-    else if (ad) notice = S.active ? 'Ad playing — the loops pick up right after.' : 'Ad playing…';
-    else if (!S.ranged) notice = S.duration > 0 ? 'This video is too short to loop a section.' : adapter.waitingText || 'Waiting for the video…';
+    if (S.live) notice = t('liveNotice');
+    else if (ad) notice = S.active ? t('adLooping') : t('adPlaying');
+    else if (!S.ranged) notice = S.duration > 0 ? t(mediaWord() === 'track' ? 'tooShortTrack' : 'tooShortVideo') : t(adapter.waitingKey || 'waitingVideo');
     if (notice !== live.notice) {
       live.notice = notice;
       ui.notice.textContent = notice;
@@ -28,11 +29,11 @@ export function createRender(A) {
       return;
     }
 
-    const t = A.playhead();
+    const now = A.playhead();
     if (S.active) {
       const guard = A.turnGuard();
-      const l = A.loopAt(t, guard);
-      const next = l ? null : A.nextLoop(t);
+      const l = A.loopAt(now, guard);
+      const next = l ? null : A.nextLoop(now);
       const done = l ? l.done : -1;
       if (live.stale || l !== live.loop || next !== live.next || done !== live.done || S.round !== live.round) {
         live.round = S.round;
@@ -45,12 +46,12 @@ export function createRender(A) {
         let badge = '·';
         if (l) {
           const n = l.infinite ? `${l.done + 1} · ∞` : `${Math.min(l.done + 1, l.count)} / ${l.count}`;
-          text = many ? `${loopLabel(l)} · ${n}` : `Rep ${n}`;
+          text = many ? `${loopLabel(l)} · ${n}` : t('repN', { n });
           badge = l.infinite ? '∞' : String(Math.max(1, l.count - l.done));
         } else if (next) {
-          text = many ? `Next: ${next.name || `loop ${S.loops.indexOf(next) + 1}`}` : 'Loop ahead';
+          text = many ? t('nextName', { name: next.name || t('loopLowerN', { n: S.loops.indexOf(next) + 1 }) }) : t('loopAhead');
         } else {
-          text = 'Past the loops';
+          text = t('pastLoops');
         }
         text += roundText();
         setText(ui.statusText, text);
@@ -67,7 +68,7 @@ export function createRender(A) {
         if (A.notifyState) A.notifyState();
       }
       if (S.open || stripWanted()) {
-        const prog = l ? Math.round(clamp((t - l.a) / Math.max(0.01, A.loopEnd(l, guard) - l.a), 0, 1) * 500) : 0;
+        const prog = l ? Math.round(clamp((now - l.a) / Math.max(0.01, A.loopEnd(l, guard) - l.a), 0, 1) * 500) : 0;
         if (prog !== live.prog) {
           live.prog = prog;
           const scale = `scaleX(${prog / 500})`;
@@ -77,13 +78,13 @@ export function createRender(A) {
       }
     }
     if (S.open) {
-      const out = t < viewStart() - 0.05 || t > viewEnd() + 0.05;
+      const out = now < viewStart() - 0.05 || now > viewEnd() + 0.05;
       if (out !== live.out) {
         live.out = out;
         ui.play.hidden = out;
       }
       // Whole device pixels: on a long video the playhead only needs repainting about once a second.
-      const px = Math.round((toPct(t) / 100) * S.laneW * S.dpr) / S.dpr;
+      const px = Math.round((toPct(now) / 100) * S.laneW * S.dpr) / S.dpr;
       if (px !== live.px) {
         live.px = px;
         ui.play.style.transform = `translateX(${px}px)`;
@@ -166,7 +167,7 @@ export function createRender(A) {
       const selected = i === S.sel;
       const spent = S.active && l.on && finished(l);
       let meta;
-      if (!l.on) meta = 'off';
+      if (!l.on) meta = t('chipOff');
       else if (!S.active) meta = l.infinite ? '∞' : `×${l.count}`;
       else if (spent) meta = '✓';
       else meta = l.infinite ? `${l.done + 1}·∞` : `${Math.min(l.done + 1, l.count)}/${l.count}`;
@@ -175,12 +176,14 @@ export function createRender(A) {
       setStyle(chip.root, '--cv', rgb);
       setAttr(chip.main, 'aria-pressed', String(selected));
       setAttr(chip.dot, 'aria-pressed', String(l.on));
-      setAttr(chip.dot, 'aria-label', `Loop ${i + 1} ${l.on ? 'switched on' : 'switched off'}`);
-      setAttr(chip.dot, 'title', l.on ? `Switch loop ${i + 1} off. It is kept, just not played.` : `Switch loop ${i + 1} back on`);
+      setAttr(chip.dot, 'aria-label', t(l.on ? 'chipDotOnAria' : 'chipDotOffAria', { n: i + 1 }));
+      setAttr(chip.dot, 'title', t(l.on ? 'chipDotOnTitle' : 'chipDotOffTitle', { n: i + 1 }));
       chip.root.classList.toggle('lsm-sel', selected);
       chip.root.classList.toggle('lsm-spent', spent);
       chip.root.classList.toggle('lsm-muted', !l.on);
-      setAttr(chip.main, 'title', `${l.name ? `${l.name} (loop ${i + 1})` : `Loop ${i + 1}`}: ${describe(l)}${l.on ? '' : ' · switched off'}${l.skip ? ' · skipped' : ''}\n${selected ? 'Click again to jump to its start' : 'Click to edit'} · double-click to rename`);
+      const chipName = l.name ? t('chipNamed', { name: l.name, n: i + 1 }) : t('loopN', { n: i + 1 });
+      const flags = (l.on ? '' : ` · ${t('chipSwitchedOff')}`) + (l.skip ? ` · ${t('chipSkipped')}` : '');
+      setAttr(chip.main, 'title', `${chipName}: ${describe(l)}${flags}\n${t(selected ? 'chipClickAgain' : 'chipClickToEdit')} · ${t('chipDblRename')}`);
       setText(chip.num, String(i + 1));
       setText(chip.name, l.name || '');
       chip.name.hidden = !l.name;
@@ -214,11 +217,10 @@ export function createRender(A) {
       mark.classList.toggle('lsm-muted', !l.on);
     });
 
-    const which = many ? `loop ${S.sel + 1}` : 'this loop';
     ui.add.hidden = !mediaOk() || loops.length >= MAX_LOOPS;
     ui.more.hidden = !A.mediaOk(); // the menu also holds settings, so it opens without a loop
-    const startTitle = `Play ${which} from its start`;
-    setAttr(ui.start, 'title', `${startTitle}  (Shift+S)\nTurns looping on if it is off`);
+    const startTitle = many ? t('playLoopNFromStart', { n: S.sel + 1 }) : t('playThisLoopFromStart');
+    setAttr(ui.start, 'title', t('startTitle', { label: startTitle, key: 'Shift+S' }));
     setAttr(ui.start, 'aria-label', startTitle);
     A.syncToolbar();
     ui.markBox.hidden = !(ok && (!floating || L.barPlaced));
@@ -233,18 +235,18 @@ export function createRender(A) {
 
   // What happens once the loop `l` is done, given the settings for all loops (same rules as the engine).
   function thenText(l) {
-    if (!l.on) return 'Switched off: kept, but not played';
-    if (l.infinite) return 'Repeats until you skip it or turn looping off';
+    if (!l.on) return t('thenSwitchedOff');
+    if (l.infinite) return t('thenForever');
     const order = E.playOrder(S.loops.filter((x) => x.on));
     const next = order[order.indexOf(l) + 1];
     if (next) {
-      const name = next.name || `loop ${S.loops.indexOf(next) + 1}`;
-      if (next.a < l.b - 0.15) return `Then ${name}, from its start`;
-      if (P.between === 'jump' && next.a > l.b + 0.15) return `Then jumps to ${name}`;
-      return `Then plays on into ${name}`;
+      const name = next.name || t('loopLowerN', { n: S.loops.indexOf(next) + 1 });
+      if (next.a < l.b - 0.15) return t('thenFromStart', { name });
+      if (P.between === 'jump' && next.a > l.b + 0.15) return t('thenJumpsTo', { name });
+      return t('thenPlaysInto', { name });
     }
-    const last = order.length > 1 ? 'Last loop, then ' : 'Then ';
-    return last + (P.end === 'pause' ? 'pauses' : P.end === 'repeat' ? 'all loops start over' : P.end === 'next' ? `the next ${mediaWord()}` : 'plays on');
+    const what = P.end === 'pause' ? 'Pauses' : P.end === 'repeat' ? 'StartOver' : P.end === 'next' ? (mediaWord() === 'track' ? 'NextTrack' : 'NextVideo') : 'PlaysOn';
+    return t((order.length > 1 ? 'lastThen' : 'then') + what);
   }
 
   // The two buttons that join the loop to its neighbours (shown when there is something to join to).
@@ -258,12 +260,12 @@ export function createRender(A) {
     ui.chainB.hidden = !showB;
     ui.snapRow.hidden = !(showA || showB);
     if (showA) {
-      setText(ui.chainA, `⇤ Start after ${loopLabel(prev)}`);
-      setAttr(ui.chainA, 'title', `Start this loop at ${fmtT(prev.b)}, right where ${loopLabel(prev)} ends`);
+      setText(ui.chainA, `⇤ ${t('chainStart', { name: loopLabel(prev) })}`);
+      setAttr(ui.chainA, 'title', t('chainStartTitle', { time: fmtT(prev.b), name: loopLabel(prev) }));
     }
     if (showB) {
-      setText(ui.chainB, `End before ${loopLabel(next)} ⇥`);
-      setAttr(ui.chainB, 'title', `End this loop at ${fmtT(next.a)}, right where ${loopLabel(next)} starts`);
+      setText(ui.chainB, `${t('chainEnd', { name: loopLabel(next) })} ⇥`);
+      setAttr(ui.chainB, 'title', t('chainEndTitle', { time: fmtT(next.a), name: loopLabel(next) }));
     }
   }
 
@@ -279,7 +281,7 @@ export function createRender(A) {
     const empty = mediaOk() && !S.loops.length;
     ui.empty.hidden = !empty;
     ui.body.hidden = empty;
-    if (empty) setText(ui.wholeBtn, `Whole ${mediaWord()}`);
+    if (empty) setText(ui.wholeBtn, t(mediaWord() === 'track' ? 'wholeTrack' : 'wholeVideo'));
     ui.body.disabled = !ok;
     ui.panel.classList.toggle('lsm-off', !ok);
     ui.panel.classList.toggle('lsm-running', S.active);
@@ -298,7 +300,7 @@ export function createRender(A) {
       setAttr(th, 'aria-valuenow', ok ? String(roundT(l[w], digits())) : '0');
       setAttr(th, 'aria-valuetext', shown);
     }
-    setText(ui.len, ok ? `Length ${fmt(l.b - l.a, false, digits())}` : '');
+    setText(ui.len, ok ? t('lengthOf', { len: fmt(l.b - l.a, false, digits()) }) : '');
     setText(ui.scaleStart, ok ? fmtT(viewStart()) : '0:00');
     setText(ui.scaleEnd, ok ? fmtT(viewEnd()) : '–:––');
     setAttr(ui.zoom, 'aria-pressed', String(S.zoom));
@@ -318,12 +320,12 @@ export function createRender(A) {
     setText(ui.thenNote, ok ? thenText(l) : '');
     setText(ui.setsVal, P.setsForever ? '∞' : `${P.sets}×`);
     setAttr(ui.setsInf, 'aria-pressed', String(P.setsForever));
-    setText(ui.setsNote, P.setsForever ? 'Again and again, until you stop' : `${P.sets} times through in all, then pauses`);
+    setText(ui.setsNote, P.setsForever ? t('setsNoteForever') : tn('setsNote', P.sets));
     ui.rounds.hidden = P.end !== 'repeat';
     renderSeg(ui.segAuto, !P.autoOn ? 'wait' : P.autoStart ? 'start' : 'on', false);
-    const delLabel = S.loops.length > 1 ? `Delete loop ${S.sel + 1}` : 'Delete the loop';
+    const delLabel = S.loops.length > 1 ? t('deleteLoopN', { n: S.sel + 1 }) : t('deleteTheLoop');
     setAttr(ui.del, 'aria-label', delLabel);
-    setAttr(ui.del, 'title', `${delLabel} (can be undone)`);
+    setAttr(ui.del, 'title', t('canUndo', { label: delLabel }));
     // Nothing ever ends while every loop that is on repeats forever: the choices don't apply.
     const endless = ok && S.loops.every((x) => !x.on || x.infinite);
     renderSeg(ui.segBetween, P.between, endless);
@@ -331,7 +333,7 @@ export function createRender(A) {
 
     ui.main.classList.toggle('lsm-on', S.active);
     setAttr(ui.main, 'aria-pressed', String(S.active));
-    setText(ui.mainText, S.active ? 'Turn off' : 'Turn looping on');
+    setText(ui.mainText, S.active ? t('turnOff') : t('turnLoopingOn'));
     ui.status.hidden = !S.active;
     ui.hint.hidden = P.hintSeen;
     live.stale = true; // the run status below is rebuilt by renderLive()

@@ -5,25 +5,28 @@
 // Custom bindings in `prefs.keys` map an action name to a chord like "Alt+A" or "Ctrl+Shift+BracketRight",
 // or "" to turn that shortcut off.
 
+import { t } from './i18n.js';
+
 /**
- * @typedef {{ action: string, label: string, defaultSpec: string }} ShortcutDef
+ * labelKey: the i18n message that names the action.
+ * @typedef {{ action: string, labelKey: string, defaultSpec: string }} ShortcutDef
  */
 
 /** @type {ShortcutDef[]} */
 export const SHORTCUT_DEFS = [
-  { action: 'markA', label: 'Start at the current time', defaultSpec: 'Shift+A' },
-  { action: 'markB', label: 'End at the current time', defaultSpec: 'Shift+B' },
-  { action: 'start', label: 'Play the selected loop', defaultSpec: 'Shift+S' },
-  { action: 'toggle', label: 'Looping on / off', defaultSpec: 'Shift+R' },
-  { action: 'next', label: 'Next loop', defaultSpec: 'Shift+BracketRight' },
-  { action: 'prev', label: 'Previous loop', defaultSpec: 'Shift+BracketLeft' },
-  { action: 'skipRep', label: 'Skip this repetition', defaultSpec: 'Shift+Backslash' },
-  { action: 'restart', label: 'Restart this repetition', defaultSpec: 'Shift+Z' },
-  { action: 'tap', label: 'Tap to mark sections', defaultSpec: 'Shift+M' },
-  { action: 'shiftBack', label: 'Move loop back by its length', defaultSpec: 'Shift+J' },
-  { action: 'shiftForward', label: 'Move loop ahead by its length', defaultSpec: 'Shift+L' },
-  { action: 'halve', label: 'Halve loop length', defaultSpec: 'Shift+H' },
-  { action: 'double', label: 'Double loop length', defaultSpec: 'Shift+D' },
+  { action: 'markA', labelKey: 'actionMarkA', defaultSpec: 'Shift+A' },
+  { action: 'markB', labelKey: 'actionMarkB', defaultSpec: 'Shift+B' },
+  { action: 'start', labelKey: 'actionStart', defaultSpec: 'Shift+S' },
+  { action: 'toggle', labelKey: 'actionToggle', defaultSpec: 'Shift+R' },
+  { action: 'next', labelKey: 'actionNext', defaultSpec: 'Shift+BracketRight' },
+  { action: 'prev', labelKey: 'actionPrev', defaultSpec: 'Shift+BracketLeft' },
+  { action: 'skipRep', labelKey: 'actionSkipRep', defaultSpec: 'Shift+Backslash' },
+  { action: 'restart', labelKey: 'actionRestart', defaultSpec: 'Shift+Z' },
+  { action: 'tap', labelKey: 'actionTap', defaultSpec: 'Shift+M' },
+  { action: 'shiftBack', labelKey: 'actionShiftBack', defaultSpec: 'Shift+J' },
+  { action: 'shiftForward', labelKey: 'actionShiftForward', defaultSpec: 'Shift+L' },
+  { action: 'halve', labelKey: 'actionHalve', defaultSpec: 'Shift+H' },
+  { action: 'double', labelKey: 'actionDouble', defaultSpec: 'Shift+D' },
 ];
 
 const VALID_ACTIONS = new Set(SHORTCUT_DEFS.map((d) => d.action));
@@ -81,7 +84,7 @@ export function specFor(action, custom) {
  * @param {string} spec
  */
 export function formatBinding(spec) {
-  if (!spec) return 'Off';
+  if (!spec) return t('keyOff');
   const parts = spec.split('+');
   const last = parts[parts.length - 1];
   let key = PRETTY_KEY[last] || last;

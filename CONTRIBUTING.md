@@ -38,6 +38,7 @@ src/sites.js     the built-in sites: which adapter, which pages, which page-worl
 src/page/        small scripts that run in the page's own JavaScript world
 src/background.js, src/popup/   "Turn on for this site": optional permissions + registered scripts
 scripts/build.mjs   builds both browsers from the same sources (esbuild, no minification)
+src/_locales/    the translations (see Translations below)
 ```
 
 ### Adding support for a site
@@ -49,6 +50,22 @@ scripts/build.mjs   builds both browsers from the same sources (esbuild, no mini
    track), `isAd`, and for music sites `dockOnly` / `dockInset`.
 3. Register it in `src/sites.js` (name, match patterns, adapter) and in `src/boot.js`.
 4. Test it for real (see below) and describe what you checked in the pull request.
+
+### Translations
+
+All text the user sees lives in `src/_locales/<language>/messages.json` (the browser's own extension
+i18n: it picks the language the browser uses and falls back to English). In code, use `t('key')` or,
+for text with a count, `tn('key', n)` from `src/core/i18n.js`; in `popup.html`, a `data-i18n`
+attribute. Messages use `{name}` placeholders, and plural forms are separate keys (`key_one`,
+`key_other`, plus `key_few`, `key_many`… where a language needs them).
+
+- Change English in `src/_locales/en/messages.json`; its `description` fields explain the tricky
+  messages to translators.
+- To add a language, copy `en/messages.json` to a new folder (`it`, `pt_BR`…), translate the
+  `message` values, set `locale` to the language code, and drop the `description` fields. Keep the
+  `{placeholders}` and short button labels short: the panel's segmented buttons have little room.
+- `npm test` checks that every language has every message with the same placeholders.
+- To look at the panel in a language: `LOOPSMITH_LANG=de node test/e2e/shots.mjs`.
 
 ## Testing your change
 

@@ -9,7 +9,8 @@
     "noEmit": true,
     "strict": true,
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "resolveJsonModule": true
   },
   "include": ["src/core/*.js", "src/popup/report.js", "src/adapters/press.js", "src/types.js"]
 }
