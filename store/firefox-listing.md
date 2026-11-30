@@ -27,6 +27,7 @@ It is made for two things: practising (a guitar riff, the hard part of a song, a
 - Loops inside other loops wait for their turn. Skip to the next or previous loop, skip a repetition, or jump to any loop.
 - Zoom the slider with the mouse wheel, snap loops to each other or to video chapters, step a loop ahead or halve/double its length, or tap a key while playing to mark sections.
 - Keyboard shortcuts (all remappable in the popup, plus optional browser-wide shortcuts): Shift+A / Shift+B set the start / end to now, Shift+S plays the loop, Shift+R turns looping on or off, Shift+] and Shift+[ go to the next or previous loop, Shift+M taps out sections while it plays.
+- In your language: English, French, German, Spanish, Brazilian Portuguese, Japanese and Korean. Loopsmith follows your browser's language.
 
 **Where it works**
 
@@ -40,6 +41,9 @@ Loopsmith works out of the box on YouTube, Spotify, Apple Music, SoundCloud, Dee
 
 Live streams can't be looped, since there is nothing to go back to. Loopsmith is not affiliated with any of the sites it works on.
 ```
+
+**Other languages:** AMO takes a summary and description per language (*Edit Product Page* → language
+menu). The Chrome descriptions in [listing-translations.md](listing-translations.md) work there too.
 
 **Expérimental:** no. **Paiement requis:** no.
 

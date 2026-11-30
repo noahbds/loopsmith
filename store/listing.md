@@ -24,6 +24,7 @@ WHAT YOU CAN DO
 • Loops inside other loops wait for their turn. Skip to the next or previous loop, skip a repetition, or jump to any loop.
 • Zoom the slider with the mouse wheel, snap loops to each other or to video chapters, step a loop ahead or halve/double its length, or tap a key while playing to mark sections.
 • Keyboard shortcuts (all remappable in the popup, plus optional browser-wide shortcuts): Shift+A / Shift+B set the start / end to now, Shift+S plays the loop, Shift+R turns looping on or off, Shift+] and Shift+[ go to the next or previous loop, Shift+M taps out sections while it plays.
+• In your language: English, French, German, Spanish, Brazilian Portuguese, Japanese and Korean. Loopsmith follows your browser's language.
 
 WHERE IT WORKS
 Loopsmith works out of the box on YouTube and on the major music and video streaming sites. On any other website with a video or audio player—or on local MP3/MP4 files—click the Loopsmith icon and choose "Turn on for this site": it only runs where you allow it.
@@ -38,7 +39,10 @@ Live streams can't be looped, since there is nothing to go back to. Loopsmith is
 
 **Category:** Outils (Tools). Alternative if you prefer to reach learners: Éducation.
 
-**Langue:** Anglais (English). The interface is in English.
+**Langue:** Anglais (English) as the default. The interface is also in French, German, Spanish,
+Brazilian Portuguese, Japanese and Korean: add those languages in the dashboard's language menu
+and paste the matching description from [listing-translations.md](listing-translations.md). The
+name and summary come from the extension itself (`src/_locales`).
 
 **Icône du magasin:** `store-icon-128.png` (96 px artwork with 16 px transparent margin, as Google asks).
 
